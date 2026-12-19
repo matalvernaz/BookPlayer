@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Laster inn alle elementer…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "del %1$d av %2$d";
+"daisy_heading_continued" = "%@, fortsettelse";
+"daisy_import_text_only" = "«%@» ble ikke importert: det er en DAISY-bok med bare tekst, uten innlest lyd. BookPlayer spiller av DAISY-lydbøker.";
+"daisy_import_protected" = "«%@» ble ikke importert: det er en beskyttet DAISY-bok, som bare kan åpnes i avspillere biblioteket har godkjent.";
+"daisy_import_no_audio" = "«%@» ble ikke importert: det er en DAISY-lydbok, men lydfilene mangler.";
+"daisy_import_unreadable" = "«%@» ble ikke importert: den ser ut som en DAISY-bok, men innholdsfortegnelsen kan ikke leses.";
+"daisy_import_failed" = "«%1$@» ble ikke importert: %2$@";
+"import_failure_unreadable_zip" = "«%@» kunne ikke åpnes. Filen kan være skadet eller ikke helt lastet ned.";
+"import_failure_file_kept" = "«%@» ble beholdt, så den blir tilbudt for import igjen. Da kan du fjerne den.";
+"daisy_delete_folder_only_warning" = "Dette er en DAISY-bok. Hvis du sletter bare mappen, forsvinner også bokens overskrifter og sider; lydfilene blir liggende.";
+"daisy_contents_title" = "Innhold";
+"daisy_navigate_by" = "Naviger etter";
+"daisy_unit_headings" = "Overskrifter";
+"daisy_unit_level" = "Nivå %d";
+"daisy_unit_pages" = "Sider";
+"daisy_unit_bookmarks" = "Bokmerker";
+"daisy_rotor_headings" = "Bokens overskrifter";
+"daisy_rotor_level" = "Overskrifter på nivå %d";
+"daisy_next_heading" = "Neste overskrift";
+"daisy_previous_heading" = "Forrige overskrift";
+"daisy_next_level" = "Neste overskrift på nivå %d";
+"daisy_previous_level" = "Forrige overskrift på nivå %d";
+"daisy_next_page" = "Neste side";
+"daisy_previous_page" = "Forrige side";
+"daisy_next_bookmark" = "Neste bokmerke";
+"daisy_previous_bookmark" = "Forrige bokmerke";
+"daisy_no_next_heading" = "Ingen neste overskrift";
+"daisy_no_previous_heading" = "Ingen forrige overskrift";
+"daisy_no_next_level" = "Ingen neste overskrift på nivå %d";
+"daisy_no_previous_level" = "Ingen forrige overskrift på nivå %d";
+"daisy_no_next_page" = "Ingen neste side";
+"daisy_no_previous_page" = "Ingen forrige side";
+"daisy_no_next_bookmark" = "Ikke noe neste bokmerke";
+"daisy_no_previous_bookmark" = "Ikke noe forrige bokmerke";
+"daisy_page_title" = "Side %@";
+"daisy_heading_untitled" = "Overskrift uten navn";
+"daisy_bookmark_at" = "Bokmerke ved %@";
+"daisy_position_start" = "Starten av boken";
+"daisy_position_hint" = "Bruk rotoren her for å gå gjennom boken etter overskrift, side eller bokmerke.";
+"daisy_go_to_page" = "Gå til side";
+"daisy_page_field" = "Side";
+"daisy_go_button" = "Gå";
+"daisy_page_not_found" = "Denne boken har ingen side %@.";
+"daisy_page_not_found_range" = "Denne boken har ingen side %1$@. Sidene går fra %2$@ til %3$@.";
+"daisy_reduced_compatibility_notice" = "Denne boken spilles ikke av helt slik den ble utgitt. BookPlayer spiller av lydfilene rett gjennom, mens denne boken hopper rundt i dem, så du kan høre et avsnitt på feil sted eller et som boken hopper over. Overskrifter og sider tar deg fortsatt til riktig sted.";

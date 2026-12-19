@@ -29,6 +29,7 @@ struct PlayerView: View {
   var body: some View {
     PlayerContentView(
       viewModel: viewModel,
+      daisyPlayback: viewModel.daisyPlayback,
       dragOffset: $dragOffset,
       isScreenShort: verticalSizeClass == .compact
     )
@@ -62,6 +63,7 @@ struct PlayerView: View {
       }
       .buttonStyle(.plain)
       .bpAlert($viewModel.currentAlert)
+      .daisyGoToPage(isPresented: $viewModel.showsGoToPage, controller: viewModel.daisyPlayback)
       .alert(
           "bookmark_note_action_title",
           isPresented: Binding(
@@ -86,11 +88,23 @@ struct PlayerView: View {
           .environmentObject(theme)
         case .chapters:
           PlayerListSheet { close in
-            ChaptersView(onSelect: close) {
-              ChaptersViewModel(
-                playerManager: viewModel.playerManager,
-                libraryService: viewModel.libraryService
-              )
+            /// Fork: a DAISY book's headings and pages, with its chapters as one of the tabs
+            if viewModel.daisyPlayback.isActive {
+              DAISYContentsView(controller: viewModel.daisyPlayback, onSelect: close) {
+                ChaptersView(onSelect: close) {
+                  ChaptersViewModel(
+                    playerManager: viewModel.playerManager,
+                    libraryService: viewModel.libraryService
+                  )
+                }
+              }
+            } else {
+              ChaptersView(onSelect: close) {
+                ChaptersViewModel(
+                  playerManager: viewModel.playerManager,
+                  libraryService: viewModel.libraryService
+                )
+              }
             }
           }
           .environmentObject(theme)
@@ -129,6 +143,8 @@ private struct PlayerContentView: View {
   @EnvironmentObject private var theme: ThemeViewModel
 
   @ObservedObject var viewModel: PlayerViewModel
+  /// Fork: shows the DAISY row while a DAISY book plays
+  @ObservedObject var daisyPlayback: DAISYPlaybackController
   @Binding var dragOffset: CGSize
   /// The screen's height is compact, like iPhone in landscape
   let isScreenShort: Bool
@@ -213,6 +229,10 @@ private struct PlayerContentView: View {
             keepsTitleHeight: !isSideBySide
           )
 
+          if daisyPlayback.isActive {
+            DAISYNavigationRowView(controller: daisyPlayback)
+          }
+
           ListeningProgressView(
             progress: $viewModel.progressData.sliderValue,
             remainingTime: viewModel.progressData.formattedMaxTime ?? "00:00",
@@ -264,6 +284,7 @@ private struct PlayerContentView: View {
         /// Side by side, the buttons stay together in the middle instead of spreading across
         /// the screen's full width
         buttonSpacing: isSideBySide ? 24 : nil,
+        opensContents: daisyPlayback.isActive,
         onActionTapped: { viewModel.handleButtonTap(media: $0) }
       ) {
         DurationPickerPopover(

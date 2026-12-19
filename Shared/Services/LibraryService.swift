@@ -792,6 +792,8 @@ extension LibraryService {
     let library = getLibraryReference()
 
     var processedFiles = [SimpleLibraryItem]()
+    /// Fork: DAISY books bound below, whose landing is complete once saved
+    var daisyBookFolders = [URL]()
     var nextOrderRank = getNextOrderRank(in: parentPath)
     for preparedItem in preparedItems {
       let libraryItem: LibraryItem
@@ -804,6 +806,9 @@ extension LibraryService {
         let childPreparedItems = await prepareItems(from: sortedContents)
         _ = await insertPreparedItems(childPreparedItems, parentPath: folderPath)
         rebuildFolderDetails(folderPath)
+        if applyDAISYLanding(to: libraryItem, at: url) {
+          daisyBookFolders.append(url)
+        }
 
       case .book(let url, let metadata):
         let book = createBook(from: url, metadata: metadata, context: context)
@@ -828,6 +833,7 @@ extension LibraryService {
     }
 
     dataManager.saveContext()
+    markDAISYLandingsComplete(daisyBookFolders)
 
     // No re-sort needed: an automatically-sorted parent derives its order from
     // the rule at query time, so the appended ranks have no visible effect there.
@@ -1004,6 +1010,8 @@ extension LibraryService {
     let library = getLibraryReference()
 
     var processedFiles = [SimpleLibraryItem]()
+    /// Fork: DAISY books bound below, whose landing is complete once saved
+    var daisyBookFolders = [URL]()
     var nextOrderRank = getNextOrderRank(in: parentPath)
     for preparedItem in preparedItems {
       let libraryItem: LibraryItem
@@ -1015,6 +1023,9 @@ extension LibraryService {
         let childPreparedItems = await prepareItems(from: sortedContents)
         _ = await insertPreparedItems(childPreparedItems, parentPath: folderPath)
         rebuildFolderDetails(folderPath)
+        if applyDAISYLanding(to: libraryItem, at: url) {
+          daisyBookFolders.append(url)
+        }
 
       case .book(let url, let metadata):
         let book = createBook(from: url, metadata: metadata, context: context)
@@ -1039,6 +1050,7 @@ extension LibraryService {
     }
 
     dataManager.saveContext()
+    markDAISYLandingsComplete(daisyBookFolders)
 
     return processedFiles
   }
@@ -2409,6 +2421,15 @@ extension LibraryService {
         ])
       }
 
+      // Fork: a DAISY book is bound in its reading order, whatever order its files were left in
+      for book in applyDAISYReadingOrderOnBind(folder) {
+        metadataPassthroughPublisher.send([
+          #keyPath(LibraryItem.uuid): book.uuid,
+          #keyPath(LibraryItem.relativePath): book.relativePath!,
+          #keyPath(LibraryItem.orderRank): book.orderRank,
+        ])
+      }
+
       folder.type = .bound
     case .book:
       return
@@ -2694,6 +2715,9 @@ extension LibraryService {
     at relativePath: String?,
     transform: ([LibraryItem]) -> [LibraryItem]
   ) {
+    // Fork: nor is a DAISY book's order rearranged by hand (see `sortContents`)
+    guard !isBoundDAISYBook(at: relativePath) else { return }
+
     let context = dataManager.getContext()
     let visibleOrder = resolveSortDescriptors(
       forRelativePath: relativePath,
@@ -2764,6 +2788,9 @@ extension LibraryService {
   }
 
   public func sortContents(at relativePath: String?, by type: SortType) {
+    // Fork: a DAISY book plays in its reading order, and every saved time in it depends on that order
+    guard !isBoundDAISYBook(at: relativePath) else { return }
+
     let context = dataManager.getContext()
     let location = makeLocation(forRelativePath: relativePath, context: context)
 

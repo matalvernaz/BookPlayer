@@ -64,6 +64,8 @@ final class ItemDetailsViewModel: ObservableObject {
   /// Resolved off the main thread (keychain read + JSON decode per provider) — the
   /// section view just renders this map.
   @Published private(set) var resolvedExternalHosts: [String: String] = [:]
+  /// Fork: a DAISY book that doesn't play exactly as published says so here as well as in Contents
+  @Published private(set) var daisyCompatibilityNotice: String?
 
   init(
     item: SimpleLibraryItem,
@@ -129,11 +131,23 @@ final class ItemDetailsViewModel: ObservableObject {
     // the reverse order left the host field waiting on it.
     await resolveExternalHosts()
     await resolveHardcoverSelection()
+    await resolveDAISYNotice()
 
     // A load cancelled midway (sheet dismissed during the fetch) has to stay retryable, or
     // re-presenting the screen would skip it and leave the rows half-populated.
     if Task.isCancelled {
       didLoad = false
+    }
+  }
+
+  private func resolveDAISYNotice() async {
+    guard item.type == .bound else { return }
+    let folder = DataManager.getProcessedFolderURL().appendingPathComponent(item.relativePath, isDirectory: true)
+    let navigation = await Task.detached(priority: .userInitiated) {
+      DAISYNavigation.load(fromBookFolder: folder)
+    }.value
+    if navigation?.hasReducedCompatibility == true {
+      daisyCompatibilityNotice = "daisy_reduced_compatibility_notice".localized
     }
   }
 

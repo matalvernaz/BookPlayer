@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Ladataan kaikkia kohteita…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "osa %1$d/%2$d";
+"daisy_heading_continued" = "%@, jatkoa";
+"daisy_import_text_only" = "Kirjaa ”%@” ei tuotu: se on pelkkää tekstiä sisältävä DAISY-kirja ilman äänitettä. BookPlayer toistaa DAISY-äänikirjoja.";
+"daisy_import_protected" = "Kirjaa ”%@” ei tuotu: se on suojattu DAISY-kirja, joka avautuu vain kirjaston hyväksymissä soittimissa.";
+"daisy_import_no_audio" = "Kirjaa ”%@” ei tuotu: se on DAISY-äänikirja, mutta sen äänitiedostot puuttuvat.";
+"daisy_import_unreadable" = "Kirjaa ”%@” ei tuotu: se näyttää DAISY-kirjalta, mutta sen sisällysluetteloa ei voi lukea.";
+"daisy_import_failed" = "Kirjaa ”%1$@” ei tuotu: %2$@";
+"import_failure_unreadable_zip" = "Tiedostoa ”%@” ei voitu avata. Se voi olla vioittunut tai ladattu vain osittain.";
+"import_failure_file_kept" = "Tiedosto ”%@” säilytettiin, joten sitä tarjotaan tuotavaksi uudelleen. Voit poistaa sen silloin.";
+"daisy_delete_folder_only_warning" = "Tämä on DAISY-kirja. Jos poistat vain kansion, myös kirjan otsikot ja sivut poistuvat; äänitiedostot säilyvät.";
+"daisy_contents_title" = "Sisällys";
+"daisy_navigate_by" = "Siirtymisyksikkö";
+"daisy_unit_headings" = "Otsikot";
+"daisy_unit_level" = "Taso %d";
+"daisy_unit_pages" = "Sivut";
+"daisy_unit_bookmarks" = "Kirjanmerkit";
+"daisy_rotor_headings" = "Kirjan otsikot";
+"daisy_rotor_level" = "Tason %d otsikot";
+"daisy_next_heading" = "Seuraava otsikko";
+"daisy_previous_heading" = "Edellinen otsikko";
+"daisy_next_level" = "Seuraava tason %d otsikko";
+"daisy_previous_level" = "Edellinen tason %d otsikko";
+"daisy_next_page" = "Seuraava sivu";
+"daisy_previous_page" = "Edellinen sivu";
+"daisy_next_bookmark" = "Seuraava kirjanmerkki";
+"daisy_previous_bookmark" = "Edellinen kirjanmerkki";
+"daisy_no_next_heading" = "Ei seuraavaa otsikkoa";
+"daisy_no_previous_heading" = "Ei edellistä otsikkoa";
+"daisy_no_next_level" = "Ei seuraavaa tason %d otsikkoa";
+"daisy_no_previous_level" = "Ei edellistä tason %d otsikkoa";
+"daisy_no_next_page" = "Ei seuraavaa sivua";
+"daisy_no_previous_page" = "Ei edellistä sivua";
+"daisy_no_next_bookmark" = "Ei seuraavaa kirjanmerkkiä";
+"daisy_no_previous_bookmark" = "Ei edellistä kirjanmerkkiä";
+"daisy_page_title" = "Sivu %@";
+"daisy_heading_untitled" = "Nimetön otsikko";
+"daisy_bookmark_at" = "Kirjanmerkki kohdassa %@";
+"daisy_position_start" = "Kirjan alku";
+"daisy_position_hint" = "Käytä tässä roottoria, niin voit liikkua kirjassa otsikko, sivu tai kirjanmerkki kerrallaan.";
+"daisy_go_to_page" = "Siirry sivulle";
+"daisy_page_field" = "Sivu";
+"daisy_go_button" = "Siirry";
+"daisy_page_not_found" = "Tässä kirjassa ei ole sivua %@.";
+"daisy_page_not_found_range" = "Tässä kirjassa ei ole sivua %1$@. Ensimmäinen sivu on %2$@ ja viimeinen %3$@.";
+"daisy_reduced_compatibility_notice" = "Tätä kirjaa ei toisteta täsmälleen julkaistussa muodossa. BookPlayer toistaa sen äänitiedostot alusta loppuun, mutta tämä kirja hyppii niiden sisällä, joten saatat kuulla kohdan väärässä paikassa tai kohdan, jonka kirja jättää pois. Otsikot ja sivut vievät sinut silti oikeaan kohtaan.";

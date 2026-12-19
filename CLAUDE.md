@@ -913,6 +913,7 @@ it from the diff against upstream.
   upstream's #1686 version; July's FLAC fast start and seek-tolerance stack
   were not re-ported, see `.claude/notes/architecture.md`),
   select-all and the whole-level actions loading every page (upstream #1661),
+  DAISY books (import, heading and page navigation; see `.claude/notes/architecture.md`),
   the title/author tag fallbacks (#1665), and the TestFlight and Pro-gating
   bypasses — those last ones must never appear in an upstream PR.
 - **Secrets layout:** signing certs, ASC API key, and account identifiers

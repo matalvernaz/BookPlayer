@@ -40,11 +40,15 @@ final class PlayerViewModel: ObservableObject {
   @Published var showButtonFreeScreen = false
   /// Whether the current chapter's file is a video (drives the video surface + fullscreen button)
   @Published var isVideoItem = false
+  /// Go to page, from the More menu (fork, DAISY books)
+  @Published var showsGoToPage = false
 
   let libraryService: LibraryServiceProtocol
   let playbackService: PlaybackServiceProtocol
   let playerManager: PlayerManager
   let syncService: SyncServiceProtocol
+  /// Heading and page navigation in DAISY books (fork)
+  let daisyPlayback: DAISYPlaybackController
   
   private var chapterBeforeSliderValueChange: PlayableChapter?
   private var isSliderDragging = false
@@ -106,12 +110,14 @@ final class PlayerViewModel: ObservableObject {
     libraryService: LibraryService,
     playbackService: PlaybackService,
     playerManager: PlayerManager,
-    syncService: SyncService
+    syncService: SyncService,
+    daisyPlayback: DAISYPlaybackController
   ) {
     self.libraryService = libraryService
     self.playbackService = playbackService
     self.playerManager = playerManager
     self.syncService = syncService
+    self.daisyPlayback = daisyPlayback
     let sharedDefaults = UserDefaults.sharedDefaults
     self.prefersChapterContext = sharedDefaults.bool(forKey: Constants.UserDefaults.chapterContextEnabled)
     self.prefersRemainingTime = sharedDefaults.bool(forKey: Constants.UserDefaults.remainingTimeEnabled)
@@ -676,6 +682,16 @@ final class PlayerViewModel: ObservableObject {
       )
     )
     
+    /// Fork: a DAISY book with pages
+    if daisyPlayback.book?.navigation.pageRange != nil {
+      actions.append(
+        BPActionItem(
+          title: "daisy_go_to_page".localized,
+          handler: { [weak self] in self?.showsGoToPage = true }
+        )
+      )
+    }
+
     actions.append(
       BPActionItem(
         title: "jump_start_title".localized,

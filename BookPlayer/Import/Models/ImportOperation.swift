@@ -28,6 +28,14 @@ public class ImportOperation: Operation {
   /// What a downloaded zip's provenance goes to: each extracted audio file or wrapping folder,
   /// by its URL in the extraction folder, until it lands in the library
   private var zipExtractedSources = [URL: MediaServerSourceInfo]()
+  /// What didn't import, said to the person when the import is done (fork): DAISY books refused or
+  /// that couldn't be laid out, and zips that don't open
+  public private(set) var failureMessages = [String]()
+  /// Folders this import unpacked or copied into, removed when it finishes (fork)
+  private var workFolders = [URL]()
+  /// DAISY sources to remove when the import finishes (fork): every book in them is in, and the rest of
+  /// what they hold is imported by then
+  private var daisySourcesToRelease = [(source: URL, books: [URL])]()
 
   private let lockQueue = DispatchQueue(label: "com.bookplayer.asyncoperation", attributes: .concurrent)
 
@@ -96,6 +104,13 @@ public class ImportOperation: Operation {
       self.processedFiles = sortedFiles
     }
 
+    for release in daisySourcesToRelease {
+      releaseDAISYSource(release.source, books: release.books)
+    }
+    for folder in workFolders {
+      try? FileManager.default.removeItem(at: folder)
+    }
+
     if let ownedSourceRoot {
       try? FileManager.default.removeItem(at: ownedSourceRoot)
     }
@@ -137,12 +152,30 @@ public class ImportOperation: Operation {
     }
 
     SSZipArchive.unzipFile(atPath: file.path, toDestination: tempDirectoryURL.path, progressHandler: nil) { _, success, error in
-      try? FileManager.default.removeItem(at: file)
+      self.workFolders.append(tempDirectoryURL)
 
+      // Fork: a zip that doesn't open is kept and said. It used to be deleted before this check, losing
+      // a download that a retry, or another app, could still open.
       guard success else {
+        self.restoreLandedSource(zipSource, of: file)
+        self.failureMessages.append(String(format: "import_failure_unreadable_zip".localized, file.lastPathComponent))
+        self.noteKeptSource(file)
         self.processFile(from: remainingFiles)
         return
       }
+
+      // Fork: DAISY books in it land as bound books, and whatever else it holds imports as before
+      if let landing = self.landDAISYBooks(
+        unpackedIn: tempDirectoryURL,
+        from: file,
+        fallbackName: file.deletingPathExtension().lastPathComponent,
+        landedSource: zipSource
+      ) {
+        self.processFile(from: remainingFiles + landing.leftovers)
+        return
+      }
+
+      try? FileManager.default.removeItem(at: file)
 
       let enumerator = FileManager.default.enumerator(
         at: tempDirectoryURL,
@@ -325,6 +358,11 @@ public class ImportOperation: Operation {
 
     defer { currentFile.stopAccessingSecurityScopedResource() }
 
+    // Fork: a folder holding DAISY books lands them as bound books
+    if currentFile.isDirectoryFolder, let leftovers = landDAISYFolder(currentFile) {
+      return processFile(from: mutableFiles + leftovers)
+    }
+
     let destinationURL = self.getNextAvailableURL(for: currentFile)
     let documentsRelativePath = MediaServerSourceStore.documentsRelativePath(of: currentFile)
 
@@ -361,5 +399,161 @@ public class ImportOperation: Operation {
 
   func shouldUnzip(_ file: URL) -> Bool {
     return file.pathExtension == "zip" || file.pathExtension == "lpf"
+  }
+
+  // MARK: - DAISY books (fork)
+
+  /// Lands the DAISY books in an unpacked folder (see `DAISYPackageImporter`). Nil when it holds no
+  /// DAISY book.
+  /// - Parameters:
+  ///   - source: the zip or folder it came from: removed once every book in it is in, kept otherwise so
+  ///     it can be tried again
+  ///   - landedSource: the source's media-server provenance, already taken from the store
+  /// - Returns: what's left in it for the ordinary import, and whether the source goes
+  private func landDAISYBooks(
+    unpackedIn folder: URL,
+    from source: URL,
+    fallbackName: String,
+    landedSource: MediaServerSourceInfo?
+  ) -> (leftovers: [URL], sourceGoes: Bool)? {
+    // Only the app's own sources are recorded, and only they are ever removed
+    let recordedSource = DataManager.isAppManagedSource(source)
+      ? DAISYLandingJournal.Source(
+        url: source,
+        documentsFolder: DataManager.getDocumentsFolderURL(),
+        sharedFilesFolder: DataManager.getSharedFilesFolderURL()
+      )
+      : nil
+    guard let outcome = DAISYPackageImporter().importBooks(
+      from: folder,
+      into: DataManager.getProcessedFolderURL(),
+      fallbackName: fallbackName,
+      source: recordedSource,
+      sourceFingerprint: recordedSource == nil ? nil : DAISYLandingJournal.SourceFingerprint(of: source)
+    ) else {
+      return nil
+    }
+
+    processedFiles.append(contentsOf: outcome.landed)
+    for book in outcome.landed {
+      // Its hidden .daisy folder too, which the walk over the folder skips
+      book.disableFileProtection()
+      DAISYNavigation.directory(inBookFolder: book).disableFileProtection()
+    }
+    failureMessages.append(contentsOf: outcome.failures.map(Self.message(for:)))
+
+    guard outcome.failures.isEmpty else {
+      restoreLandedSource(landedSource, of: source)
+      noteKeptSource(source)
+      return (outcome.leftovers, false)
+    }
+
+    // Like an unpacked zip's top-level items, each book (and leftover) is that server item's
+    if let landedSource {
+      for book in outcome.landed + outcome.alreadyIn {
+        mediaServerSourceStore?.setSource(landedSource, for: book.lastPathComponent)
+      }
+      for leftover in outcome.leftovers where Self.carriesZipProvenance(leftover) {
+        zipExtractedSources[leftover] = landedSource
+      }
+    }
+    if recordedSource != nil {
+      let books = outcome.landed + outcome.alreadyIn
+      if outcome.leftovers.isEmpty {
+        // Nothing else of it is to come in: it goes now, so a kill later in the import leaves no copy
+        // to be offered again
+        releaseDAISYSource(source, books: books)
+      } else {
+        // Its other contents come in from the unpacked copy as the import goes on
+        daisySourcesToRelease.append((source, books))
+      }
+    }
+    return (outcome.leftovers, true)
+  }
+
+  /// A folder of DAISY books is copied to work in, beside the library so the moves stay on one volume,
+  /// and the folder itself stays as it is until every book in it is in. Nil when it holds none.
+  private func landDAISYFolder(_ folder: URL) -> [URL]? {
+    guard DAISYPackageImporter().containsBook(in: folder) else {
+      return nil
+    }
+
+    let copy: URL
+    do {
+      let workFolder = try FileManager.default.url(
+        for: .itemReplacementDirectory,
+        in: .userDomainMask,
+        appropriateFor: DataManager.getDocumentsFolderURL(),
+        create: true
+      )
+      workFolders.append(workFolder)
+      copy = workFolder.appendingPathComponent(folder.lastPathComponent, isDirectory: true)
+      try FileManager.default.copyItem(at: folder, to: copy)
+    } catch {
+      failureMessages.append(String(format: "daisy_import_failed".localized, folder.lastPathComponent, error.localizedDescription))
+      noteKeptSource(folder)
+      return []
+    }
+
+    // A downloaded folder is one server item: its own entry goes to its books, and its files' entries
+    // are dropped, since the books' files are renamed
+    let documentsRelativePath = MediaServerSourceStore.documentsRelativePath(of: folder)
+    let landedSource = documentsRelativePath.flatMap { mediaServerSourceStore?.takeLandedSource(at: $0) }
+    let landing = landDAISYBooks(
+      unpackedIn: copy.deletingLastPathComponent(),
+      from: folder,
+      fallbackName: folder.lastPathComponent,
+      landedSource: landedSource
+    )
+    if let documentsRelativePath, landing?.sourceGoes == true {
+      mediaServerSourceStore?.removeLandedSources(under: documentsRelativePath)
+    }
+    return landing?.leftovers ?? []
+  }
+
+  /// Puts a source's provenance back where it was when the source is kept
+  private func restoreLandedSource(_ info: MediaServerSourceInfo?, of source: URL) {
+    guard let info, let documentsRelativePath = MediaServerSourceStore.documentsRelativePath(of: source) else {
+      return
+    }
+    mediaServerSourceStore?.registerLandingSource(info, at: documentsRelativePath)
+  }
+
+  /// Says a source that didn't import is still there, when it's in a folder the app offers imports from
+  private func noteKeptSource(_ source: URL) {
+    guard DataManager.isAppManagedSource(source), !isInOwnedSourceRoot(source) else {
+      return
+    }
+    failureMessages.append(String(format: "import_failure_file_kept".localized, source.lastPathComponent))
+  }
+
+  private func isInOwnedSourceRoot(_ url: URL) -> Bool {
+    guard let ownedSourceRoot else {
+      return false
+    }
+    let rootPath = ownedSourceRoot.resolvingSymlinksInPath().path
+    return url.resolvingSymlinksInPath().path.hasPrefix(rootPath + "/")
+  }
+
+  /// Says in each book's journal that the source can go, then removes it (only ever an app's own source,
+  /// which its books recorded). The landing sweep removes it if the app dies in between.
+  private func releaseDAISYSource(_ source: URL, books: [URL]) {
+    source.disableFileProtection()
+    DAISYPackageImporter().releaseSource(at: source, books: books)
+  }
+
+  static func message(for failure: DAISYPackageImporter.Failure) -> String {
+    switch failure.reason {
+    case .refused(.textOnly):
+      return String(format: "daisy_import_text_only".localized, failure.name)
+    case .refused(.protected):
+      return String(format: "daisy_import_protected".localized, failure.name)
+    case .refused(.noAudio):
+      return String(format: "daisy_import_no_audio".localized, failure.name)
+    case .refused(.unreadable):
+      return String(format: "daisy_import_unreadable".localized, failure.name)
+    case .couldNotLand(let detail):
+      return String(format: "daisy_import_failed".localized, failure.name, detail)
+    }
   }
 }

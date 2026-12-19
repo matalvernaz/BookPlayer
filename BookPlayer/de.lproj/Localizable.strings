@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Alle Elemente werden geladen…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "Teil %1$d von %2$d";
+"daisy_heading_continued" = "%@, Fortsetzung";
+"daisy_import_text_only" = "„%@“ wurde nicht importiert: Es ist ein DAISY-Buch nur mit Text, ohne Audioaufnahme. BookPlayer spielt DAISY-Hörbücher ab.";
+"daisy_import_protected" = "„%@“ wurde nicht importiert: Es ist ein geschütztes DAISY-Buch, das sich nur in Playern öffnen lässt, die die Bibliothek zulässt.";
+"daisy_import_no_audio" = "„%@“ wurde nicht importiert: Es ist ein DAISY-Hörbuch, aber seine Audiodateien fehlen.";
+"daisy_import_unreadable" = "„%@“ wurde nicht importiert: Es sieht aus wie ein DAISY-Buch, aber sein Inhaltsverzeichnis lässt sich nicht lesen.";
+"daisy_import_failed" = "„%1$@“ wurde nicht importiert: %2$@";
+"import_failure_unreadable_zip" = "„%@“ konnte nicht geöffnet werden. Die Datei ist möglicherweise beschädigt oder nicht vollständig heruntergeladen.";
+"import_failure_file_kept" = "„%@“ wurde behalten und wird dir daher erneut zum Import angeboten. Dann kannst du die Datei entfernen.";
+"daisy_delete_folder_only_warning" = "Dies ist ein DAISY-Buch. Wenn du nur den Ordner löschst, gehen auch seine Überschriften und Seiten verloren; die Audiodateien bleiben erhalten.";
+"daisy_contents_title" = "Inhalt";
+"daisy_navigate_by" = "Navigieren nach";
+"daisy_unit_headings" = "Überschriften";
+"daisy_unit_level" = "Ebene %d";
+"daisy_unit_pages" = "Seiten";
+"daisy_unit_bookmarks" = "Lesezeichen";
+"daisy_rotor_headings" = "Überschriften im Buch";
+"daisy_rotor_level" = "Überschriften der Ebene %d";
+"daisy_next_heading" = "Nächste Überschrift";
+"daisy_previous_heading" = "Vorherige Überschrift";
+"daisy_next_level" = "Nächste Überschrift der Ebene %d";
+"daisy_previous_level" = "Vorherige Überschrift der Ebene %d";
+"daisy_next_page" = "Nächste Seite";
+"daisy_previous_page" = "Vorherige Seite";
+"daisy_next_bookmark" = "Nächstes Lesezeichen";
+"daisy_previous_bookmark" = "Vorheriges Lesezeichen";
+"daisy_no_next_heading" = "Keine nächste Überschrift";
+"daisy_no_previous_heading" = "Keine vorherige Überschrift";
+"daisy_no_next_level" = "Keine nächste Überschrift der Ebene %d";
+"daisy_no_previous_level" = "Keine vorherige Überschrift der Ebene %d";
+"daisy_no_next_page" = "Keine nächste Seite";
+"daisy_no_previous_page" = "Keine vorherige Seite";
+"daisy_no_next_bookmark" = "Kein nächstes Lesezeichen";
+"daisy_no_previous_bookmark" = "Kein vorheriges Lesezeichen";
+"daisy_page_title" = "Seite %@";
+"daisy_heading_untitled" = "Unbenannte Überschrift";
+"daisy_bookmark_at" = "Lesezeichen bei %@";
+"daisy_position_start" = "Anfang des Buchs";
+"daisy_position_hint" = "Verwende hier den Rotor, um dich nach Überschriften, Seiten oder Lesezeichen durch das Buch zu bewegen.";
+"daisy_go_to_page" = "Gehe zu Seite";
+"daisy_page_field" = "Seite";
+"daisy_go_button" = "Los";
+"daisy_page_not_found" = "Dieses Buch hat keine Seite %@.";
+"daisy_page_not_found_range" = "Dieses Buch hat keine Seite %1$@. Seine Seiten reichen von %2$@ bis %3$@.";
+"daisy_reduced_compatibility_notice" = "Dieses Buch wird nicht genau so abgespielt, wie es veröffentlicht wurde. BookPlayer spielt seine Audiodateien am Stück ab, während dieses Buch darin hin und her springt. Deshalb hörst du vielleicht eine Passage an der falschen Stelle oder eine, die das Buch eigentlich auslässt. Überschriften und Seiten bringen dich trotzdem an die richtige Stelle.";

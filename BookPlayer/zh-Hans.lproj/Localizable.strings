@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "正在载入所有项目…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "第%1$d卷（共%2$d卷）";
+"daisy_heading_continued" = "%@（续）";
+"daisy_import_text_only" = "未导入“%@”：这是一本只有文字、没有录音的 DAISY 图书。BookPlayer 播放的是 DAISY 有声读物。";
+"daisy_import_protected" = "未导入“%@”：这是一本受保护的 DAISY 图书，只能在图书馆认可的播放器中打开。";
+"daisy_import_no_audio" = "未导入“%@”：这是一本 DAISY 有声读物，但缺少其音频文件。";
+"daisy_import_unreadable" = "未导入“%@”：它看起来是 DAISY 图书，但无法读取其目录。";
+"daisy_import_failed" = "未导入“%1$@”：%2$@";
+"import_failure_unreadable_zip" = "无法打开“%@”。文件可能已损坏或未完整下载。";
+"import_failure_file_kept" = "已保留“%@”，因此会再次提示您导入。届时您可以将其移除。";
+"daisy_delete_folder_only_warning" = "这是一本 DAISY 图书。仅删除文件夹也会移除其标题和页码；音频文件会保留。";
+"daisy_contents_title" = "目录";
+"daisy_navigate_by" = "导航单位";
+"daisy_unit_headings" = "标题";
+"daisy_unit_level" = "第%d级";
+"daisy_unit_pages" = "页面";
+"daisy_unit_bookmarks" = "书签";
+"daisy_rotor_headings" = "书中的标题";
+"daisy_rotor_level" = "%d级标题";
+"daisy_next_heading" = "下一个标题";
+"daisy_previous_heading" = "上一个标题";
+"daisy_next_level" = "下一个%d级标题";
+"daisy_previous_level" = "上一个%d级标题";
+"daisy_next_page" = "下一页";
+"daisy_previous_page" = "上一页";
+"daisy_next_bookmark" = "下一个书签";
+"daisy_previous_bookmark" = "上一个书签";
+"daisy_no_next_heading" = "没有下一个标题";
+"daisy_no_previous_heading" = "没有上一个标题";
+"daisy_no_next_level" = "没有下一个%d级标题";
+"daisy_no_previous_level" = "没有上一个%d级标题";
+"daisy_no_next_page" = "没有下一页";
+"daisy_no_previous_page" = "没有上一页";
+"daisy_no_next_bookmark" = "没有下一个书签";
+"daisy_no_previous_bookmark" = "没有上一个书签";
+"daisy_page_title" = "第%@页";
+"daisy_heading_untitled" = "未命名标题";
+"daisy_bookmark_at" = "%@处的书签";
+"daisy_position_start" = "本书开头";
+"daisy_position_hint" = "在此处使用转子，可按标题、页面或书签在书中移动。";
+"daisy_go_to_page" = "前往页面";
+"daisy_page_field" = "页码";
+"daisy_go_button" = "前往";
+"daisy_page_not_found" = "本书没有第%@页。";
+"daisy_page_not_found_range" = "本书没有第%1$@页。本书页码从%2$@到%3$@。";
+"daisy_reduced_compatibility_notice" = "本书无法完全按照出版时的方式播放。BookPlayer 会从头到尾连续播放其音频文件，而本书会在这些文件内部来回跳转，因此您可能会听到位置不对的段落，或本书原本略过的段落。标题和页码仍会将您带到正确的位置。";

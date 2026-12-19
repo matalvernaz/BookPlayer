@@ -93,6 +93,7 @@ struct MainView: View {
           playbackService: playbackService,
           playerManager: playerManager,
           syncService: syncService,
+          daisyPlayback: AppServices.shared.daisyPlayback
         )
       }
       .presentationBackground(.clear)

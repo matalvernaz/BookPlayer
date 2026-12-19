@@ -250,7 +250,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, BPLogger {
     }
   }
 
-  // For now, seek forward/backward and next/previous track perform the same function
+  // Seek forward/backward and next/previous track perform the same function, except that in a DAISY
+  // book next/previous track move by heading, page or bookmark (fork)
   func setupMPSkipRemoteCommands() {
     let center = MPRemoteCommandCenter.shared()
     // Forward
@@ -269,7 +270,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, BPLogger {
     center.nextTrackCommand.addTarget { (_) -> MPRemoteCommandHandlerStatus in
       guard let playerManager = AppServices.shared.coreServices?.playerManager else { return .commandFailed }
 
-      playerManager.forward()
+      /// Fork: a DAISY book moves to its next heading, page or bookmark, as "Navigate by" says
+      AppServices.shared.daisyPlayback.nextTrack(fallback: playerManager.forward)
       return .success
     }
 
@@ -303,7 +305,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, BPLogger {
     center.previousTrackCommand.addTarget { (_) -> MPRemoteCommandHandlerStatus in
       guard let playerManager = AppServices.shared.coreServices?.playerManager else { return .commandFailed }
 
-      playerManager.rewind()
+      /// Fork: a DAISY book moves to its previous heading, page or bookmark
+      AppServices.shared.daisyPlayback.previousTrack(fallback: playerManager.rewind)
       return .success
     }
 

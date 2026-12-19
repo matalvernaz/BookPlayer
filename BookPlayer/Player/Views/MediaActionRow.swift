@@ -6,6 +6,7 @@
 //  Copyright © 2026 BookPlayer LLC. All rights reserved.
 //
 
+import BookPlayerKit
 import SwiftUI
 
 struct MediaActionRow<TimerPopover: View>: View {
@@ -21,6 +22,8 @@ struct MediaActionRow<TimerPopover: View>: View {
   /// A fixed gap that keeps the buttons together in the middle; without one they spread
   /// evenly across the row
   var buttonSpacing: CGFloat? = nil
+  /// Fork: the list button opens a DAISY book's Contents, unless it's set to open bookmarks
+  var opensContents = false
   let onActionTapped: (MediaAction) -> Void
   @ViewBuilder let timerPopover: () -> TimerPopover
     
@@ -43,6 +46,12 @@ struct MediaActionRow<TimerPopover: View>: View {
   }
   
   func accessibilityText(_ ma: MediaAction) -> String {
+    if ma == .chapters,
+      opensContents,
+      !UserDefaults.standard.bool(forKey: Constants.UserDefaults.playerListPrefersBookmarks)
+    {
+      return "daisy_contents_title".localized
+    }
     return ma == .speed
       ? "\(speedText) \("speed_title".localized)"
       : ma.accessibilityLabel

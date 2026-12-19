@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "جارٍ تحميل كل العناصر…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "الجزء %1$d من %2$d";
+"daisy_heading_continued" = "%@، تابع";
+"daisy_import_text_only" = "لم يتم استيراد «%@»: إنه كتاب DAISY نصي فقط، بلا صوت مسجّل. يشغّل BookPlayer كتب DAISY الصوتية.";
+"daisy_import_protected" = "لم يتم استيراد «%@»: إنه كتاب DAISY محمي، لا يُفتح إلا في المشغّلات التي تعتمدها المكتبة.";
+"daisy_import_no_audio" = "لم يتم استيراد «%@»: إنه كتاب DAISY صوتي، لكن ملفاته الصوتية مفقودة.";
+"daisy_import_unreadable" = "لم يتم استيراد «%@»: يبدو أنه كتاب DAISY، لكن تتعذّر قراءة جدول محتوياته.";
+"daisy_import_failed" = "لم يتم استيراد «%1$@»: %2$@";
+"import_failure_unreadable_zip" = "تعذّر فتح «%@». ربما يكون تالفًا أو لم يكتمل تنزيله.";
+"import_failure_file_kept" = "تم الاحتفاظ بـ«%@»، لذا سيُعرض عليك استيراده مرة أخرى. يمكنك إزالته حينها.";
+"daisy_delete_folder_only_warning" = "هذا كتاب DAISY. حذف المجلد وحده يزيل أيضًا عناوينه وصفحاته، أما ملفاته الصوتية فتبقى.";
+"daisy_contents_title" = "المحتويات";
+"daisy_navigate_by" = "التنقل حسب";
+"daisy_unit_headings" = "العناوين";
+"daisy_unit_level" = "المستوى %d";
+"daisy_unit_pages" = "الصفحات";
+"daisy_unit_bookmarks" = "الإشارات المرجعية";
+"daisy_rotor_headings" = "العناوين داخل الكتاب";
+"daisy_rotor_level" = "عناوين المستوى %d";
+"daisy_next_heading" = "العنوان التالي";
+"daisy_previous_heading" = "العنوان السابق";
+"daisy_next_level" = "العنوان التالي من المستوى %d";
+"daisy_previous_level" = "العنوان السابق من المستوى %d";
+"daisy_next_page" = "الصفحة التالية";
+"daisy_previous_page" = "الصفحة السابقة";
+"daisy_next_bookmark" = "الإشارة المرجعية التالية";
+"daisy_previous_bookmark" = "الإشارة المرجعية السابقة";
+"daisy_no_next_heading" = "لا يوجد عنوان تالٍ";
+"daisy_no_previous_heading" = "لا يوجد عنوان سابق";
+"daisy_no_next_level" = "لا يوجد عنوان تالٍ من المستوى %d";
+"daisy_no_previous_level" = "لا يوجد عنوان سابق من المستوى %d";
+"daisy_no_next_page" = "لا توجد صفحة تالية";
+"daisy_no_previous_page" = "لا توجد صفحة سابقة";
+"daisy_no_next_bookmark" = "لا توجد إشارة مرجعية تالية";
+"daisy_no_previous_bookmark" = "لا توجد إشارة مرجعية سابقة";
+"daisy_page_title" = "الصفحة %@";
+"daisy_heading_untitled" = "عنوان بلا نص";
+"daisy_bookmark_at" = "إشارة مرجعية عند %@";
+"daisy_position_start" = "بداية الكتاب";
+"daisy_position_hint" = "استخدم الدوّار هنا للتنقل في الكتاب حسب العنوان أو الصفحة أو الإشارة المرجعية.";
+"daisy_go_to_page" = "الانتقال إلى صفحة";
+"daisy_page_field" = "الصفحة";
+"daisy_go_button" = "انتقال";
+"daisy_page_not_found" = "لا توجد صفحة %@ في هذا الكتاب.";
+"daisy_page_not_found_range" = "لا توجد صفحة %1$@ في هذا الكتاب. صفحاته من %2$@ إلى %3$@.";
+"daisy_reduced_compatibility_notice" = "لا يُشغَّل هذا الكتاب تمامًا كما نُشر. يشغّل BookPlayer ملفاته الصوتية على التوالي من البداية إلى النهاية، بينما يتنقل هذا الكتاب داخلها من موضع إلى آخر، لذا قد تسمع مقطعًا في غير موضعه أو مقطعًا يتخطاه الكتاب. ولا تزال العناوين والصفحات تنقلك إلى الموضع الصحيح.";

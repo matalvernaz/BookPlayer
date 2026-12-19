@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Läser in alla objekt…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "del %1$d av %2$d";
+"daisy_heading_continued" = "%@, fortsättning";
+"daisy_import_text_only" = "”%@” importerades inte: det är en DAISY-bok med bara text, utan inspelat ljud. BookPlayer spelar upp DAISY-ljudböcker.";
+"daisy_import_protected" = "”%@” importerades inte: det är en skyddad DAISY-bok, som bara kan öppnas i spelare som biblioteket godkänner.";
+"daisy_import_no_audio" = "”%@” importerades inte: det är en DAISY-ljudbok, men dess ljudfiler saknas.";
+"daisy_import_unreadable" = "”%@” importerades inte: det ser ut som en DAISY-bok, men dess innehållsförteckning kan inte läsas.";
+"daisy_import_failed" = "”%1$@” importerades inte: %2$@";
+"import_failure_unreadable_zip" = "”%@” kunde inte öppnas. Filen kan vara skadad eller inte helt nedladdad.";
+"import_failure_file_kept" = "”%@” behölls, så den erbjuds för import igen. Då kan du ta bort den.";
+"daisy_delete_folder_only_warning" = "Det här är en DAISY-bok. Om du bara tar bort mappen försvinner även bokens rubriker och sidor; ljudfilerna finns kvar.";
+"daisy_contents_title" = "Innehåll";
+"daisy_navigate_by" = "Navigera efter";
+"daisy_unit_headings" = "Rubriker";
+"daisy_unit_level" = "Nivå %d";
+"daisy_unit_pages" = "Sidor";
+"daisy_unit_bookmarks" = "Bokmärken";
+"daisy_rotor_headings" = "Bokens rubriker";
+"daisy_rotor_level" = "Rubriker på nivå %d";
+"daisy_next_heading" = "Nästa rubrik";
+"daisy_previous_heading" = "Föregående rubrik";
+"daisy_next_level" = "Nästa rubrik på nivå %d";
+"daisy_previous_level" = "Föregående rubrik på nivå %d";
+"daisy_next_page" = "Nästa sida";
+"daisy_previous_page" = "Föregående sida";
+"daisy_next_bookmark" = "Nästa bokmärke";
+"daisy_previous_bookmark" = "Föregående bokmärke";
+"daisy_no_next_heading" = "Ingen nästa rubrik";
+"daisy_no_previous_heading" = "Ingen föregående rubrik";
+"daisy_no_next_level" = "Ingen nästa rubrik på nivå %d";
+"daisy_no_previous_level" = "Ingen föregående rubrik på nivå %d";
+"daisy_no_next_page" = "Ingen nästa sida";
+"daisy_no_previous_page" = "Ingen föregående sida";
+"daisy_no_next_bookmark" = "Inget nästa bokmärke";
+"daisy_no_previous_bookmark" = "Inget föregående bokmärke";
+"daisy_page_title" = "Sida %@";
+"daisy_heading_untitled" = "Namnlös rubrik";
+"daisy_bookmark_at" = "Bokmärke vid %@";
+"daisy_position_start" = "Bokens början";
+"daisy_position_hint" = "Använd rotorn här för att gå igenom boken efter rubrik, sida eller bokmärke.";
+"daisy_go_to_page" = "Gå till sida";
+"daisy_page_field" = "Sida";
+"daisy_go_button" = "Gå";
+"daisy_page_not_found" = "Det finns ingen sida %@ i den här boken.";
+"daisy_page_not_found_range" = "Det finns ingen sida %1$@ i den här boken. Sidorna går från %2$@ till %3$@.";
+"daisy_reduced_compatibility_notice" = "Den här boken spelas inte upp exakt som den gavs ut. BookPlayer spelar upp ljudfilerna rakt igenom, men den här boken hoppar fram och tillbaka i dem, så du kan höra ett avsnitt på fel ställe eller ett som boken hoppar över. Rubriker och sidor tar dig fortfarande till rätt ställe.";

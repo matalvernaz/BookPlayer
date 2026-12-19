@@ -60,6 +60,14 @@ struct ItemDetailsView: View {
         )
       }
 
+      if let notice = viewModel.daisyCompatibilityNotice {
+        Section {
+          Text(notice)
+            .bpFont(.footnote)
+            .foregroundStyle(theme.secondaryColor)
+        }
+      }
+
       ItemDetailsFooterSectionView(
         originalFileName: viewModel.originalFileName,
         progress: viewModel.progress,

@@ -551,6 +551,10 @@ extension ItemListViewModel {
     {
       title = String(format: "delete_single_item_title".localized, item.title)
       message = item.type == .folder ? "delete_single_playlist_description".localized : nil
+      // Fork: an unbound DAISY book's headings and pages live in its folder, so "folder only" loses them
+      if item.type == .folder, DAISYNavigation.exists(inBookFolder: item.fileURL), let description = message {
+        message = description + "\n\n" + "daisy_delete_folder_only_warning".localized
+      }
     } else {
       title = String.localizedStringWithFormat("delete_multiple_items_title".localized, selectedItems.count)
       message = "delete_multiple_items_description".localized

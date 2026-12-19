@@ -126,7 +126,11 @@ struct LibraryRootView: View {
           DispatchQueue.main.async {
             self.importOperationState.isOperationActive = false
             self.importOperationState.processingTitle = ""
-            self.handleOperationCompletion(.local(files: operation.processedFiles), suggestedFolderName: operation.suggestedFolderName)
+            self.handleOperationCompletion(
+              .local(files: operation.processedFiles),
+              suggestedFolderName: operation.suggestedFolderName,
+              importFailures: operation.failureMessages
+            )
           }
         }
 
@@ -194,6 +198,12 @@ struct LibraryRootView: View {
     }
   }
 
+  /// What an import couldn't bring in (fork), in the list's error alert
+  func showImportFailures(_ messages: [String]) {
+    guard !messages.isEmpty else { return }
+    loadingState.error = BookPlayerError.runtimeError(messages.joined(separator: "\n\n"))
+  }
+
   /// The person saw them: they're forgotten, and only they (one written meanwhile shows next time)
   func dismissShareImportFailures() {
     let shown = Set(shareImportFailures.map(\.id))
@@ -257,7 +267,8 @@ struct LibraryRootView: View {
     }
   }
 
-  func handleOperationCompletion(_ importSource: ImportSource, suggestedFolderName: String?) {
+  /// - Parameter importFailures: what didn't import (fork), said instead of the placement prompt
+  func handleOperationCompletion(_ importSource: ImportSource, suggestedFolderName: String?, importFailures: [String] = []) {
     let filesCount: Int
     switch importSource {
     case .local(let files):
@@ -267,6 +278,7 @@ struct LibraryRootView: View {
     }
     
     guard filesCount > 0 else {
+      showImportFailures(importFailures)
       return
     }
 
@@ -318,7 +330,10 @@ struct LibraryRootView: View {
       }
 
       /// Nothing created (no item in the batch could become a book): nothing to place
-      guard !processedItems.isEmpty else { return }
+      guard !processedItems.isEmpty else {
+        showImportFailures(importFailures)
+        return
+      }
       NotificationCenter.default.post(name: .importItemsInserted, object: nil)
 
       var itemIdentifiers = processedItems.map({ $0.relativePath })
@@ -357,6 +372,13 @@ struct LibraryRootView: View {
       listState.reloadAll(padding: itemIdentifiers.count)
 
       await hardcoverService.processAutoMatch(for: processedItems)
+
+      /// Fork: what didn't import is said instead of the placement prompt, as a taken name is: two
+      /// presentations at once would drop one
+      if !importFailures.isEmpty {
+        showImportFailures(importFailures + [nameTakenError?.localizedDescription].compactMap { $0 })
+        return
+      }
 
       /// Some names were taken in the folder, so the batch is split between it and the root: said
       /// instead of the placement prompt

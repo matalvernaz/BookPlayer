@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Chargement de tous les éléments…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "volume %1$d sur %2$d";
+"daisy_heading_continued" = "%@, suite";
+"daisy_import_text_only" = "« %@ » n’a pas été importé : c’est un livre DAISY en texte seul, sans enregistrement audio. BookPlayer lit les livres audio DAISY.";
+"daisy_import_protected" = "« %@ » n’a pas été importé : c’est un livre DAISY protégé, qui ne s’ouvre que dans les lecteurs agréés par la bibliothèque.";
+"daisy_import_no_audio" = "« %@ » n’a pas été importé : c’est un livre audio DAISY, mais ses fichiers audio sont manquants.";
+"daisy_import_unreadable" = "« %@ » n’a pas été importé : il ressemble à un livre DAISY, mais sa table des matières est illisible.";
+"daisy_import_failed" = "« %1$@ » n’a pas été importé : %2$@";
+"import_failure_unreadable_zip" = "Impossible d’ouvrir « %@ ». Le fichier est peut-être endommagé ou pas entièrement téléchargé.";
+"import_failure_file_kept" = "« %@ » a été conservé : il vous sera donc proposé à nouveau pour l’importation. Vous pourrez le supprimer à ce moment-là.";
+"daisy_delete_folder_only_warning" = "Ceci est un livre DAISY. Supprimer uniquement le dossier supprime aussi ses titres et ses pages ; ses fichiers audio sont conservés.";
+"daisy_contents_title" = "Table des matières";
+"daisy_navigate_by" = "Naviguer par";
+"daisy_unit_headings" = "Titres";
+"daisy_unit_level" = "Niveau %d";
+"daisy_unit_pages" = "Pages";
+"daisy_unit_bookmarks" = "Signets";
+"daisy_rotor_headings" = "Titres du livre";
+"daisy_rotor_level" = "Titres de niveau %d";
+"daisy_next_heading" = "Titre suivant";
+"daisy_previous_heading" = "Titre précédent";
+"daisy_next_level" = "Titre de niveau %d suivant";
+"daisy_previous_level" = "Titre de niveau %d précédent";
+"daisy_next_page" = "Page suivante";
+"daisy_previous_page" = "Page précédente";
+"daisy_next_bookmark" = "Signet suivant";
+"daisy_previous_bookmark" = "Signet précédent";
+"daisy_no_next_heading" = "Aucun titre suivant";
+"daisy_no_previous_heading" = "Aucun titre précédent";
+"daisy_no_next_level" = "Aucun titre de niveau %d suivant";
+"daisy_no_previous_level" = "Aucun titre de niveau %d précédent";
+"daisy_no_next_page" = "Aucune page suivante";
+"daisy_no_previous_page" = "Aucune page précédente";
+"daisy_no_next_bookmark" = "Aucun signet suivant";
+"daisy_no_previous_bookmark" = "Aucun signet précédent";
+"daisy_page_title" = "Page %@";
+"daisy_heading_untitled" = "Titre sans intitulé";
+"daisy_bookmark_at" = "Signet à %@";
+"daisy_position_start" = "Début du livre";
+"daisy_position_hint" = "Utilisez le rotor ici pour parcourir le livre par titre, page ou signet.";
+"daisy_go_to_page" = "Aller à la page";
+"daisy_page_field" = "Page";
+"daisy_go_button" = "Aller";
+"daisy_page_not_found" = "Ce livre n’a pas de page %@.";
+"daisy_page_not_found_range" = "Ce livre n’a pas de page %1$@. Ses pages vont de %2$@ à %3$@.";
+"daisy_reduced_compatibility_notice" = "Ce livre n’est pas lu exactement tel qu’il a été publié. BookPlayer lit ses fichiers audio d’un bout à l’autre, alors que ce livre saute d’un endroit à l’autre à l’intérieur, si bien que vous risquez d’entendre un passage au mauvais endroit, ou un passage que le livre omet. Les titres et les pages vous mènent toujours au bon endroit.";

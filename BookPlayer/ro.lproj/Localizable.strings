@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Se încarcă toate elementele…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "partea %1$d din %2$d";
+"daisy_heading_continued" = "%@, continuare";
+"daisy_import_text_only" = "Cartea „%@” nu a fost importată: este o carte DAISY doar cu text, fără înregistrare audio. BookPlayer redă cărți audio DAISY.";
+"daisy_import_protected" = "Cartea „%@” nu a fost importată: este o carte DAISY protejată, care se deschide doar în playerele aprobate de bibliotecă.";
+"daisy_import_no_audio" = "Cartea „%@” nu a fost importată: este o carte audio DAISY, dar îi lipsesc fișierele audio.";
+"daisy_import_unreadable" = "Cartea „%@” nu a fost importată: pare o carte DAISY, dar cuprinsul ei nu poate fi citit.";
+"daisy_import_failed" = "Cartea „%1$@” nu a fost importată: %2$@";
+"import_failure_unreadable_zip" = "Fișierul „%@” nu a putut fi deschis. Poate fi deteriorat sau descărcat incomplet.";
+"import_failure_file_kept" = "Fișierul „%@” a fost păstrat, așa că vi se va oferi din nou pentru import. Atunci îl puteți elimina.";
+"daisy_delete_folder_only_warning" = "Aceasta este o carte DAISY. Dacă ștergeți doar folderul, se elimină și titlurile și paginile cărții; fișierele audio rămân.";
+"daisy_contents_title" = "Cuprins";
+"daisy_navigate_by" = "Navigare după";
+"daisy_unit_headings" = "Titluri";
+"daisy_unit_level" = "Nivelul %d";
+"daisy_unit_pages" = "Pagini";
+"daisy_unit_bookmarks" = "Marcaje";
+"daisy_rotor_headings" = "Titlurile din carte";
+"daisy_rotor_level" = "Titluri de nivelul %d";
+"daisy_next_heading" = "Titlul următor";
+"daisy_previous_heading" = "Titlul anterior";
+"daisy_next_level" = "Titlul următor de nivelul %d";
+"daisy_previous_level" = "Titlul anterior de nivelul %d";
+"daisy_next_page" = "Pagina următoare";
+"daisy_previous_page" = "Pagina anterioară";
+"daisy_next_bookmark" = "Marcajul următor";
+"daisy_previous_bookmark" = "Marcajul anterior";
+"daisy_no_next_heading" = "Niciun titlu următor";
+"daisy_no_previous_heading" = "Niciun titlu anterior";
+"daisy_no_next_level" = "Niciun titlu următor de nivelul %d";
+"daisy_no_previous_level" = "Niciun titlu anterior de nivelul %d";
+"daisy_no_next_page" = "Nicio pagină următoare";
+"daisy_no_previous_page" = "Nicio pagină anterioară";
+"daisy_no_next_bookmark" = "Niciun marcaj următor";
+"daisy_no_previous_bookmark" = "Niciun marcaj anterior";
+"daisy_page_title" = "Pagina %@";
+"daisy_heading_untitled" = "Titlu fără text";
+"daisy_bookmark_at" = "Marcaj la %@";
+"daisy_position_start" = "Începutul cărții";
+"daisy_position_hint" = "Folosiți rotorul aici pentru a vă deplasa prin carte după titlu, pagină sau marcaj.";
+"daisy_go_to_page" = "Salt la pagină";
+"daisy_page_field" = "Pagină";
+"daisy_go_button" = "Salt";
+"daisy_page_not_found" = "Această carte nu are pagina %@.";
+"daisy_page_not_found_range" = "Această carte nu are pagina %1$@. Paginile ei sunt de la %2$@ la %3$@.";
+"daisy_reduced_compatibility_notice" = "Această carte nu se redă exact așa cum a fost publicată. BookPlayer îi redă fișierele audio de la cap la coadă, iar această carte sare dintr-un loc în altul în interiorul lor, așa că s-ar putea să auziți un pasaj la locul greșit sau unul pe care cartea îl omite. Titlurile și paginile vă duc în continuare la locul potrivit.";

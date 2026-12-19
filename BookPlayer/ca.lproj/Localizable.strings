@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "S’estan carregant tots els elements…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "volum %1$d de %2$d";
+"daisy_heading_continued" = "%@, continuació";
+"daisy_import_text_only" = "No s’ha importat «%@»: és un llibre DAISY només de text, sense àudio enregistrat. El BookPlayer reprodueix audiollibres DAISY.";
+"daisy_import_protected" = "No s’ha importat «%@»: és un llibre DAISY protegit, que només s’obre en reproductors aprovats per la biblioteca.";
+"daisy_import_no_audio" = "No s’ha importat «%@»: és un audiollibre DAISY, però en falten els fitxers d’àudio.";
+"daisy_import_unreadable" = "No s’ha importat «%@»: sembla un llibre DAISY, però no se’n pot llegir l’índex.";
+"daisy_import_failed" = "No s’ha importat «%1$@»: %2$@";
+"import_failure_unreadable_zip" = "No s’ha pogut obrir «%@». Pot ser que estigui malmès o que no s’hagi baixat del tot.";
+"import_failure_file_kept" = "S’ha conservat «%@», de manera que se us tornarà a oferir per importar-lo. Llavors el podreu suprimir.";
+"daisy_delete_folder_only_warning" = "Aquest és un llibre DAISY. Si esborreu només la carpeta, també se n’eliminen els encapçalaments i les pàgines; els fitxers d’àudio es conserven.";
+"daisy_contents_title" = "Índex";
+"daisy_navigate_by" = "Navega per";
+"daisy_unit_headings" = "Encapçalaments";
+"daisy_unit_level" = "Nivell %d";
+"daisy_unit_pages" = "Pàgines";
+"daisy_unit_bookmarks" = "Marcadors";
+"daisy_rotor_headings" = "Encapçalaments del llibre";
+"daisy_rotor_level" = "Encapçalaments de nivell %d";
+"daisy_next_heading" = "Encapçalament següent";
+"daisy_previous_heading" = "Encapçalament anterior";
+"daisy_next_level" = "Encapçalament següent de nivell %d";
+"daisy_previous_level" = "Encapçalament anterior de nivell %d";
+"daisy_next_page" = "Pàgina següent";
+"daisy_previous_page" = "Pàgina anterior";
+"daisy_next_bookmark" = "Marcador següent";
+"daisy_previous_bookmark" = "Marcador anterior";
+"daisy_no_next_heading" = "No hi ha cap encapçalament següent";
+"daisy_no_previous_heading" = "No hi ha cap encapçalament anterior";
+"daisy_no_next_level" = "No hi ha cap encapçalament següent de nivell %d";
+"daisy_no_previous_level" = "No hi ha cap encapçalament anterior de nivell %d";
+"daisy_no_next_page" = "No hi ha cap pàgina següent";
+"daisy_no_previous_page" = "No hi ha cap pàgina anterior";
+"daisy_no_next_bookmark" = "No hi ha cap marcador següent";
+"daisy_no_previous_bookmark" = "No hi ha cap marcador anterior";
+"daisy_page_title" = "Pàgina %@";
+"daisy_heading_untitled" = "Encapçalament sense títol";
+"daisy_bookmark_at" = "Marcador a %@";
+"daisy_position_start" = "Inici del llibre";
+"daisy_position_hint" = "Utilitzeu el rotor aquí per recórrer el llibre per encapçalaments, pàgines o marcadors.";
+"daisy_go_to_page" = "Ves a la pàgina";
+"daisy_page_field" = "Pàgina";
+"daisy_go_button" = "Ves-hi";
+"daisy_page_not_found" = "Aquest llibre no té cap pàgina %@.";
+"daisy_page_not_found_range" = "Aquest llibre no té cap pàgina %1$@. Les pàgines van de la %2$@ a la %3$@.";
+"daisy_reduced_compatibility_notice" = "Aquest llibre no es reprodueix exactament tal com es va publicar. El BookPlayer en reprodueix els fitxers d’àudio de cap a cap, però aquest llibre salta d’un lloc a l’altre dins d’aquests fitxers, així que podríeu sentir un fragment fora de lloc o un que el llibre omet. Els encapçalaments i les pàgines encara us porten al lloc correcte.";

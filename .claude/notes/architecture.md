@@ -633,6 +633,78 @@ filteredByIdentifier:)`): author from the 3GP author, ©ART, aART, ID3's
 original artist and TPE2 (the ID3 album artist); title from TALB, ©alb and
 TOAL. A file that read an author or title before reads the same one.
 
+## DAISY books (December 2026)
+
+DAISY 2.02 and DAISY 3 audio books (what CELA, NNELS and other libraries for
+print-disabled readers lend) import as bound books and play with heading and
+page navigation. Plan and decisions: `~/scratch/bookplayer-daisy/PLAN.md` on
+the homelab. A DAISY Online (DODP) client for CELA is the next step, see
+`dodp-direction.md`.
+
+- Parsing (`BookPlayer/DAISY/`, app target only): `DAISYPackageLocator` finds
+  books in an unpacked folder (`ncc.html`, or an OPF with an NCX), and
+  `DAISYBookParser` turns one into `DAISYNavigation` (`Shared/DAISY/`): the
+  audio files in reading order, headings (levels 1 to 6), pages, skippable
+  passages and anything that stops the files playing straight through as the
+  book's own timeline says. The markup parser is forgiving on purpose: real
+  `ncc.html` files are malformed HTML. Text-only and protected (PDTB2) books
+  are refused with a message, never imported as loose files.
+- Landing (`DAISYPackageImporter`): a book is laid out in staging inside the
+  unpacked folder (audio renamed `001 - <name>` in reading order, the book's
+  own files under `.daisy/book/`, `.daisy/navigation.json`, and a landing
+  journal `.daisy/landing.json`), then moved into Processed in one move. The
+  library's insert (`LibraryService+DAISY.applyDAISYLanding`) binds it,
+  titles each file by the heading it starts with ("Part 2, continued" for one
+  that starts mid-section, the book's title for one before the first heading,
+  unless the file's own tags gave it a title) and ranks the files in reading
+  order; the journal is marked complete after the save.
+- The source: the journal names the app's own source zip or folder (and the
+  book's folder inside it) before the move. The import removes the source
+  once every book in it is in and nothing else of it is still to come:
+  straight away when it held only books, at `ImportOperation.finish` when
+  other files in it were still being imported; it sets `releasesSource` in
+  the journals first. A refused or unreadable source is kept and said
+  (`ImportOperation.failureMessages`, shown by `LibraryRootView`). Importing
+  a kept source again skips the books it already landed (same source, same
+  folder in it, same identifier, not yet released), so a retry or a re-import
+  after a kill never brings a book in twice.
+- If the app dies between the move and the save, `DAISYLandingCompleter`
+  finishes the landing at the next launch, removing the source only if the
+  journal says the import was done with it and the file at that path is still
+  the one the book came from (`SourceFingerprint`: file number, size, date;
+  another file saved under the same name since is left alone). It runs once per launch and only
+  touches journals another launch wrote (`DAISYLandingJournal.currentSession`):
+  a landing of this launch belongs to its import, and finishing it here would
+  put the book in the library twice.
+- A bound DAISY book's order is never changed: `sortContents` and
+  `freezeVisibleOrder` refuse it (`isBoundDAISYBook`), and binding a folder
+  with DAISY navigation puts its files back in reading order. Every saved
+  time in the book depends on that order.
+- Playback (`DAISYPlaybackController`, owned by `AppServices`): follows the
+  player, reads the navigation of a bound book that has one, and places it on
+  the loaded timeline (`DAISYPlaybackNavigation`, positions are per file and
+  only become book times here). A mark at a later file's very start is placed
+  `fileStartMargin` (1 ms) inside it: `PlaybackService` cuts each chapter's
+  start to 5 decimals but not the previous chapter's end, so the exact start
+  can fall in the previous file, and a jump there loaded that file at its end
+  and left the player screen on the wrong chapter. The player shows previous/next by the chosen
+  unit, "Navigate by" (adjustable: any heading, each level, pages, bookmarks;
+  remembered per book in `UserDefaults.standard`) and the position line,
+  which carries UIKit custom rotors (`DAISYPositionView`): a rotor there has
+  to move playback, which SwiftUI rotors can't. The list button opens
+  Contents (headings with VoiceOver heading levels, pages, chapters); Go to
+  page is in Contents and the More menu. The remote's next/previous track
+  move by the unit in a DAISY book and skip as before in any other. The
+  player's change of book reaches the controller a moment late, so every
+  move and position check first asks the player which book it has now
+  (`currentItemPath`) and does nothing with marks of a book it has left.
+- Books that don't play straight through (gaps, a clip played twice or out
+  of order) still play file by file; the navigation marks them reduced
+  compatibility and Contents and the book's details say so.
+- Not yet: the watch (plays by chapters), the iPhone Duo list panel (shows
+  chapters, not Contents), skipping skippable passages, Hummingbird downloads
+  keeping navigation.
+
 ## Session-expired vs sign-in 401
 
 Sign-in 401 = wrong credentials (different UX path). A mid-session

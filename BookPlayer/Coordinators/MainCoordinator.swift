@@ -43,6 +43,8 @@ class MainCoordinator: NSObject {
   private let mediaServerSourceTracker: MediaServerSourceTracker
   /// Binds bind-flagged folder downloads into books
   private let boundBookCompleter: MediaServerBoundBookCompleter
+  /// Finishes DAISY book imports an earlier session left half done (fork)
+  private let daisyLandingCompleter: DAISYLandingCompleter
   /// Returns a Hummingbird book when the user deletes it (fork)
   private let hummingbirdLoanReturns: HummingbirdLoanReturns
   /// Returns and deletes Hummingbird books whose loan ran out (fork)
@@ -137,6 +139,13 @@ class MainCoordinator: NSObject {
       libraryService: coreServices.libraryService,
       downloadService: singleFileDownloadService
     )
+    let daisyLandingCompleter = DAISYLandingCompleter(
+      libraryService: coreServices.libraryService,
+      syncService: coreServices.syncService
+    )
+    self.daisyLandingCompleter = daisyLandingCompleter
+    // Once per launch, beside any import: it only finishes what an earlier launch left (see the completer)
+    Task { await daisyLandingCompleter.sweep() }
 
     self.hardcoverService = coreServices.hardcoverService
     self.preferencesService = coreServices.preferencesService

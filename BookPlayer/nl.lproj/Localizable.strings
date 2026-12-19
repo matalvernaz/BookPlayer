@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Alle items worden geladen…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "deel %1$d van %2$d";
+"daisy_heading_continued" = "%@, vervolg";
+"daisy_import_text_only" = "“%@” is niet geïmporteerd: het is een DAISY-boek met alleen tekst, zonder opgenomen audio. BookPlayer speelt DAISY-luisterboeken af.";
+"daisy_import_protected" = "“%@” is niet geïmporteerd: het is een beveiligd DAISY-boek, dat alleen opent in spelers die de bibliotheek goedkeurt.";
+"daisy_import_no_audio" = "“%@” is niet geïmporteerd: het is een DAISY-luisterboek, maar de audiobestanden ontbreken.";
+"daisy_import_unreadable" = "“%@” is niet geïmporteerd: het lijkt op een DAISY-boek, maar de inhoudsopgave kan niet worden gelezen.";
+"daisy_import_failed" = "“%1$@” is niet geïmporteerd: %2$@";
+"import_failure_unreadable_zip" = "“%@” kan niet worden geopend. Het bestand is mogelijk beschadigd of niet volledig gedownload.";
+"import_failure_file_kept" = "“%@” is bewaard en wordt je daarom opnieuw aangeboden om te importeren. Je kunt het dan verwijderen.";
+"daisy_delete_folder_only_warning" = "Dit is een DAISY-boek. Als je alleen de map verwijdert, verdwijnen ook de koppen en pagina’s van het boek; de audiobestanden blijven staan.";
+"daisy_contents_title" = "Inhoudsopgave";
+"daisy_navigate_by" = "Navigeren per";
+"daisy_unit_headings" = "Koppen";
+"daisy_unit_level" = "Niveau %d";
+"daisy_unit_pages" = "Pagina’s";
+"daisy_unit_bookmarks" = "Bladwijzers";
+"daisy_rotor_headings" = "Koppen in het boek";
+"daisy_rotor_level" = "Koppen van niveau %d";
+"daisy_next_heading" = "Volgende kop";
+"daisy_previous_heading" = "Vorige kop";
+"daisy_next_level" = "Volgende kop van niveau %d";
+"daisy_previous_level" = "Vorige kop van niveau %d";
+"daisy_next_page" = "Volgende pagina";
+"daisy_previous_page" = "Vorige pagina";
+"daisy_next_bookmark" = "Volgende bladwijzer";
+"daisy_previous_bookmark" = "Vorige bladwijzer";
+"daisy_no_next_heading" = "Geen volgende kop";
+"daisy_no_previous_heading" = "Geen vorige kop";
+"daisy_no_next_level" = "Geen volgende kop van niveau %d";
+"daisy_no_previous_level" = "Geen vorige kop van niveau %d";
+"daisy_no_next_page" = "Geen volgende pagina";
+"daisy_no_previous_page" = "Geen vorige pagina";
+"daisy_no_next_bookmark" = "Geen volgende bladwijzer";
+"daisy_no_previous_bookmark" = "Geen vorige bladwijzer";
+"daisy_page_title" = "Pagina %@";
+"daisy_heading_untitled" = "Naamloze kop";
+"daisy_bookmark_at" = "Bladwijzer op %@";
+"daisy_position_start" = "Begin van het boek";
+"daisy_position_hint" = "Gebruik hier de rotor om per kop, pagina of bladwijzer door het boek te gaan.";
+"daisy_go_to_page" = "Ga naar pagina";
+"daisy_page_field" = "Pagina";
+"daisy_go_button" = "Ga";
+"daisy_page_not_found" = "Dit boek heeft geen pagina %@.";
+"daisy_page_not_found_range" = "Dit boek heeft geen pagina %1$@. De pagina’s lopen van %2$@ tot en met %3$@.";
+"daisy_reduced_compatibility_notice" = "Dit boek wordt niet precies afgespeeld zoals het is uitgegeven. BookPlayer speelt de audiobestanden van begin tot eind af, terwijl dit boek erin heen en weer springt. Daardoor hoor je misschien een fragment op de verkeerde plek, of een fragment dat het boek overslaat. Koppen en pagina’s brengen je nog steeds naar de juiste plek.";

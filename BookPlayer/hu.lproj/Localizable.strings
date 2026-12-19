@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Az összes elem betöltése…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "%1$d. rész (összesen %2$d)";
+"daisy_heading_continued" = "%@, folytatás";
+"daisy_import_text_only" = "„%@” nem lett importálva: ez egy csak szöveget tartalmazó DAISY-könyv, hangfelvétel nélkül. A BookPlayer DAISY-hangoskönyveket játszik le.";
+"daisy_import_protected" = "„%@” nem lett importálva: ez egy védett DAISY-könyv, amely csak a könyvtár által jóváhagyott lejátszókban nyílik meg.";
+"daisy_import_no_audio" = "„%@” nem lett importálva: ez egy DAISY-hangoskönyv, de hiányoznak a hangfájljai.";
+"daisy_import_unreadable" = "„%@” nem lett importálva: DAISY-könyvnek tűnik, de a tartalomjegyzéke nem olvasható.";
+"daisy_import_failed" = "„%1$@” nem lett importálva: %2$@";
+"import_failure_unreadable_zip" = "„%@” nem nyitható meg. Lehet, hogy sérült, vagy nem töltődött le teljesen.";
+"import_failure_file_kept" = "„%@” megmaradt, ezért a BookPlayer újra felajánlja importálásra. Akkor eltávolíthatja.";
+"daisy_delete_folder_only_warning" = "Ez egy DAISY-könyv. Ha csak a mappát törli, a könyv címsorai és oldalai is törlődnek; a hangfájlok megmaradnak.";
+"daisy_contents_title" = "Tartalomjegyzék";
+"daisy_navigate_by" = "Navigálási egység";
+"daisy_unit_headings" = "Címsorok";
+"daisy_unit_level" = "%d. szint";
+"daisy_unit_pages" = "Oldalak";
+"daisy_unit_bookmarks" = "Könyvjelzők";
+"daisy_rotor_headings" = "A könyv címsorai";
+"daisy_rotor_level" = "%d. szintű címsorok";
+"daisy_next_heading" = "Következő címsor";
+"daisy_previous_heading" = "Előző címsor";
+"daisy_next_level" = "Következő %d. szintű címsor";
+"daisy_previous_level" = "Előző %d. szintű címsor";
+"daisy_next_page" = "Következő oldal";
+"daisy_previous_page" = "Előző oldal";
+"daisy_next_bookmark" = "Következő könyvjelző";
+"daisy_previous_bookmark" = "Előző könyvjelző";
+"daisy_no_next_heading" = "Nincs következő címsor";
+"daisy_no_previous_heading" = "Nincs előző címsor";
+"daisy_no_next_level" = "Nincs következő %d. szintű címsor";
+"daisy_no_previous_level" = "Nincs előző %d. szintű címsor";
+"daisy_no_next_page" = "Nincs következő oldal";
+"daisy_no_previous_page" = "Nincs előző oldal";
+"daisy_no_next_bookmark" = "Nincs következő könyvjelző";
+"daisy_no_previous_bookmark" = "Nincs előző könyvjelző";
+"daisy_page_title" = "%@. oldal";
+"daisy_heading_untitled" = "Névtelen címsor";
+"daisy_bookmark_at" = "Könyvjelző itt: %@";
+"daisy_position_start" = "A könyv eleje";
+"daisy_position_hint" = "Itt a rotorral címsoronként, oldalanként vagy könyvjelzőnként haladhat a könyvben.";
+"daisy_go_to_page" = "Ugrás oldalra";
+"daisy_page_field" = "Oldal";
+"daisy_go_button" = "Ugrás";
+"daisy_page_not_found" = "Ebben a könyvben nincs %@. oldal.";
+"daisy_page_not_found_range" = "Ebben a könyvben nincs %1$@. oldal. Az első oldal %2$@, az utolsó %3$@.";
+"daisy_reduced_compatibility_notice" = "Ez a könyv nem pontosan úgy szól, ahogyan kiadták. A BookPlayer az elejétől a végéig lejátssza a hangfájljait, ez a könyv viszont ugrál bennük, ezért előfordulhat, hogy egy részletet rossz helyen hall, vagy olyat, amelyet a könyv kihagy. A címsorok és az oldalak továbbra is a megfelelő helyre viszik.";

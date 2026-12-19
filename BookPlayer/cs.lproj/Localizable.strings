@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Načítání všech položek…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "část %1$d z %2$d";
+"daisy_heading_continued" = "%@, pokračování";
+"daisy_import_text_only" = "Kniha „%@“ nebyla importována: je to kniha DAISY pouze s textem, bez nahraného zvuku. BookPlayer přehrává zvukové knihy DAISY.";
+"daisy_import_protected" = "Kniha „%@“ nebyla importována: je to chráněná kniha DAISY, kterou lze otevřít jen v přehrávačích schválených knihovnou.";
+"daisy_import_no_audio" = "Kniha „%@“ nebyla importována: je to zvuková kniha DAISY, ale chybí její zvukové soubory.";
+"daisy_import_unreadable" = "Kniha „%@“ nebyla importována: vypadá jako kniha DAISY, ale její obsah nelze přečíst.";
+"daisy_import_failed" = "Kniha „%1$@“ nebyla importována: %2$@";
+"import_failure_unreadable_zip" = "Soubor „%@“ nelze otevřít. Může být poškozený nebo nebyl stažen celý.";
+"import_failure_file_kept" = "Soubor „%@“ byl ponechán, takže vám bude znovu nabídnut k importu. Pak ho můžete odstranit.";
+"daisy_delete_folder_only_warning" = "Toto je kniha DAISY. Smazáním pouze složky odstraníte i její nadpisy a strany; zvukové soubory zůstanou.";
+"daisy_contents_title" = "Obsah";
+"daisy_navigate_by" = "Navigovat po";
+"daisy_unit_headings" = "Nadpisy";
+"daisy_unit_level" = "Úroveň %d";
+"daisy_unit_pages" = "Strany";
+"daisy_unit_bookmarks" = "Záložky";
+"daisy_rotor_headings" = "Nadpisy knihy";
+"daisy_rotor_level" = "Nadpisy úrovně %d";
+"daisy_next_heading" = "Další nadpis";
+"daisy_previous_heading" = "Předchozí nadpis";
+"daisy_next_level" = "Další nadpis úrovně %d";
+"daisy_previous_level" = "Předchozí nadpis úrovně %d";
+"daisy_next_page" = "Další strana";
+"daisy_previous_page" = "Předchozí strana";
+"daisy_next_bookmark" = "Další záložka";
+"daisy_previous_bookmark" = "Předchozí záložka";
+"daisy_no_next_heading" = "Žádný další nadpis";
+"daisy_no_previous_heading" = "Žádný předchozí nadpis";
+"daisy_no_next_level" = "Žádný další nadpis úrovně %d";
+"daisy_no_previous_level" = "Žádný předchozí nadpis úrovně %d";
+"daisy_no_next_page" = "Žádná další strana";
+"daisy_no_previous_page" = "Žádná předchozí strana";
+"daisy_no_next_bookmark" = "Žádná další záložka";
+"daisy_no_previous_bookmark" = "Žádná předchozí záložka";
+"daisy_page_title" = "Strana %@";
+"daisy_heading_untitled" = "Nadpis bez názvu";
+"daisy_bookmark_at" = "Záložka v čase %@";
+"daisy_position_start" = "Začátek knihy";
+"daisy_position_hint" = "Pomocí rotoru se tu můžete pohybovat knihou po nadpisech, stranách nebo záložkách.";
+"daisy_go_to_page" = "Přejít na stranu";
+"daisy_page_field" = "Strana";
+"daisy_go_button" = "Přejít";
+"daisy_page_not_found" = "Tato kniha nemá stranu %@.";
+"daisy_page_not_found_range" = "Tato kniha nemá stranu %1$@. Její strany jsou od %2$@ do %3$@.";
+"daisy_reduced_compatibility_notice" = "Tato kniha se nepřehrává přesně tak, jak byla vydána. BookPlayer přehrává její zvukové soubory od začátku do konce, ale tato kniha v nich přeskakuje, takže můžete uslyšet pasáž na nesprávném místě nebo takovou, kterou kniha vynechává. Nadpisy a strany vás přesto dovedou na správné místo.";

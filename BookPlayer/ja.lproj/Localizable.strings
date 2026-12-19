@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "すべての項目を読み込み中…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "第%1$d巻（全%2$d巻）";
+"daisy_heading_continued" = "%@（続き）";
+"daisy_import_text_only" = "「%@」は読み込まれませんでした。録音音声のない、テキストのみのDAISY図書です。BookPlayerで再生できるのは音声DAISY図書です。";
+"daisy_import_protected" = "「%@」は読み込まれませんでした。保護されたDAISY図書で、図書館が承認したプレーヤーでしか開けません。";
+"daisy_import_no_audio" = "「%@」は読み込まれませんでした。音声DAISY図書ですが、音声ファイルが見つかりません。";
+"daisy_import_unreadable" = "「%@」は読み込まれませんでした。DAISY図書のようですが、目次を読み取れません。";
+"daisy_import_failed" = "「%1$@」は読み込まれませんでした：%2$@";
+"import_failure_unreadable_zip" = "「%@」を開けませんでした。ファイルが破損しているか、ダウンロードが完了していない可能性があります。";
+"import_failure_file_kept" = "「%@」は残してあるため、もう一度読み込みの対象として表示されます。そのときに削除できます。";
+"daisy_delete_folder_only_warning" = "これはDAISY図書です。フォルダのみを削除すると、見出しとページの情報も削除されます。音声ファイルは残ります。";
+"daisy_contents_title" = "目次";
+"daisy_navigate_by" = "移動の単位";
+"daisy_unit_headings" = "見出し";
+"daisy_unit_level" = "レベル%d";
+"daisy_unit_pages" = "ページ";
+"daisy_unit_bookmarks" = "ブックマーク";
+"daisy_rotor_headings" = "本の見出し";
+"daisy_rotor_level" = "レベル%dの見出し";
+"daisy_next_heading" = "次の見出し";
+"daisy_previous_heading" = "前の見出し";
+"daisy_next_level" = "次のレベル%dの見出し";
+"daisy_previous_level" = "前のレベル%dの見出し";
+"daisy_next_page" = "次のページ";
+"daisy_previous_page" = "前のページ";
+"daisy_next_bookmark" = "次のブックマーク";
+"daisy_previous_bookmark" = "前のブックマーク";
+"daisy_no_next_heading" = "次の見出しはありません";
+"daisy_no_previous_heading" = "前の見出しはありません";
+"daisy_no_next_level" = "次のレベル%dの見出しはありません";
+"daisy_no_previous_level" = "前のレベル%dの見出しはありません";
+"daisy_no_next_page" = "次のページはありません";
+"daisy_no_previous_page" = "前のページはありません";
+"daisy_no_next_bookmark" = "次のブックマークはありません";
+"daisy_no_previous_bookmark" = "前のブックマークはありません";
+"daisy_page_title" = "%@ページ";
+"daisy_heading_untitled" = "無題の見出し";
+"daisy_bookmark_at" = "%@の位置のブックマーク";
+"daisy_position_start" = "本の先頭";
+"daisy_position_hint" = "ここでローターを使うと、見出し、ページ、ブックマークごとに本の中を移動できます。";
+"daisy_go_to_page" = "ページに移動";
+"daisy_page_field" = "ページ";
+"daisy_go_button" = "移動";
+"daisy_page_not_found" = "この本には%@ページはありません。";
+"daisy_page_not_found_range" = "この本には%1$@ページはありません。ページは%2$@から%3$@までです。";
+"daisy_reduced_compatibility_notice" = "この本は出版されたとおりには再生されません。BookPlayerは音声ファイルを最初から最後まで順に再生しますが、この本はファイル内のあちこちに飛ぶため、本来とは違う位置の箇所や、本では省かれている箇所が聞こえることがあります。見出しとページからは引き続き正しい位置に移動できます。";

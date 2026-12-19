@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Tüm öğeler yükleniyor…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "cilt %1$d/%2$d";
+"daisy_heading_continued" = "%@, devamı";
+"daisy_import_text_only" = "“%@” içe aktarılmadı: Bu, kayıtlı sesi olmayan, yalnızca metin içeren bir DAISY kitabı. BookPlayer DAISY sesli kitaplarını oynatır.";
+"daisy_import_protected" = "“%@” içe aktarılmadı: Bu, yalnızca kütüphanenin onayladığı oynatıcılarda açılan korumalı bir DAISY kitabı.";
+"daisy_import_no_audio" = "“%@” içe aktarılmadı: Bu bir DAISY sesli kitabı, ancak ses dosyaları eksik.";
+"daisy_import_unreadable" = "“%@” içe aktarılmadı: Bir DAISY kitabına benziyor, ancak içindekiler tablosu okunamıyor.";
+"daisy_import_failed" = "“%1$@” içe aktarılmadı: %2$@";
+"import_failure_unreadable_zip" = "“%@” açılamadı. Dosya hasarlı olabilir veya tamamen indirilmemiş olabilir.";
+"import_failure_file_kept" = "“%@” saklandı, bu nedenle içe aktarma için size yeniden sunulacak. O zaman kaldırabilirsiniz.";
+"daisy_delete_folder_only_warning" = "Bu bir DAISY kitabı. Yalnızca klasörü silerseniz kitabın başlıkları ve sayfaları da silinir; ses dosyaları kalır.";
+"daisy_contents_title" = "İçindekiler";
+"daisy_navigate_by" = "Gezinme birimi";
+"daisy_unit_headings" = "Başlıklar";
+"daisy_unit_level" = "%d. düzey";
+"daisy_unit_pages" = "Sayfalar";
+"daisy_unit_bookmarks" = "Yer imleri";
+"daisy_rotor_headings" = "Kitaptaki başlıklar";
+"daisy_rotor_level" = "%d. düzey başlıklar";
+"daisy_next_heading" = "Sonraki başlık";
+"daisy_previous_heading" = "Önceki başlık";
+"daisy_next_level" = "Sonraki %d. düzey başlık";
+"daisy_previous_level" = "Önceki %d. düzey başlık";
+"daisy_next_page" = "Sonraki sayfa";
+"daisy_previous_page" = "Önceki sayfa";
+"daisy_next_bookmark" = "Sonraki yer imi";
+"daisy_previous_bookmark" = "Önceki yer imi";
+"daisy_no_next_heading" = "Sonraki başlık yok";
+"daisy_no_previous_heading" = "Önceki başlık yok";
+"daisy_no_next_level" = "Sonraki %d. düzey başlık yok";
+"daisy_no_previous_level" = "Önceki %d. düzey başlık yok";
+"daisy_no_next_page" = "Sonraki sayfa yok";
+"daisy_no_previous_page" = "Önceki sayfa yok";
+"daisy_no_next_bookmark" = "Sonraki yer imi yok";
+"daisy_no_previous_bookmark" = "Önceki yer imi yok";
+"daisy_page_title" = "Sayfa %@";
+"daisy_heading_untitled" = "Adsız başlık";
+"daisy_bookmark_at" = "%@ konumunda yer imi";
+"daisy_position_start" = "Kitabın başı";
+"daisy_position_hint" = "Kitapta başlık, sayfa veya yer imi ile ilerlemek için burada rotoru kullanın.";
+"daisy_go_to_page" = "Sayfaya git";
+"daisy_page_field" = "Sayfa";
+"daisy_go_button" = "Git";
+"daisy_page_not_found" = "Bu kitapta %@ numaralı bir sayfa yok.";
+"daisy_page_not_found_range" = "Bu kitapta %1$@ numaralı bir sayfa yok. Kitabın sayfaları %2$@ ile %3$@ arasındadır.";
+"daisy_reduced_compatibility_notice" = "Bu kitap tam olarak yayımlandığı gibi oynatılmıyor. BookPlayer ses dosyalarını baştan sona oynatır, ancak bu kitap dosyaların içinde bir yerden başka bir yere atlar. Bu yüzden bir kısmı yanlış yerde ya da kitabın atladığı bir kısmı duyabilirsiniz. Başlıklar ve sayfalar sizi yine de doğru yere götürür.";

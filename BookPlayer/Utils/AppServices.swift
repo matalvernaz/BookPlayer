@@ -40,6 +40,8 @@ final class AppServices: BPLogger {
   let uploadContinuation = UploadContinuationController()
   /// Feeds the playback suggestions the system shows while nothing plays
   let mediaSuggestions = MediaSuggestionsController()
+  /// Heading and page navigation in DAISY books (fork); the player and the remote commands use it
+  let daisyPlayback = DAISYPlaybackController()
   /// Which library items were downloaded from a media server (fork): the one store the app uses.
   /// LibraryService keeps it in step with moves and deletes, background launches included
   let mediaServerSourceStore = MediaServerSourceStore.shared
@@ -190,6 +192,7 @@ final class AppServices: BPLogger {
       self.coreServices = coreServices
       setupUploadContinuation(syncQueueService: syncQueueService)
       setupMediaSuggestions(libraryService: libraryService, accountService: accountService)
+      daisyPlayback.setup(dependencies: .live(playerManager: playerManager, libraryService: libraryService))
 
       // Wire up accountService for Watch auth transfer
       watchService.setAccountService(accountService)

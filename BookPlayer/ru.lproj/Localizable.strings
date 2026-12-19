@@ -679,3 +679,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Загрузка всех элементов…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "часть %1$d из %2$d";
+"daisy_heading_continued" = "%@, продолжение";
+"daisy_import_text_only" = "Книга «%@» не импортирована: это книга DAISY только с текстом, без звукозаписи. BookPlayer воспроизводит аудиокниги DAISY.";
+"daisy_import_protected" = "Книга «%@» не импортирована: это защищённая книга DAISY, которая открывается только в плеерах, одобренных библиотекой.";
+"daisy_import_no_audio" = "Книга «%@» не импортирована: это аудиокнига DAISY, но её аудиофайлы отсутствуют.";
+"daisy_import_unreadable" = "Книга «%@» не импортирована: похоже, это книга DAISY, но её оглавление не удаётся прочитать.";
+"daisy_import_failed" = "Книга «%1$@» не импортирована: %2$@";
+"import_failure_unreadable_zip" = "Не удалось открыть «%@». Возможно, файл повреждён или загружен не полностью.";
+"import_failure_file_kept" = "Файл «%@» сохранён, поэтому вам снова предложат его импортировать. Тогда его можно будет удалить.";
+"daisy_delete_folder_only_warning" = "Это книга DAISY. Если удалить только папку, её заголовки и страницы тоже будут удалены; аудиофайлы останутся.";
+"daisy_contents_title" = "Оглавление";
+"daisy_navigate_by" = "Перемещение по";
+"daisy_unit_headings" = "Заголовки";
+"daisy_unit_level" = "Уровень %d";
+"daisy_unit_pages" = "Страницы";
+"daisy_unit_bookmarks" = "Закладки";
+"daisy_rotor_headings" = "Заголовки книги";
+"daisy_rotor_level" = "Заголовки уровня %d";
+"daisy_next_heading" = "Следующий заголовок";
+"daisy_previous_heading" = "Предыдущий заголовок";
+"daisy_next_level" = "Следующий заголовок уровня %d";
+"daisy_previous_level" = "Предыдущий заголовок уровня %d";
+"daisy_next_page" = "Следующая страница";
+"daisy_previous_page" = "Предыдущая страница";
+"daisy_next_bookmark" = "Следующая закладка";
+"daisy_previous_bookmark" = "Предыдущая закладка";
+"daisy_no_next_heading" = "Нет следующего заголовка";
+"daisy_no_previous_heading" = "Нет предыдущего заголовка";
+"daisy_no_next_level" = "Нет следующего заголовка уровня %d";
+"daisy_no_previous_level" = "Нет предыдущего заголовка уровня %d";
+"daisy_no_next_page" = "Нет следующей страницы";
+"daisy_no_previous_page" = "Нет предыдущей страницы";
+"daisy_no_next_bookmark" = "Нет следующей закладки";
+"daisy_no_previous_bookmark" = "Нет предыдущей закладки";
+"daisy_page_title" = "Страница %@";
+"daisy_heading_untitled" = "Заголовок без названия";
+"daisy_bookmark_at" = "Закладка на %@";
+"daisy_position_start" = "Начало книги";
+"daisy_position_hint" = "Используйте здесь ротор, чтобы переходить по заголовкам, страницам или закладкам книги.";
+"daisy_go_to_page" = "Перейти к странице";
+"daisy_page_field" = "Страница";
+"daisy_go_button" = "Перейти";
+"daisy_page_not_found" = "В этой книге нет страницы %@.";
+"daisy_page_not_found_range" = "В этой книге нет страницы %1$@. Её страницы идут с %2$@ по %3$@.";
+"daisy_reduced_compatibility_notice" = "Эта книга воспроизводится не совсем так, как была издана. BookPlayer проигрывает её аудиофайлы подряд, а эта книга перескакивает внутри них, поэтому вы можете услышать фрагмент не на своём месте или фрагмент, который книга пропускает. Заголовки и страницы по-прежнему ведут в нужное место.";

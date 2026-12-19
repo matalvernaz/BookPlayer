@@ -680,3 +680,50 @@
 
 /* Fork: select-all loads the whole level */
 "integration_loading_all_items" = "Loading every item…";
+
+/* Fork: DAISY books */
+"daisy_volume_label" = "volume %1$d of %2$d";
+"daisy_heading_continued" = "%@, continued";
+"daisy_import_text_only" = "“%@” wasn’t imported: it’s a text-only DAISY book, with no recorded audio. BookPlayer plays DAISY audio books.";
+"daisy_import_protected" = "“%@” wasn’t imported: it’s a protected DAISY book, which only opens in players the library approves.";
+"daisy_import_no_audio" = "“%@” wasn’t imported: it’s a DAISY audio book, but its audio files are missing.";
+"daisy_import_unreadable" = "“%@” wasn’t imported: it looks like a DAISY book, but its table of contents can’t be read.";
+"daisy_import_failed" = "“%1$@” wasn’t imported: %2$@";
+"import_failure_unreadable_zip" = "“%@” couldn’t be opened. It may be damaged or not fully downloaded.";
+"import_failure_file_kept" = "“%@” was kept, so it will be offered for import again. You can remove it then.";
+"daisy_delete_folder_only_warning" = "This is a DAISY book. Deleting only the folder also removes its headings and pages; its audio files stay.";
+"daisy_contents_title" = "Contents";
+"daisy_navigate_by" = "Navigate by";
+"daisy_unit_headings" = "Headings";
+"daisy_unit_level" = "Level %d";
+"daisy_unit_pages" = "Pages";
+"daisy_unit_bookmarks" = "Bookmarks";
+"daisy_rotor_headings" = "Book headings";
+"daisy_rotor_level" = "Level %d headings";
+"daisy_next_heading" = "Next heading";
+"daisy_previous_heading" = "Previous heading";
+"daisy_next_level" = "Next level %d heading";
+"daisy_previous_level" = "Previous level %d heading";
+"daisy_next_page" = "Next page";
+"daisy_previous_page" = "Previous page";
+"daisy_next_bookmark" = "Next bookmark";
+"daisy_previous_bookmark" = "Previous bookmark";
+"daisy_no_next_heading" = "No next heading";
+"daisy_no_previous_heading" = "No previous heading";
+"daisy_no_next_level" = "No next level %d heading";
+"daisy_no_previous_level" = "No previous level %d heading";
+"daisy_no_next_page" = "No next page";
+"daisy_no_previous_page" = "No previous page";
+"daisy_no_next_bookmark" = "No next bookmark";
+"daisy_no_previous_bookmark" = "No previous bookmark";
+"daisy_page_title" = "Page %@";
+"daisy_heading_untitled" = "Untitled heading";
+"daisy_bookmark_at" = "Bookmark at %@";
+"daisy_position_start" = "Start of the book";
+"daisy_position_hint" = "Use the rotor here to move through the book by heading, page or bookmark.";
+"daisy_go_to_page" = "Go to page";
+"daisy_page_field" = "Page";
+"daisy_go_button" = "Go";
+"daisy_page_not_found" = "There’s no page %@ in this book.";
+"daisy_page_not_found_range" = "There’s no page %1$@ in this book. Its pages run from %2$@ to %3$@.";
+"daisy_reduced_compatibility_notice" = "This book doesn’t play exactly as published. BookPlayer plays its audio files straight through, and this book jumps around inside them, so you may hear a passage out of place or one the book leaves out. Headings and pages still take you to the right place.";
