@@ -22,7 +22,8 @@ Media Servers (`MediaServersView`) lists only the accounts signed in, one row ea
 (`MediaServerAccountRow`), and offers every service once, in an Add Server menu with a line about each
 (`IntegrationKind`'s order, `addMenuSummary`). A new service adds a case there, not a section. Each
 server's library has the same toolbar (`IntegrationLibraryToolbar`): Back to the list, Connection
-Details and Switch Library as buttons of their own. Upstream's list has a section per service with its own
+Details and Switch Library as buttons of their own. Jellyfin's and Audiobookshelf's tabs also share
+their stack, that toolbar and the tab bar's hiding through `IntegrationLibraryTab`. Upstream's list has a section per service with its own
 "Add Server" button; a merge of upstream's Media Servers changes keeps the fork's list.
 
 They share the `MediaServerKind` enum

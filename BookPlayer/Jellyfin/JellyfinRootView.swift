@@ -279,8 +279,6 @@ struct JellyfinTabRoot: View {
   @StateObject var viewModel: JellyfinLibraryViewModel
   @State private var isEditing = false
   @State private var showConnectionDetails = false
-  /// Closes the library's sheet, back to the Media Servers list it was opened from
-  @Environment(\.dismiss) private var dismiss
   
   @EnvironmentObject private var theme: ThemeViewModel
   
@@ -318,24 +316,19 @@ struct JellyfinTabRoot: View {
   }
   
   public var body: some View {
-    NavigationStack(path: $navigation.path) {
+    IntegrationLibraryTab(
+      navigation: navigation,
+      isEditing: $isEditing,
+      showConnectionDetails: $showConnectionDetails,
+      onSwitchLibrary: onSwitchLibrary,
+      tint: theme.linkColor
+    ) {
       JellyfinLibraryView(viewModel: viewModel)
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(for: JellyfinLibraryLevelData.self) { destination in
           destinationView(for: destination)
         }
-        .toolbar {
-          IntegrationLibraryToolbar(
-            onBack: { dismiss() },
-            onConnectionDetails: { showConnectionDetails = true },
-            onSwitchLibrary: onSwitchLibrary,
-            tint: theme.linkColor
-          )
-        }
     }
-    .environment(\.tabEditing, $isEditing)
-    .toolbar((isEditing || !navigation.path.isEmpty) ? .hidden : .visible, for: .tabBar)
-    .tint(theme.linkColor)
     .sheet(isPresented: $showConnectionDetails) {
       connectionDetailsSheet
     }
@@ -473,8 +466,6 @@ where ViewModel.Item == JellyfinLibraryItem {
   @StateObject var viewModel: ViewModel
   @State private var isEditing = false
   @State private var showConnectionDetails = false
-  /// Closes the library's sheet, back to the Media Servers list it was opened from
-  @Environment(\.dismiss) private var dismiss
   
   @EnvironmentObject private var theme: ThemeViewModel
   
@@ -503,7 +494,13 @@ where ViewModel.Item == JellyfinLibraryItem {
   }
   
   var body: some View {
-    NavigationStack(path: $navigation.path) {
+    IntegrationLibraryTab(
+      navigation: navigation,
+      isEditing: $isEditing,
+      showConnectionDetails: $showConnectionDetails,
+      onSwitchLibrary: onSwitchLibrary,
+      tint: theme.linkColor
+    ) {
       JellyfinLibraryView(viewModel: viewModel)
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(for: JellyfinLibraryLevelData.self) { destination in
@@ -517,18 +514,7 @@ where ViewModel.Item == JellyfinLibraryItem {
             onDismiss: onDismiss
           )
         }
-        .toolbar {
-          IntegrationLibraryToolbar(
-            onBack: { dismiss() },
-            onConnectionDetails: { showConnectionDetails = true },
-            onSwitchLibrary: onSwitchLibrary,
-            tint: theme.linkColor
-          )
-        }
     }
-    .environment(\.tabEditing, $isEditing)
-    .toolbar((isEditing || !navigation.path.isEmpty) ? .hidden : .visible, for: .tabBar)
-    .tint(theme.linkColor)
     .sheet(isPresented: $showConnectionDetails) {
       JellyfinTabRoot.connectionDetailsSheetView(
         connectionService: connectionService,

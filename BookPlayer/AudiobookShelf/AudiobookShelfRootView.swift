@@ -344,8 +344,6 @@ private struct AudiobookShelfTabRoot: View {
   @StateObject var viewModel: AudiobookShelfLibraryViewModel
   @State private var isEditing = false
   @State private var showConnectionDetails = false
-  /// Closes the library's sheet, back to the Media Servers list it was opened from
-  @Environment(\.dismiss) private var dismiss
 
   @EnvironmentObject private var theme: ThemeViewModel
 
@@ -384,7 +382,13 @@ private struct AudiobookShelfTabRoot: View {
   }
 
   var body: some View {
-    NavigationStack(path: $navigation.path) {
+    IntegrationLibraryTab(
+      navigation: navigation,
+      isEditing: $isEditing,
+      showConnectionDetails: $showConnectionDetails,
+      onSwitchLibrary: onSwitchLibrary,
+      tint: theme.linkColor
+    ) {
       AudiobookShelfLibraryView(viewModel: viewModel)
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(for: AudiobookShelfLibraryLevelData.self) { destination in
@@ -418,18 +422,7 @@ private struct AudiobookShelfTabRoot: View {
             }
           }
         }
-        .toolbar {
-          IntegrationLibraryToolbar(
-            onBack: { dismiss() },
-            onConnectionDetails: { showConnectionDetails = true },
-            onSwitchLibrary: onSwitchLibrary,
-            tint: theme.linkColor
-          )
-        }
     }
-    .environment(\.tabEditing, $isEditing)
-    .toolbar((isEditing || !navigation.path.isEmpty) ? .hidden : .visible, for: .tabBar)
-    .tint(theme.linkColor)
     .sheet(isPresented: $showConnectionDetails) {
       NavigationStack {
         IntegrationSettingsView(integrationName: "Audiobookshelf") {

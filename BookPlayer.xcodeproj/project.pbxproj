@@ -1228,6 +1228,7 @@
 		D2B95B92F8F84F2FA4B41BF6 /* BookEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B33D03D266EF46B5B02FBF40 /* BookEntity.swift */; };
 		D5E6F7081A2B3C4D5E6F7081 /* MediaServersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5E6F7081A2B3C4D5E6F7080 /* MediaServersView.swift */; };
 		09B7D8039547A622491BE261 /* IntegrationLibraryToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDA8FEAED3C85FBDCC201D06 /* IntegrationLibraryToolbar.swift */; };
+		703F6204DCC180068FA9D5FC /* IntegrationLibraryTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E5B36B40B0B37BDE240595 /* IntegrationLibraryTab.swift */; };
 		C986ED95C50DD608244247CA /* MediaServerRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B1988221E8FDEE64733CAEF /* MediaServerRow.swift */; };
 		BB5436393A6911A9DED49147 /* IntegrationKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D65124E03473F7D051AA41 /* IntegrationKind.swift */; };
 		1AEC9A343E2EFF3782B33584 /* MediaServerAccountRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D788612C441031B258FC012 /* MediaServerAccountRow.swift */; };
@@ -2479,6 +2480,7 @@
 		D367F7671FA2A6F000FEDB37 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		D5E6F7081A2B3C4D5E6F7080 /* MediaServersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServersView.swift; sourceTree = "<group>"; };
 		DDA8FEAED3C85FBDCC201D06 /* IntegrationLibraryToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationLibraryToolbar.swift; sourceTree = "<group>"; };
+		26E5B36B40B0B37BDE240595 /* IntegrationLibraryTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationLibraryTab.swift; sourceTree = "<group>"; };
 		7B1988221E8FDEE64733CAEF /* MediaServerRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerRow.swift; sourceTree = "<group>"; };
 		08D65124E03473F7D051AA41 /* IntegrationKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationKind.swift; sourceTree = "<group>"; };
 		8D788612C441031B258FC012 /* MediaServerAccountRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerAccountRow.swift; sourceTree = "<group>"; };
@@ -4456,6 +4458,7 @@
 				4D91D6855100BD1823B2674F /* IntegrationConnectionViewModelProtocol.swift */,
 				D5E6F7081A2B3C4D5E6F7080 /* MediaServersView.swift */,
 				DDA8FEAED3C85FBDCC201D06 /* IntegrationLibraryToolbar.swift */,
+				26E5B36B40B0B37BDE240595 /* IntegrationLibraryTab.swift */,
 				7B1988221E8FDEE64733CAEF /* MediaServerRow.swift */,
 				08D65124E03473F7D051AA41 /* IntegrationKind.swift */,
 				8D788612C441031B258FC012 /* MediaServerAccountRow.swift */,
@@ -6182,6 +6185,7 @@
 				7CAD4B67352939D0A1E54A21 /* IntegrationConnectionFormViewModelProtocol.swift in Sources */,
 				D5E6F7081A2B3C4D5E6F7081 /* MediaServersView.swift in Sources */,
 				09B7D8039547A622491BE261 /* IntegrationLibraryToolbar.swift in Sources */,
+				703F6204DCC180068FA9D5FC /* IntegrationLibraryTab.swift in Sources */,
 				C986ED95C50DD608244247CA /* MediaServerRow.swift in Sources */,
 				BB5436393A6911A9DED49147 /* IntegrationKind.swift in Sources */,
 				1AEC9A343E2EFF3782B33584 /* MediaServerAccountRow.swift in Sources */,
