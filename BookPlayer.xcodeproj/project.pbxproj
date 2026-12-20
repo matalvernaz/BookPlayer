@@ -10,6 +10,7 @@
 		02C668174D24A70B4CD6FCB1 /* IntegrationConnectionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 269BB56618B150DCAA2CA5FB /* IntegrationConnectionStoreTests.swift */; };
 		03AEBA798FFFF554527FFF7F /* DAISYPositionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0838C30B7E188BD2EBDC0389 /* DAISYPositionView.swift */; };
 		0452D825071BD0525E73DD47 /* MediaServerDeletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFBFC1F5F1C6A4BBA25DDC09 /* MediaServerDeletion.swift */; };
+		11EA6785B6D1D7B06A371E81 /* LibraryItemRemover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634313587F5D447D256A2CB6 /* LibraryItemRemover.swift */; };
 		048E8DAA13C4530F4419A030 /* MediaServerProvider+Icon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AC45C580EED027394A645B /* MediaServerProvider+Icon.swift */; };
 		050531A879CFD2CFB25BABAD /* DODPServiceAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D784C48DAD7A5FAB15CB4535 /* DODPServiceAttributes.swift */; };
 		058C840BB5E944B2899BC769 /* ReviewPromptServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F83542FF9A240EC87E55AC8 /* ReviewPromptServiceTests.swift */; };
@@ -20,6 +21,7 @@
 		0CCA26D7EA69D0907E5C2553 /* LibraryService+DAISY.swift in Sources */ = {isa = PBXBuildFile; fileRef = 610AD1BDDED2E19F7E9783D4 /* LibraryService+DAISY.swift */; };
 		0CEC6B48350FC9C0A0B7D1C0 /* SyncTasksStorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 700DFD61111AC10253D6EBAA /* SyncTasksStorageTests.swift */; };
 		0EC71318F355FFBD73BF3CFF /* DAISYOnlineBookRef.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD290539C3D31E250880E246 /* DAISYOnlineBookRef.swift */; };
+		0BACC6164ABCB44DAAE3F275 /* CELASearchRef.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E3A721BC875078C512FEE37 /* CELASearchRef.swift */; };
 		0EF52614EF6770D09CA81CE4 /* IntegrationConnectedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C564A7BDE3A2D98E02BF8B /* IntegrationConnectedView.swift */; };
 		0F0046646F33F421CA5895B0 /* ShareDownloadSessionRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F392601561A3BB158A075AC /* ShareDownloadSessionRegistry.swift */; };
 		0F0EAF4DDF3188A7B875EA1D /* SharedLinkImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DDC8B9B07F7C038B9C10A9 /* SharedLinkImportService.swift */; };
@@ -38,6 +40,7 @@
 		1A043D47EAA63AF1DB0127D5 /* DAISY3Reader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95205002EB0324C093DEB5EA /* DAISY3Reader.swift */; };
 		1A26F7D72FFD6D625A313FC5 /* AudioMetadataServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC40E520F644AFA46DAD76B0 /* AudioMetadataServiceTests.swift */; };
 		1B41C073549C09B5DCBE50E9 /* MediaServerSourceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F06C911EF2D951D2636761 /* MediaServerSourceStore.swift */; };
+		55C0F62BECE03A0C408C4199 /* MediaServerSourcePersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8BEE3BB59D1EBF02D9F5CF /* MediaServerSourcePersistence.swift */; };
 		1BB1E3A8455C094A65B81ED1 /* DAISYOnlineBookViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5912004C1E542891CDD8EB49 /* DAISYOnlineBookViewModel.swift */; };
 		1C2D8470412D0BAEC4016F66 /* ShareDownloadReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF4617C0B46E771285FEA96A /* ShareDownloadReceiver.swift */; };
 		1D393A32E60BF0E08FCC44A8 /* DAISYOnlineAccounts.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50B88E5DDBD094C052B2F74 /* DAISYOnlineAccounts.swift */; };
@@ -51,6 +54,7 @@
 		D2223F5D6F8E6CA0938D0DD3 /* DODPLogDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72BE640EC09B760E2483C2D6 /* DODPLogDescription.swift */; };
 		23B611054CBB754179339408 /* HummingbirdLibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC8A368628D7E15A7F29CEB /* HummingbirdLibraryViewModel.swift */; };
 		26825C0DADA962C65B33161C /* DAISYOnlineFakeFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 514FA9F56F970B54EEF37368 /* DAISYOnlineFakeFetcher.swift */; };
+		B59F4C8C76B13368FBCD5985 /* DAISYOnlineTestLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D75ADBB307CC0E50E5D3DCEA /* DAISYOnlineTestLibrary.swift */; };
 		269C81CDA747FB96C179E1A9 /* ShareDownloadSessions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 734E5B639620F4AAC61D5AF2 /* ShareDownloadSessions.swift */; };
 		270035FB41B932FA1081C7C0 /* ShareDownloadSessionRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F392601561A3BB158A075AC /* ShareDownloadSessionRegistry.swift */; };
 		29BD8F2EB9FC360B64E670D5 /* DAISYTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11F274D445C7965F926C3C3 /* DAISYTimeline.swift */; };
@@ -117,6 +121,9 @@
 		C8A0A46840428E126DB48FCC /* DODPLogDescriptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DEF76D4319D37B88616CBE4 /* DODPLogDescriptionTests.swift */; };
 		68891BD90D65D481488FDFBF /* DODPFakeTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3CB8AD378A151DBBAED584 /* DODPFakeTransport.swift */; };
 		6C173E88AC5C6BCD589B6297 /* DAISYOnlineDownloadsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5DB6F2CFE228B8A87296ED1 /* DAISYOnlineDownloadsTests.swift */; };
+		9D7CF89DCD842FBECDC1792E /* DAISYOnlineLoansTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F1A6EC50F62D3C94CA78C9F /* DAISYOnlineLoansTests.swift */; };
+		F3C45A076DB36FA43E3378C1 /* DAISYOnlineLoanDeletesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C920DD37D22011B72C9DD9C /* DAISYOnlineLoanDeletesTests.swift */; };
+		9BBE60929FCF3B0BCADA141C /* DAISYOnlineLoansTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45B09F0D83A637D7D3EEF960 /* DAISYOnlineLoansTestCase.swift */; };
 		70FF3F2865141329D7DBE694 /* DAISYOnlineBookListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51782CA26A114A4BA219F78 /* DAISYOnlineBookListViewModel.swift */; };
 		7293A77D988F362646255717 /* ShareDownloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBFDBD71C79E442CB19A1357 /* ShareDownloads.swift */; };
 		731997EF9C73A23403C3AC9F /* ShareImportFailureStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B0BEE0997D8A5A5F8D8CCB /* ShareImportFailureStore.swift */; };
@@ -130,12 +137,15 @@
 		7D4BAEC3B228C7271D897B59 /* DAISYPackageImporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B279C28CCD477EE5287B41 /* DAISYPackageImporterTests.swift */; };
 		7FDA8EE779D10EDDB3F0C53C /* TestClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C46D903EAC1357572900670 /* TestClock.swift */; };
 		1A7BDA0F59639E5CD1639360 /* TestGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D88BF4CDB52EB593F8250B /* TestGate.swift */; };
+		61D04C27DDE7EFE15069C561 /* ReadOnlyFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B50749297801272BAEFE673A /* ReadOnlyFolder.swift */; };
+		A0C0ED31782207267642602E /* MediaServerSourceStoreTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69B7ECABAE9CB2AA81733CFC /* MediaServerSourceStoreTestCase.swift */; };
 		85A130137A3FD6FD5C5A5D1B /* DODPResourceList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55EB0B32B334EB3D996E10B4 /* DODPResourceList.swift */; };
 		86BE8C40DDDFA1AF9150A6BC /* DAISYOnlineLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B68C8CF6C87E239D7500D67 /* DAISYOnlineLibrary.swift */; };
 		88262C1A58CEB86ABF340FFC /* DAISYOnlineAccountDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01DE1B9678823C59443CBDBC /* DAISYOnlineAccountDetailsView.swift */; };
 		8944F26EB7468AD3851584C6 /* m4b_aART_only.m4b in Resources */ = {isa = PBXBuildFile; fileRef = 93879DC6B747176C332227F0 /* m4b_aART_only.m4b */; };
 		89EF133DD79D14323DD94579 /* HummingbirdLibraryListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7645B1947378CBC149EE00 /* HummingbirdLibraryListItemView.swift */; };
 		8A11FE89666C7D794E0E536B /* MediaServerSourceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F06C911EF2D951D2636761 /* MediaServerSourceStore.swift */; };
+		C6E91722B15A7A28582BCDD4 /* MediaServerSourcePersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8BEE3BB59D1EBF02D9F5CF /* MediaServerSourcePersistence.swift */; };
 		8AF3184AA17141860E8896E7 /* DODPResponseReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 650794A8A06B95A70058448D /* DODPResponseReader.swift */; };
 		8D069CECF41D9B15A0044D37 /* DAISYParsingTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A88E2BE033687C131074644 /* DAISYParsingTestCase.swift */; };
 		8DAE7DB6A37B17FE2C66B008 /* HummingbirdBookmarkPuller.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD66E74E3FB508C0C8B69C96 /* HummingbirdBookmarkPuller.swift */; };
@@ -143,6 +153,11 @@
 		8FAD8729F6085B3D7F217251 /* DODPResponseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2FF4C2856B0A6F45A547D2F /* DODPResponseTests.swift */; };
 		905F7951888F83B420475227 /* DAISYOnlineQuestionsForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4047AB380CFF4E8C1A0EF71 /* DAISYOnlineQuestionsForm.swift */; };
 		914FA9BD550EC773A7BFCC49 /* DAISYOnlineDownloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA67018E6FDE8F002C08AD86 /* DAISYOnlineDownloads.swift */; };
+		032947B881CF8180E88A7DBB /* DAISYOnlineLoans.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10851AB44AFE203A4B487FB /* DAISYOnlineLoans.swift */; };
+		308923A45B377B075B53BCB7 /* DAISYOnlineReturnedBooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2703DB6C1C8FB4F24373D478 /* DAISYOnlineReturnedBooks.swift */; };
+		916C8365961FF9E379447EB5 /* DAISYOnlineLoanStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4879CE0D4ADB8A4515DD2F15 /* DAISYOnlineLoanStatus.swift */; };
+		5D491B4AF471DC4E9DECD033 /* DAISYOnlineLibraryCopies.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EE0D078448107A7AF2380D /* DAISYOnlineLibraryCopies.swift */; };
+		3ADCCD52276615F7E4EB19AB /* DAISYOnlineLoanMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357759721C4564B1317D9B20 /* DAISYOnlineLoanMark.swift */; };
 		94ADCA5E68A9D044A921938C /* SoundBoothLibraryListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10425312567FCC673D6F22C9 /* SoundBoothLibraryListItemView.swift */; };
 		94CC66531387EF8E2872DF0F /* MediaServerProvenanceLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD917DF7FCE4AE0338C50EEE /* MediaServerProvenanceLibraryTests.swift */; };
 		968639D34BC24B571DBF5987 /* DAISYTextDecoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A9CACE5AAECA7A19B93F832 /* DAISYTextDecoderTests.swift */; };
@@ -153,6 +168,7 @@
 		9B361BBB213AD2DF676D97FE /* DAISYOnlineBookDownloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE02DC75023C3C26EA40A36 /* DAISYOnlineBookDownloadTests.swift */; };
 		9C0441279854575020D83728 /* SoundBoothLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACCEA7050E8D069FBE0D7DF /* SoundBoothLibraryView.swift */; };
 		9D3D8A4FAD877FCDC0309B79 /* DAISYLandingJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFCA81584FD711E720511809 /* DAISYLandingJournal.swift */; };
+		CB2FAA36C2C804EA46344DB6 /* DAISYBookFolderFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3128CC5054ECBF585F69B8FE /* DAISYBookFolderFile.swift */; };
 		9FC76736E06218F8D43EB5C6 /* MediaServerDownloadLandingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CEB9FE3628D497813110AE /* MediaServerDownloadLandingTests.swift */; };
 		A0828DF1E5912169D3D011BD /* DAISYPlaybackNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD432405FC810613551B258 /* DAISYPlaybackNavigationTests.swift */; };
 		A179BB26325B4699A9EA15CA /* BookByIdData.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE1A8E1D323493B91FA8E1C /* BookByIdData.swift */; };
@@ -257,6 +273,7 @@
 		AC0728AB6BE0C2BA5B17E090 /* DAISYMarkupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43680A60692BB637C721FE4C /* DAISYMarkupTests.swift */; };
 		AC68DFAE55F65C19834CFDE1 /* MediaServerDownloadPushTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8BFBA79832179ED8AAC2833 /* MediaServerDownloadPushTests.swift */; };
 		3F5F76003519BCB8677F2E83 /* DAISYLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AFFBBC01CBBB980CEDDBCC6 /* DAISYLibraryTests.swift */; };
+		4B926EC9560DCBB5DD6D2434 /* DAISYImportOperationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3960AB5AC7F2264503C99F1E /* DAISYImportOperationTests.swift */; };
 		FE56E51FA4C0F1DD9662C02F /* DAISYFileNamingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD478B7901A521183A6FC55D /* DAISYFileNamingTests.swift */; };
 		ACF19C064D3757CE54FC9C55 /* HummingbirdConnectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5C4C112636A223AC11728E /* HummingbirdConnectionService.swift */; };
 		ADB49B96516BAD98A16F70E8 /* DODPCookieJar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81ABF5D5F719691A04177DC4 /* DODPCookieJar.swift */; };
@@ -298,6 +315,7 @@
 		D0969814E1C7B9AE95CF31D2 /* DAISYOnlineLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EE9746DFC5725E3137B1153 /* DAISYOnlineLibraryTests.swift */; };
 		D217B6CFDF185F7BB9FC3FD0 /* HummingbirdProgressReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 556D276EFF4F45C0A99C5938 /* HummingbirdProgressReporter.swift */; };
 		D299275B670C269299C1EFCF /* MediaServerSourceStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8577F85955A2024B40F10D19 /* MediaServerSourceStoreTests.swift */; };
+		D276A5632693041911155917 /* MediaServerSourcePersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE4857F0F0B804BE7D76F633 /* MediaServerSourcePersistenceTests.swift */; };
 		D3510895780B1D67522802DC /* DODPRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4AEB8ED38F5447480F7871F /* DODPRequest.swift */; };
 		D3C868A99C01DA620B7EA577 /* DODPLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D29CE808EC571A372574666 /* DODPLabel.swift */; };
 		D424127C4947DEB3CE3EEB9F /* URLProtocolStub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 183A286BEF06B2E55A23D7A3 /* URLProtocolStub.swift */; };
@@ -322,6 +340,7 @@
 		E9DE4DF7B42677113AAF24FD /* SoundBoothHTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 727FF997C75AC5E33FDB8DED /* SoundBoothHTTPClient.swift */; };
 		EAFE60CBD6A8A384516537BB /* SoundBoothLibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E5ADBF709A9CCAEEF7F4C87 /* SoundBoothLibraryViewModel.swift */; };
 		EB0D18BAC6F95362ACC8C950 /* DAISYOnlineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B720B79F3F89C102843E6896 /* DAISYOnlineService.swift */; };
+		6E1C14FFDC2307446202360F /* DAISYOnlineServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A9B9629537F7B4AED36243C /* DAISYOnlineServices.swift */; };
 		EB1C6653F83C8FA52846DB25 /* HummingbirdConnectionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 702EDC1AAB2F2B7FE96CF0E5 /* HummingbirdConnectionData.swift */; };
 		EBEE2B2ECF604BFBEE9FA3B2 /* DAISYOnlineErrorMessageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2912E8B3621E66E4D14324D /* DAISYOnlineErrorMessageTests.swift */; };
 		BAFD35147CD14C7520A93E8B /* DAISYOnlineFileFetcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1D9E08B4E40DA7734D2F79 /* DAISYOnlineFileFetcherTests.swift */; };
@@ -330,6 +349,7 @@
 		F11D4EE308172715C0BC0FFF /* DAISYOnlineRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C39D30BCC0DCDB66A037E9 /* DAISYOnlineRoute.swift */; };
 		F1CEE6DC80B7D1D43A04DC0B /* MediaServerDownloadQueueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C6DA2141F7401DA5AC92CD5 /* MediaServerDownloadQueueTests.swift */; };
 		F687EFACB65A77CC005B3C34 /* DAISYLandingJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFCA81584FD711E720511809 /* DAISYLandingJournal.swift */; };
+		C8F0D293B972ADF38FCB1530 /* DAISYBookFolderFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3128CC5054ECBF585F69B8FE /* DAISYBookFolderFile.swift */; };
 		F72196FA0E889F7E85074369 /* DAISYBookParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33F13263C5EC3986BC458D04 /* DAISYBookParserTests.swift */; };
 		F8AF1A997FC38B84C25A62AA /* DAISYMarkupEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006467C58493E77EECD94B7D /* DAISYMarkupEntities.swift */; };
 		FA1E75736F1FE899161DE8C9 /* DAISYOnlineFailureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F9E4B2CA42D95002CBE81D /* DAISYOnlineFailureView.swift */; };
@@ -1412,6 +1432,8 @@
 		1BA32C89144C68DD64FD0B62 /* mp3_NO_toc_v23.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = mp3_NO_toc_v23.mp3; sourceTree = "<group>"; };
 		1C46D903EAC1357572900670 /* TestClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestClock.swift; sourceTree = "<group>"; };
 		A4D88BF4CDB52EB593F8250B /* TestGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestGate.swift; sourceTree = "<group>"; };
+		B50749297801272BAEFE673A /* ReadOnlyFolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadOnlyFolder.swift; sourceTree = "<group>"; };
+		69B7ECABAE9CB2AA81733CFC /* MediaServerSourceStoreTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerSourceStoreTestCase.swift; sourceTree = "<group>"; };
 		1C6581B92E4D292C2AFC361A /* SyncResponseFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncResponseFixtures.swift; sourceTree = "<group>"; };
 		1DC2AC4574BDDCEDD8DC7285 /* DODPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPClient.swift; sourceTree = "<group>"; };
 		1FFF7B7B6E62B274D230C207 /* IntegrationServerAddress.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IntegrationServerAddress.swift; sourceTree = "<group>"; };
@@ -1455,6 +1477,7 @@
 		5023DDBD92018DA77F71EB33 /* DODPLocalPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPLocalPath.swift; sourceTree = "<group>"; };
 		508E7756A1C52C243EDAC791 /* DAISYBookReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYBookReader.swift; sourceTree = "<group>"; };
 		514FA9F56F970B54EEF37368 /* DAISYOnlineFakeFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineFakeFetcher.swift; sourceTree = "<group>"; };
+		D75ADBB307CC0E50E5D3DCEA /* DAISYOnlineTestLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineTestLibrary.swift; sourceTree = "<group>"; };
 		52D75F664917709E3943B861 /* DODPSessionTransportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPSessionTransportTests.swift; sourceTree = "<group>"; };
 		54636C03261199651473AB49 /* SoundBoothConnectionData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBoothConnectionData.swift; sourceTree = "<group>"; };
 		5474D6D320CFD53A94D15F68 /* DAISYFileIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYFileIndex.swift; sourceTree = "<group>"; };
@@ -1487,7 +1510,9 @@
 		81F8EB5C1CDBDE9EF73AF6F9 /* ShareImportFailure+Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareImportFailure+Message.swift"; sourceTree = "<group>"; };
 		8459B50A84E668F24A444FCD /* DAISYCompatibilityCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYCompatibilityCheck.swift; sourceTree = "<group>"; };
 		8577F85955A2024B40F10D19 /* MediaServerSourceStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerSourceStoreTests.swift; sourceTree = "<group>"; };
+		EE4857F0F0B804BE7D76F633 /* MediaServerSourcePersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerSourcePersistenceTests.swift; sourceTree = "<group>"; };
 		87F06C911EF2D951D2636761 /* MediaServerSourceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerSourceStore.swift; sourceTree = "<group>"; };
+		CA8BEE3BB59D1EBF02D9F5CF /* MediaServerSourcePersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerSourcePersistence.swift; sourceTree = "<group>"; };
 		8CEAFA5FCFCE6B941774FC82 /* DAISYBookParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYBookParser.swift; sourceTree = "<group>"; };
 		8E8A766FF87829A87FD21FC6 /* HummingbirdLoanExpiryScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdLoanExpiryScanner.swift; sourceTree = "<group>"; };
 		8E97FBEE1328AFBD5A0D5EE6 /* DAISYPackageImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYPackageImporter.swift; sourceTree = "<group>"; };
@@ -1511,6 +1536,9 @@
 		A51357B087F7FB3CF6E08296 /* ExternalStreamResolver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExternalStreamResolver.swift; sourceTree = "<group>"; };
 		97ADE40DF29059A5B97E37D6 /* MediaServerChapterProviding.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MediaServerChapterProviding.swift; sourceTree = "<group>"; };
 		A5DB6F2CFE228B8A87296ED1 /* DAISYOnlineDownloadsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineDownloadsTests.swift; sourceTree = "<group>"; };
+		0F1A6EC50F62D3C94CA78C9F /* DAISYOnlineLoansTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineLoansTests.swift; sourceTree = "<group>"; };
+		5C920DD37D22011B72C9DD9C /* DAISYOnlineLoanDeletesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineLoanDeletesTests.swift; sourceTree = "<group>"; };
+		45B09F0D83A637D7D3EEF960 /* DAISYOnlineLoansTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineLoansTestCase.swift; sourceTree = "<group>"; };
 		A7A8042C947763C4A9469EAF /* SoundBoothAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBoothAPIClient.swift; sourceTree = "<group>"; };
 		A7CEB9FE3628D497813110AE /* MediaServerDownloadLandingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerDownloadLandingTests.swift; sourceTree = "<group>"; };
 		A874B90B7F2722ACD398ABC6 /* DAISYOnlineBookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineBookView.swift; sourceTree = "<group>"; };
@@ -1522,16 +1550,19 @@
 		AD66E74E3FB508C0C8B69C96 /* HummingbirdBookmarkPuller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdBookmarkPuller.swift; sourceTree = "<group>"; };
 		AF4617C0B46E771285FEA96A /* ShareDownloadReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareDownloadReceiver.swift; sourceTree = "<group>"; };
 		AFBFC1F5F1C6A4BBA25DDC09 /* MediaServerDeletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerDeletion.swift; sourceTree = "<group>"; };
+		634313587F5D447D256A2CB6 /* LibraryItemRemover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryItemRemover.swift; sourceTree = "<group>"; };
 		B2912E8B3621E66E4D14324D /* DAISYOnlineErrorMessageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineErrorMessageTests.swift; sourceTree = "<group>"; };
 		CF1D9E08B4E40DA7734D2F79 /* DAISYOnlineFileFetcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineFileFetcherTests.swift; sourceTree = "<group>"; };
 		B2FF4C2856B0A6F45A547D2F /* DODPResponseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPResponseTests.swift; sourceTree = "<group>"; };
 		B4F9E4B2CA42D95002CBE81D /* DAISYOnlineFailureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineFailureView.swift; sourceTree = "<group>"; };
 		B720B79F3F89C102843E6896 /* DAISYOnlineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineService.swift; sourceTree = "<group>"; };
+		0A9B9629537F7B4AED36243C /* DAISYOnlineServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineServices.swift; sourceTree = "<group>"; };
 		BCDD255B1C318A7D0C5F0E1C /* DAISYContentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYContentsView.swift; sourceTree = "<group>"; };
 		BDF9DD3C6C28BACB02884A7E /* DAISYMarkup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYMarkup.swift; sourceTree = "<group>"; };
 		BF35FACF684F0F8A0DD5DB4A /* DODPOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPOperation.swift; sourceTree = "<group>"; };
 		BFBADC66F3FDECC4EBAEF2F3 /* DAISYPlayingFileByFileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYPlayingFileByFileTests.swift; sourceTree = "<group>"; };
 		BFCA81584FD711E720511809 /* DAISYLandingJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYLandingJournal.swift; sourceTree = "<group>"; };
+		3128CC5054ECBF585F69B8FE /* DAISYBookFolderFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYBookFolderFile.swift; sourceTree = "<group>"; };
 		C08198012C2D754F9101F3F3 /* DAISYOnlineQuestionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineQuestionsView.swift; sourceTree = "<group>"; };
 		C36C3B46ED1AE2EDBC402B1F /* SoundBoothLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBoothLibraryTests.swift; sourceTree = "<group>"; };
 		C6217CD49C537D486A613797 /* DODPReadingSystemAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPReadingSystemAttributes.swift; sourceTree = "<group>"; };
@@ -1655,6 +1686,7 @@
 		098A98893A8783E8BE1C5420 /* ListSyncRefreshServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListSyncRefreshServiceTests.swift; sourceTree = "<group>"; };
 		C8BFBA79832179ED8AAC2833 /* MediaServerDownloadPushTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerDownloadPushTests.swift; sourceTree = "<group>"; };
 		9AFFBBC01CBBB980CEDDBCC6 /* DAISYLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYLibraryTests.swift; sourceTree = "<group>"; };
+		3960AB5AC7F2264503C99F1E /* DAISYImportOperationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYImportOperationTests.swift; sourceTree = "<group>"; };
 		AD478B7901A521183A6FC55D /* DAISYFileNamingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYFileNamingTests.swift; sourceTree = "<group>"; };
 		CE8029557396D18368CD418E /* DAISYOnlineBookListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineBookListView.swift; sourceTree = "<group>"; };
 		CFC8A368628D7E15A7F29CEB /* HummingbirdLibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdLibraryViewModel.swift; sourceTree = "<group>"; };
@@ -1668,6 +1700,7 @@
 		D8EA414E2EC0911BCBDD1875 /* SoundBoothConnectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBoothConnectionService.swift; sourceTree = "<group>"; };
 		DB97F2CF26022B6DA89D1DA2 /* DAISY202Reader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISY202Reader.swift; sourceTree = "<group>"; };
 		DD290539C3D31E250880E246 /* DAISYOnlineBookRef.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineBookRef.swift; sourceTree = "<group>"; };
+		8E3A721BC875078C512FEE37 /* CELASearchRef.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CELASearchRef.swift; sourceTree = "<group>"; };
 		DE7EFA3075AA68CBB9F6DC14 /* DAISYOnlineBookListViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineBookListViewModelTests.swift; sourceTree = "<group>"; };
 		DF7A0EDC5A0AC363D4DF1833 /* DAISYPlaybackController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYPlaybackController.swift; sourceTree = "<group>"; };
 		DF8713A47B696F2DC3AE5AB7 /* DODPFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPFixtures.swift; sourceTree = "<group>"; };
@@ -1688,6 +1721,11 @@
 		E9B112B19ECAF67D7BBDA95C /* DAISYPlaybackControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYPlaybackControllerTests.swift; sourceTree = "<group>"; };
 		EA4AAC2545997F70DFEDA496 /* DAISYOnlineQuestionsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineQuestionsViewModel.swift; sourceTree = "<group>"; };
 		EA67018E6FDE8F002C08AD86 /* DAISYOnlineDownloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineDownloads.swift; sourceTree = "<group>"; };
+		E10851AB44AFE203A4B487FB /* DAISYOnlineLoans.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineLoans.swift; sourceTree = "<group>"; };
+		2703DB6C1C8FB4F24373D478 /* DAISYOnlineReturnedBooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineReturnedBooks.swift; sourceTree = "<group>"; };
+		4879CE0D4ADB8A4515DD2F15 /* DAISYOnlineLoanStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineLoanStatus.swift; sourceTree = "<group>"; };
+		E1EE0D078448107A7AF2380D /* DAISYOnlineLibraryCopies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineLibraryCopies.swift; sourceTree = "<group>"; };
+		357759721C4564B1317D9B20 /* DAISYOnlineLoanMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineLoanMark.swift; sourceTree = "<group>"; };
 		EB413CC0B7108E78B8736AB5 /* SoundBoothAPIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBoothAPIClientTests.swift; sourceTree = "<group>"; };
 		EBFDBD71C79E442CB19A1357 /* ShareDownloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareDownloads.swift; sourceTree = "<group>"; };
 		CC4A76CE78E2B8171DCAF974 /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/Intents.strings; sourceTree = "<group>"; };
@@ -2597,11 +2635,17 @@
 				E51782CA26A114A4BA219F78 /* DAISYOnlineBookListViewModel.swift */,
 				CE8029557396D18368CD418E /* DAISYOnlineBookListView.swift */,
 				DD290539C3D31E250880E246 /* DAISYOnlineBookRef.swift */,
+				8E3A721BC875078C512FEE37 /* CELASearchRef.swift */,
 				3772E6BE774070CAA670BAAD /* DAISYOnlineBookRow.swift */,
 				5912004C1E542891CDD8EB49 /* DAISYOnlineBookViewModel.swift */,
 				A874B90B7F2722ACD398ABC6 /* DAISYOnlineBookView.swift */,
 				A40434AA39F2FFF5F30A0F38 /* DAISYOnlineDownloadPlan.swift */,
 				EA67018E6FDE8F002C08AD86 /* DAISYOnlineDownloads.swift */,
+				E10851AB44AFE203A4B487FB /* DAISYOnlineLoans.swift */,
+				2703DB6C1C8FB4F24373D478 /* DAISYOnlineReturnedBooks.swift */,
+				4879CE0D4ADB8A4515DD2F15 /* DAISYOnlineLoanStatus.swift */,
+				E1EE0D078448107A7AF2380D /* DAISYOnlineLibraryCopies.swift */,
+				357759721C4564B1317D9B20 /* DAISYOnlineLoanMark.swift */,
 				4562898C91101F125BC31314 /* DAISYOnlineErrorMessage.swift */,
 				B4F9E4B2CA42D95002CBE81D /* DAISYOnlineFailureView.swift */,
 				402FE55815BDED0FF489F9E4 /* DAISYOnlineFileFetcher.swift */,
@@ -2613,6 +2657,7 @@
 				F306770980D96BC1B92CAD10 /* DAISYOnlineRootView.swift */,
 				72C39D30BCC0DCDB66A037E9 /* DAISYOnlineRoute.swift */,
 				B720B79F3F89C102843E6896 /* DAISYOnlineService.swift */,
+				0A9B9629537F7B4AED36243C /* DAISYOnlineServices.swift */,
 				628380735A18CB7B9CE98E8A /* DAISYOnlineSignInViewModel.swift */,
 				26A80732629125809078E550 /* DAISYOnlineSignInView.swift */,
 			);
@@ -2844,9 +2889,13 @@
 				9AF8476BA478A3F4D4349E2E /* DAISYOnlineBookViewModelTests.swift */,
 				8FC4942960C81CC4C677149F /* DAISYOnlineDownloadPlanTests.swift */,
 				A5DB6F2CFE228B8A87296ED1 /* DAISYOnlineDownloadsTests.swift */,
+				0F1A6EC50F62D3C94CA78C9F /* DAISYOnlineLoansTests.swift */,
+				5C920DD37D22011B72C9DD9C /* DAISYOnlineLoanDeletesTests.swift */,
+				45B09F0D83A637D7D3EEF960 /* DAISYOnlineLoansTestCase.swift */,
 				B2912E8B3621E66E4D14324D /* DAISYOnlineErrorMessageTests.swift */,
 				CF1D9E08B4E40DA7734D2F79 /* DAISYOnlineFileFetcherTests.swift */,
 				514FA9F56F970B54EEF37368 /* DAISYOnlineFakeFetcher.swift */,
+				D75ADBB307CC0E50E5D3DCEA /* DAISYOnlineTestLibrary.swift */,
 				0EE9746DFC5725E3137B1153 /* DAISYOnlineLibraryTests.swift */,
 				0D6A9FC7E702CCB3233D0621 /* DAISYOnlineQuestionsViewModelTests.swift */,
 				4567B4D9841964B476E80AAE /* DAISYOnlineServiceTests.swift */,
@@ -4020,6 +4069,8 @@
 				2AF448F75392B02FC5451289 /* SortIntegrationHarness.swift */,
 				1C46D903EAC1357572900670 /* TestClock.swift */,
 				A4D88BF4CDB52EB593F8250B /* TestGate.swift */,
+				B50749297801272BAEFE673A /* ReadOnlyFolder.swift */,
+				69B7ECABAE9CB2AA81733CFC /* MediaServerSourceStoreTestCase.swift */,
 				183A286BEF06B2E55A23D7A3 /* URLProtocolStub.swift */,
 			);
 			path = Support;
@@ -4048,6 +4099,7 @@
 				76DDC8B9B07F7C038B9C10A9 /* SharedLinkImportService.swift */,
 				2D0C3CC76921FFB2CAD2208D /* MediaServerDownloadFolders.swift */,
 				AFBFC1F5F1C6A4BBA25DDC09 /* MediaServerDeletion.swift */,
+				634313587F5D447D256A2CB6 /* LibraryItemRemover.swift */,
 				734E5B639620F4AAC61D5AF2 /* ShareDownloadSessions.swift */,
 				3F1B32731B4BF6C24D8815BD /* DAISYLandingCompleter.swift */,
 				DF7A0EDC5A0AC363D4DF1833 /* DAISYPlaybackController.swift */,
@@ -4085,10 +4137,12 @@
 				B2339A98D9659EA78CB738CF /* TasksDataManagerStoreTests.swift */,
 				18DA84E07E6A2BDD5CF760F8 /* StreamingLinkTests.swift */,
 				8577F85955A2024B40F10D19 /* MediaServerSourceStoreTests.swift */,
+				EE4857F0F0B804BE7D76F633 /* MediaServerSourcePersistenceTests.swift */,
 				FD917DF7FCE4AE0338C50EEE /* MediaServerProvenanceLibraryTests.swift */,
 				A7CEB9FE3628D497813110AE /* MediaServerDownloadLandingTests.swift */,
 				C8BFBA79832179ED8AAC2833 /* MediaServerDownloadPushTests.swift */,
 				9AFFBBC01CBBB980CEDDBCC6 /* DAISYLibraryTests.swift */,
+				3960AB5AC7F2264503C99F1E /* DAISYImportOperationTests.swift */,
 				AD478B7901A521183A6FC55D /* DAISYFileNamingTests.swift */,
 				0C6DA2141F7401DA5AC92CD5 /* MediaServerDownloadQueueTests.swift */,
 				D5B3A2F00EC630B8B39600DE /* ShareDownloadsTests.swift */,
@@ -4103,6 +4157,7 @@
 			children = (
 				359F77874CBCF6F6E27B33BD /* DAISYNavigation.swift */,
 				BFCA81584FD711E720511809 /* DAISYLandingJournal.swift */,
+				3128CC5054ECBF585F69B8FE /* DAISYBookFolderFile.swift */,
 				3AAC6690CB10D9028D6443D4 /* DAISYPlaybackNavigation.swift */,
 			);
 			path = DAISY;
@@ -4194,6 +4249,7 @@
 			children = (
 				6B6C0D2F00AD230F638DB4C2 /* MediaServerSourceInfo.swift */,
 				87F06C911EF2D951D2636761 /* MediaServerSourceStore.swift */,
+				CA8BEE3BB59D1EBF02D9F5CF /* MediaServerSourcePersistence.swift */,
 			);
 			path = MediaServer;
 			sourceTree = "<group>";
@@ -5686,6 +5742,7 @@
 				ED7E919E39E0454432171664 /* MediaServerChapterRefreshService.swift in Sources */,
 				99A04C9953A3C07CAE256E77 /* MediaServerSourceInfo.swift in Sources */,
 				8A11FE89666C7D794E0E536B /* MediaServerSourceStore.swift in Sources */,
+				C6E91722B15A7A28582BCDD4 /* MediaServerSourcePersistence.swift in Sources */,
 				BDA4E4A14A1C7D075BFEA78A /* HummingbirdConnectionData.swift in Sources */,
 				4AF38A2010EED4735B01B0D5 /* HummingbirdLibraryItem.swift in Sources */,
 				ECD1F4B6AC66B224B4752F0D /* HummingbirdConnectionService.swift in Sources */,
@@ -5700,6 +5757,7 @@
 				1C2D8470412D0BAEC4016F66 /* ShareDownloadReceiver.swift in Sources */,
 				670745F543A2523EDBA8EF02 /* DAISYNavigation.swift in Sources */,
 				9D3D8A4FAD877FCDC0309B79 /* DAISYLandingJournal.swift in Sources */,
+				CB2FAA36C2C804EA46344DB6 /* DAISYBookFolderFile.swift in Sources */,
 				0CCA26D7EA69D0907E5C2553 /* LibraryService+DAISY.swift in Sources */,
 				CF74486BC918985696352DC7 /* DAISYPlaybackNavigation.swift in Sources */,
 				A4729BAB8FFFF983CE5F4830 /* CookielessSession.swift in Sources */,
@@ -6148,6 +6206,7 @@
 				46C1525A617E0F3A31065118 /* HummingbirdLoanExpiryScanner.swift in Sources */,
 				50514AE4F9B53CDBF4DB190D /* MediaServerDownloadFolders.swift in Sources */,
 				0452D825071BD0525E73DD47 /* MediaServerDeletion.swift in Sources */,
+				11EA6785B6D1D7B06A371E81 /* LibraryItemRemover.swift in Sources */,
 				347E1C7C3F8192D46AE69B40 /* SoundBoothConnectionViewModel.swift in Sources */,
 				BF8A17DAF3475D12A7F55958 /* SoundBoothConnectionView.swift in Sources */,
 				E06511F120887CC705C2192F /* SoundBoothLibraryItem.swift in Sources */,
@@ -6210,11 +6269,17 @@
 				70FF3F2865141329D7DBE694 /* DAISYOnlineBookListViewModel.swift in Sources */,
 				19110F04F55B9F17B2013C41 /* DAISYOnlineBookListView.swift in Sources */,
 				0EC71318F355FFBD73BF3CFF /* DAISYOnlineBookRef.swift in Sources */,
+				0BACC6164ABCB44DAAE3F275 /* CELASearchRef.swift in Sources */,
 				FA9CDD66DC51644B638A8C2F /* DAISYOnlineBookRow.swift in Sources */,
 				1BB1E3A8455C094A65B81ED1 /* DAISYOnlineBookViewModel.swift in Sources */,
 				422E435D8332858FEB12E753 /* DAISYOnlineBookView.swift in Sources */,
 				18DD53A2B8751C204EA39A65 /* DAISYOnlineDownloadPlan.swift in Sources */,
 				914FA9BD550EC773A7BFCC49 /* DAISYOnlineDownloads.swift in Sources */,
+				032947B881CF8180E88A7DBB /* DAISYOnlineLoans.swift in Sources */,
+				308923A45B377B075B53BCB7 /* DAISYOnlineReturnedBooks.swift in Sources */,
+				916C8365961FF9E379447EB5 /* DAISYOnlineLoanStatus.swift in Sources */,
+				5D491B4AF471DC4E9DECD033 /* DAISYOnlineLibraryCopies.swift in Sources */,
+				3ADCCD52276615F7E4EB19AB /* DAISYOnlineLoanMark.swift in Sources */,
 				10FF5F8701924CAB9EE62CEC /* DAISYOnlineErrorMessage.swift in Sources */,
 				FA1E75736F1FE899161DE8C9 /* DAISYOnlineFailureView.swift in Sources */,
 				08C5F83F3460460DB3826556 /* DAISYOnlineFileFetcher.swift in Sources */,
@@ -6226,6 +6291,7 @@
 				CEFA1C055F1F6FCCF9EEEC57 /* DAISYOnlineRootView.swift in Sources */,
 				F11D4EE308172715C0BC0FFF /* DAISYOnlineRoute.swift in Sources */,
 				EB0D18BAC6F95362ACC8C950 /* DAISYOnlineService.swift in Sources */,
+				6E1C14FFDC2307446202360F /* DAISYOnlineServices.swift in Sources */,
 				DE16A65ED25D534AAAAB006B /* DAISYOnlineSignInViewModel.swift in Sources */,
 				4563DBC303AD13EFE5C86245 /* DAISYOnlineSignInView.swift in Sources */,
 				4A2D7646F93E0B379E730F5E /* BackgroundKeepAlive.swift in Sources */,
@@ -6310,6 +6376,7 @@
 				3F42C29BC62913D44C22CBC0 /* SyncPauseReportingTests.swift in Sources */,
 				786041B335FF61901E55666C /* TasksDataManagerStoreTests.swift in Sources */,
 				D299275B670C269299C1EFCF /* MediaServerSourceStoreTests.swift in Sources */,
+				D276A5632693041911155917 /* MediaServerSourcePersistenceTests.swift in Sources */,
 				94CC66531387EF8E2872DF0F /* MediaServerProvenanceLibraryTests.swift in Sources */,
 				9FC76736E06218F8D43EB5C6 /* MediaServerDownloadLandingTests.swift in Sources */,
 				BF3FFE3BF0AA189D0C5CEDE1 /* AudiobookShelfShareLinkTests.swift in Sources */,
@@ -6324,6 +6391,7 @@
 				39F45C887363D37746714B53 /* SoundBoothDownloadTests.swift in Sources */,
 				AC68DFAE55F65C19834CFDE1 /* MediaServerDownloadPushTests.swift in Sources */,
 				3F5F76003519BCB8677F2E83 /* DAISYLibraryTests.swift in Sources */,
+				4B926EC9560DCBB5DD6D2434 /* DAISYImportOperationTests.swift in Sources */,
 				FE56E51FA4C0F1DD9662C02F /* DAISYFileNamingTests.swift in Sources */,
 				F1CEE6DC80B7D1D43A04DC0B /* MediaServerDownloadQueueTests.swift in Sources */,
 				B1D8961C3A5A0DB7162A6E97 /* HummingbirdProgressTests.swift in Sources */,
@@ -6351,6 +6419,8 @@
 				2AD8EDDF8E38BD576932A3B2 /* DODPSessionTransportTests.swift in Sources */,
 				7FDA8EE779D10EDDB3F0C53C /* TestClock.swift in Sources */,
 				1A7BDA0F59639E5CD1639360 /* TestGate.swift in Sources */,
+				61D04C27DDE7EFE15069C561 /* ReadOnlyFolder.swift in Sources */,
+				A0C0ED31782207267642602E /* MediaServerSourceStoreTestCase.swift in Sources */,
 				D424127C4947DEB3CE3EEB9F /* URLProtocolStub.swift in Sources */,
 				C20028E5071F246BD969F06F /* ISO8601DateTests.swift in Sources */,
 				8D069CECF41D9B15A0044D37 /* DAISYParsingTestCase.swift in Sources */,
@@ -6362,9 +6432,13 @@
 				E178AF81DC02F8BDDE6C54BA /* DAISYOnlineBookViewModelTests.swift in Sources */,
 				6305A8695598A2CC2D0D6871 /* DAISYOnlineDownloadPlanTests.swift in Sources */,
 				6C173E88AC5C6BCD589B6297 /* DAISYOnlineDownloadsTests.swift in Sources */,
+				9D7CF89DCD842FBECDC1792E /* DAISYOnlineLoansTests.swift in Sources */,
+				F3C45A076DB36FA43E3378C1 /* DAISYOnlineLoanDeletesTests.swift in Sources */,
+				9BBE60929FCF3B0BCADA141C /* DAISYOnlineLoansTestCase.swift in Sources */,
 				EBEE2B2ECF604BFBEE9FA3B2 /* DAISYOnlineErrorMessageTests.swift in Sources */,
 				BAFD35147CD14C7520A93E8B /* DAISYOnlineFileFetcherTests.swift in Sources */,
 				26825C0DADA962C65B33161C /* DAISYOnlineFakeFetcher.swift in Sources */,
+				B59F4C8C76B13368FBCD5985 /* DAISYOnlineTestLibrary.swift in Sources */,
 				D0969814E1C7B9AE95CF31D2 /* DAISYOnlineLibraryTests.swift in Sources */,
 				E748C04E75401DD44A2EF04D /* DAISYOnlineQuestionsViewModelTests.swift in Sources */,
 				CE7AB23FF6605C5944D2A4A1 /* DAISYOnlineServiceTests.swift in Sources */,
@@ -6539,6 +6613,7 @@
 				CDA937D56B8AFBA03402E979 /* MediaServerChapterRefreshService.swift in Sources */,
 				069D9F826659AC2B30FB2907 /* MediaServerSourceInfo.swift in Sources */,
 				1B41C073549C09B5DCBE50E9 /* MediaServerSourceStore.swift in Sources */,
+				55C0F62BECE03A0C408C4199 /* MediaServerSourcePersistence.swift in Sources */,
 				EB1C6653F83C8FA52846DB25 /* HummingbirdConnectionData.swift in Sources */,
 				35801A3A885EBED05A38490B /* HummingbirdLibraryItem.swift in Sources */,
 				ACF19C064D3757CE54FC9C55 /* HummingbirdConnectionService.swift in Sources */,
@@ -6553,6 +6628,7 @@
 				BDE7441054BD2626D921B542 /* ShareDownloadReceiver.swift in Sources */,
 				4B8CEFCC7BCE3E48CD158C33 /* DAISYNavigation.swift in Sources */,
 				F687EFACB65A77CC005B3C34 /* DAISYLandingJournal.swift in Sources */,
+				C8F0D293B972ADF38FCB1530 /* DAISYBookFolderFile.swift in Sources */,
 				489CA652643E15E73C6B02FA /* LibraryService+DAISY.swift in Sources */,
 				FF173A077D726C255966FFD9 /* DAISYPlaybackNavigation.swift in Sources */,
 				BB343A2E7AB33A6480A5308D /* CookielessSession.swift in Sources */,

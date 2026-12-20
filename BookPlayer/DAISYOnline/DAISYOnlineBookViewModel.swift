@@ -9,7 +9,7 @@ import BookPlayerKit
 import Foundation
 
 /// One book at a DAISY Online library (fork): its details, borrowing it when it was found by a search,
-/// and downloading it when it's on the reader's bookshelf.
+/// and downloading and returning it when it's on the reader's bookshelf.
 @MainActor
 final class DAISYOnlineBookViewModel: ObservableObject {
   /// Something to tell the reader in an alert
@@ -22,17 +22,37 @@ final class DAISYOnlineBookViewModel: ObservableObject {
   @Published private(set) var metadata: DODPContentMetadata?
   @Published private(set) var loadError: String?
   @Published private(set) var isBorrowing = false
+  @Published private(set) var isReturning = false
+  /// The book has gone back: the screen closes once the reader has read the notice
+  @Published private(set) var wasReturned = false
   @Published var notice: Notice?
+  /// What Return asks before it runs, while it's asking
+  @Published var returnConfirmation: Notice?
 
   private let client: DODPClient
   private let accountID: String
+  /// The library's name, as the account has it
+  private let libraryName: String
   private let downloads: DAISYOnlineDownloads
+  /// Nil where nothing can give books back: no Return is offered then
+  private let loans: DAISYOnlineLoans?
+  /// Whether the last Return question said the library copy goes too
+  private var askedAboutLibraryCopy = false
 
-  init(book: DAISYOnlineBookRef, client: DODPClient, accountID: String, downloads: DAISYOnlineDownloads) {
+  init(
+    book: DAISYOnlineBookRef,
+    client: DODPClient,
+    accountID: String,
+    libraryName: String,
+    downloads: DAISYOnlineDownloads,
+    loans: DAISYOnlineLoans? = nil
+  ) {
     self.book = book
     self.client = client
     self.accountID = accountID
+    self.libraryName = libraryName
     self.downloads = downloads
+    self.loans = loans
   }
 
   var title: String { metadata?.title ?? book.title }
@@ -66,12 +86,27 @@ final class DAISYOnlineBookViewModel: ObservableObject {
     downloads.phase(accountID: accountID, bookID: book.id)
   }
 
-  /// Only a book on the bookshelf downloads, and not one the library says is protected
+  /// Only a book on the bookshelf downloads, and not one the library says is protected or one going back
   var canDownload: Bool {
-    guard book.isOnShelf, metadata?.isProtected != true else {
+    guard book.isOnShelf, metadata?.isProtected != true, !isGoingBack else {
       return false
     }
     return Self.offersDownload(in: downloadPhase)
+  }
+
+  /// Return is offered for a book issued to the reader that its library takes back, and not while the
+  /// import has it or it's already going back
+  var canReturn: Bool {
+    guard loans != nil, book.isOnShelf, !book.isNew, metadata?.requiresReturn != false, !isGoingBack else {
+      return false
+    }
+    return downloadPhase != .adding
+  }
+
+  /// Being returned, from here or by a delete in the library, or returned from here already: the screen
+  /// stays a moment under the notice that says so
+  private var isGoingBack: Bool {
+    wasReturned || downloads.isBeingReturned(accountID: accountID, bookID: book.id)
   }
 
   /// While it downloads, the download can be cancelled
@@ -157,6 +192,8 @@ final class DAISYOnlineBookViewModel: ObservableObject {
     defer { isBorrowing = false }
     do {
       try await client.issue(book.id)
+      // Given back earlier in this run and borrowed again: on the bookshelf for real
+      loans?.returnedBooks.forget(accountID: accountID, bookID: book.id)
       notice = Notice(title: "daisy_online_borrow_button".localized, message: "daisy_online_borrowed".localized)
     } catch {
       notice = Notice(title: "daisy_online_library_says".localized, message: DAISYOnlineErrorMessage.text(for: error))
@@ -169,5 +206,37 @@ final class DAISYOnlineBookViewModel: ObservableObject {
 
   func cancelDownload() {
     downloads.cancel(accountID: accountID, bookID: book.id)
+  }
+
+  /// Asks before Return runs, saying the library copy goes too when there is one
+  func askToReturn() async {
+    var message = String(format: "daisy_online_return_confirm_message".localized, libraryName)
+    askedAboutLibraryCopy = await loans?.hasLibraryCopy(accountID: accountID, bookID: book.id) == true
+    if askedAboutLibraryCopy {
+      message += " " + "daisy_online_return_confirm_library_copy".localized
+    }
+    returnConfirmation = Notice(title: String(format: "daisy_online_return_confirm_title".localized, title), message: message)
+  }
+
+  /// Gives the book back, its copies here first. A failure keeps the screen open and says why; a copy
+  /// that landed while the reader was asked has them asked again, now saying it goes too
+  func returnBook() async {
+    guard let loans else {
+      return
+    }
+    isReturning = true
+    defer { isReturning = false }
+    do {
+      try await loans.returnBook(book.id, accountID: accountID, client: client, deletingLibraryCopies: askedAboutLibraryCopy)
+      wasReturned = true
+      notice = Notice(title: title, message: String(format: "daisy_online_returned".localized, libraryName))
+    } catch DAISYOnlineLoans.Refusal.copyInLibrary {
+      await askToReturn()
+    } catch {
+      notice = Notice(
+        title: String(format: "daisy_online_return_failed_title".localized, title),
+        message: DAISYOnlineErrorMessage.text(for: error)
+      )
+    }
   }
 }

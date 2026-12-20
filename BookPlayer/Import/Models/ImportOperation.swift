@@ -25,6 +25,8 @@ public class ImportOperation: Operation {
   /// Media-server provenance of downloaded files, brought into the library with them (fork).
   /// Nil for imports that can't carry any (Transfer from Computer) and in tests that don't need it
   private let mediaServerSourceStore: MediaServerSourceStore?
+  /// The provenance of the DAISY books in a folder downloaded outside Documents (a DAISY Online loan)
+  private let landingSource: MediaServerSourceInfo?
   /// What a downloaded zip's provenance goes to: each extracted audio file or wrapping folder,
   /// by its URL in the extraction folder, until it lands in the library
   private var zipExtractedSources = [URL: MediaServerSourceInfo]()
@@ -78,11 +80,13 @@ public class ImportOperation: Operation {
   init(files: [URL],
        libraryService: LibraryServiceProtocol,
        ownedSourceRoot: URL? = nil,
-       mediaServerSourceStore: MediaServerSourceStore? = nil) {
+       mediaServerSourceStore: MediaServerSourceStore? = nil,
+       landingSource: MediaServerSourceInfo? = nil) {
     self.files = files
     self.libraryService = libraryService
     self.ownedSourceRoot = ownedSourceRoot
     self.mediaServerSourceStore = mediaServerSourceStore
+    self.landingSource = landingSource
   }
 
   public override func start() {
@@ -424,12 +428,14 @@ public class ImportOperation: Operation {
         sharedFilesFolder: DataManager.getSharedFilesFolderURL()
       )
       : nil
+    let loan = landedSource.flatMap(DAISYOnlineLoanMark.init(source:))
     guard let outcome = DAISYPackageImporter().importBooks(
       from: folder,
       into: DataManager.getProcessedFolderURL(),
       fallbackName: fallbackName,
       source: recordedSource,
-      sourceFingerprint: recordedSource == nil ? nil : DAISYLandingJournal.SourceFingerprint(of: source)
+      sourceFingerprint: recordedSource == nil ? nil : DAISYLandingJournal.SourceFingerprint(of: source),
+      loan: loan
     ) else {
       return nil
     }
@@ -441,25 +447,28 @@ public class ImportOperation: Operation {
       DAISYNavigation.directory(inBookFolder: book).disableFileProtection()
     }
     failureMessages.append(contentsOf: outcome.failures.map(Self.message(for:)))
-
-    guard outcome.failures.isEmpty else {
-      restoreLandedSource(landedSource, of: source)
-      noteKeptSource(source)
-      return (outcome.leftovers, false)
-    }
-
-    // Like an unpacked zip's top-level items, each book (and leftover) is that server item's
+    // Like an unpacked zip's top-level items, each book in the library is that server item's, even when
+    // another of its books failed. A loan's other files stay out: nothing would tie them to the loan
     if let landedSource {
       for book in outcome.landed + outcome.alreadyIn {
         mediaServerSourceStore?.setSource(landedSource, for: book.lastPathComponent)
       }
-      for leftover in outcome.leftovers where Self.carriesZipProvenance(leftover) {
+    }
+    let leftovers = loan == nil ? outcome.leftovers : []
+
+    guard outcome.failures.isEmpty else {
+      restoreLandedSource(landedSource, of: source)
+      noteKeptSource(source)
+      return (leftovers, false)
+    }
+    if let landedSource {
+      for leftover in leftovers where Self.carriesZipProvenance(leftover) {
         zipExtractedSources[leftover] = landedSource
       }
     }
     if recordedSource != nil {
       let books = outcome.landed + outcome.alreadyIn
-      if outcome.leftovers.isEmpty {
+      if leftovers.isEmpty {
         // Nothing else of it is to come in: it goes now, so a kill later in the import leaves no copy
         // to be offered again
         releaseDAISYSource(source, books: books)
@@ -468,7 +477,7 @@ public class ImportOperation: Operation {
         daisySourcesToRelease.append((source, books))
       }
     }
-    return (outcome.leftovers, true)
+    return (leftovers, true)
   }
 
   /// A folder of DAISY books is copied to work in, beside the library so the moves stay on one volume,
@@ -498,7 +507,7 @@ public class ImportOperation: Operation {
     // A downloaded folder is one server item: its own entry goes to its books, and its files' entries
     // are dropped, since the books' files are renamed
     let documentsRelativePath = MediaServerSourceStore.documentsRelativePath(of: folder)
-    let landedSource = documentsRelativePath.flatMap { mediaServerSourceStore?.takeLandedSource(at: $0) }
+    let landedSource = documentsRelativePath.flatMap { mediaServerSourceStore?.takeLandedSource(at: $0) } ?? landingSource
     let landing = landDAISYBooks(
       unpackedIn: copy.deletingLastPathComponent(),
       from: folder,

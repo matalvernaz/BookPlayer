@@ -74,12 +74,14 @@ struct DAISYPackageImporter {
   ///   - source: the app's file or folder `root` was unpacked or copied from, recorded in each book's
   ///     journal; nil when it isn't the app's
   ///   - sourceFingerprint: which file that source is now, recorded with it
+  ///   - loan: the DAISY Online loan the books came from, marked in each of them
   func importBooks(
     from root: URL,
     into libraryFolder: URL,
     fallbackName: String,
     source: DAISYLandingJournal.Source? = nil,
-    sourceFingerprint: DAISYLandingJournal.SourceFingerprint? = nil
+    sourceFingerprint: DAISYLandingJournal.SourceFingerprint? = nil,
+    loan: DAISYOnlineLoanMark? = nil
   ) -> Outcome? {
     let index = DAISYFileIndex(root: root, fileManager: fileManager)
     let books = DAISYPackageLocator.locateBooks(in: index)
@@ -105,6 +107,14 @@ struct DAISYPackageImporter {
     }
 
     let earlierLandings = source.map { landingsKeepingSource($0, in: libraryFolder) } ?? []
+    let landing = Landing(
+      root: root,
+      libraryFolder: libraryFolder,
+      fallbackName: fallbackName,
+      journalSource: source,
+      sourceFingerprint: sourceFingerprint,
+      loan: loan
+    )
     for parsed in parsedBooks {
       if let earlier = earlierLandings.first(where: { $0.matches(parsed) }) {
         outcome.alreadyIn.append(earlier.folder)
@@ -112,16 +122,7 @@ struct DAISYPackageImporter {
         continue
       }
       do {
-        let landed = try land(
-          parsed,
-          index: index,
-          root: root,
-          libraryFolder: libraryFolder,
-          fallbackName: fallbackName,
-          source: source,
-          sourceFingerprint: sourceFingerprint,
-          otherBookDirectories: allDirectories.filter { $0 != parsed.directory }
-        )
+        let landed = try land(parsed, index: index, landing: landing, otherBookDirectories: allDirectories.filter { $0 != parsed.directory })
         outcome.landed.append(landed)
       } catch {
         let name = parsed.navigation.title.map(Self.trimmed).flatMap { $0.isEmpty ? nil : $0 }
@@ -196,18 +197,20 @@ struct DAISYPackageImporter {
 
   // MARK: - Landing one book
 
-  private func land(
-    _ parsed: DAISYParsedBook,
-    index: DAISYFileIndex,
-    root: URL,
-    libraryFolder: URL,
-    fallbackName: String,
-    source: DAISYLandingJournal.Source?,
-    sourceFingerprint: DAISYLandingJournal.SourceFingerprint?,
-    otherBookDirectories: [String]
-  ) throws -> URL {
+  /// What every book of one import lands with: where from and to, and what it's marked with
+  private struct Landing {
+    let root: URL
+    let libraryFolder: URL
+    let fallbackName: String
+    let journalSource: DAISYLandingJournal.Source?
+    let sourceFingerprint: DAISYLandingJournal.SourceFingerprint?
+    let loan: DAISYOnlineLoanMark?
+  }
+
+  private func land(_ parsed: DAISYParsedBook, index: DAISYFileIndex, landing: Landing, otherBookDirectories: [String]) throws -> URL {
+    let root = landing.root
     let navigation = parsed.navigation
-    let name = folderName(for: navigation, directory: parsed.directory, fallbackName: fallbackName)
+    let name = folderName(for: navigation, directory: parsed.directory, fallbackName: landing.fallbackName)
     let staging = root
       .appendingPathComponent(Self.stagingDirectoryName, isDirectory: true)
       .appendingPathComponent(UUID().uuidString, isDirectory: true)
@@ -245,10 +248,11 @@ struct DAISYPackageImporter {
 
     try navigation.renamingFiles(storedNames).write(toBookFolder: staging, fileManager: fileManager)
     // Before the move, so a landed book always says where it came from
-    let journal = DAISYLandingJournal(source: source, sourceFingerprint: sourceFingerprint, bookDirectory: parsed.directory)
+    let journal = DAISYLandingJournal(source: landing.journalSource, sourceFingerprint: landing.sourceFingerprint, bookDirectory: parsed.directory)
     try journal.write(toBookFolder: staging, fileManager: fileManager)
+    try landing.loan?.write(toBookFolder: staging, fileManager: fileManager)
 
-    let destination = Self.availableURL(for: name, in: libraryFolder, fileManager: fileManager)
+    let destination = Self.availableURL(for: name, in: landing.libraryFolder, fileManager: fileManager)
     try fileManager.moveItem(at: staging, to: destination)
     return destination
   }

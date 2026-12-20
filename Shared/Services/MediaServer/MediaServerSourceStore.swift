@@ -27,7 +27,8 @@ import Foundation
 /// (which `saveContext` turns into a crash anyway) can leave the two out of step.
 ///
 /// Everything is persisted to UserDefaults (JSON data per stage), so a restart between the stages
-/// loses nothing. The `resolved` and `pending` keys and shapes are the July 2026 ones.
+/// loses nothing. The `resolved` and `pending` keys and shapes are the July 2026 ones; kinds older builds
+/// don't know are kept apart from them (`MediaServerSourcePersistence`).
 ///
 /// What it reads is kept in memory until its next write: the library asks about every item on
 /// screen each time it draws its menus. So the app uses one store, ``shared`` (`AppServices` and the
@@ -41,7 +42,7 @@ public final class MediaServerSourceStore: @unchecked Sendable {
   /// the store is called from the main thread, URLSession delegate queues and Core Data background
   /// contexts.
   private let queue = DispatchQueue(label: "com.bookplayer.media-server-source-store")
-  private let userDefaults: UserDefaults
+  private let persistence: MediaServerSourcePersistence
   /// Each stage's map as last read or written, by defaults key
   private var cache = [String: [String: MediaServerSourceInfo]]()
   /// What the mapped items under each folder agree on, built from the resolved map when asked
@@ -74,7 +75,7 @@ public final class MediaServerSourceStore: @unchecked Sendable {
   }
 
   public init(userDefaults: UserDefaults) {
-    self.userDefaults = userDefaults
+    self.persistence = MediaServerSourcePersistence(userDefaults: userDefaults)
   }
 
   // MARK: - Resolved (library relativePath)
@@ -370,15 +371,13 @@ public final class MediaServerSourceStore: @unchecked Sendable {
   private func read(_ key: String) -> [String: MediaServerSourceInfo] {
     if let cached = cache[key] { return cached }
 
-    let map = userDefaults.data(forKey: key)
-      .flatMap { try? JSONDecoder().decode([String: MediaServerSourceInfo].self, from: $0) } ?? [:]
+    let map = persistence.read(key)
     cache[key] = map
     return map
   }
 
   private func write(_ map: [String: MediaServerSourceInfo], to key: String) {
-    guard let data = try? JSONEncoder().encode(map) else { return }
-    userDefaults.set(data, forKey: key)
+    guard persistence.write(map, to: key) else { return }
     cache[key] = map
     if key == Key.resolved {
       folderSummaries = nil

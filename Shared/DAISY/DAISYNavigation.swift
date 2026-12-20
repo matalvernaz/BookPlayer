@@ -304,7 +304,7 @@ public struct DAISYNavigation: Codable, Equatable, Sendable {
   }
 
   public static func fileURL(inBookFolder folder: URL) -> URL {
-    directory(inBookFolder: folder).appendingPathComponent(fileName, isDirectory: false)
+    DAISYBookFolderFile.url(named: fileName, inBookFolder: folder)
   }
 
   /// Whether a folder holds a DAISY book's navigation, without reading it
@@ -315,10 +315,7 @@ public struct DAISYNavigation: Codable, Equatable, Sendable {
   /// The navigation saved in a book's folder. Nil when there isn't any, it can't be read, or a newer
   /// build wrote it in a shape this one doesn't know.
   public static func load(fromBookFolder folder: URL) -> DAISYNavigation? {
-    guard let data = try? Data(contentsOf: fileURL(inBookFolder: folder)) else {
-      return nil
-    }
-    guard let navigation = try? JSONDecoder().decode(DAISYNavigation.self, from: data) else {
+    guard let navigation = DAISYBookFolderFile.read(DAISYNavigation.self, named: fileName, fromBookFolder: folder) else {
       return nil
     }
     guard navigation.formatVersion <= currentFormatVersion else {
@@ -330,11 +327,6 @@ public struct DAISYNavigation: Codable, Equatable, Sendable {
   /// Writes the navigation into a book's folder, creating `.daisy` if needed. Atomic, so a reader never
   /// sees half a file.
   public func write(toBookFolder folder: URL, fileManager: FileManager = .default) throws {
-    let directory = DAISYNavigation.directory(inBookFolder: folder)
-    try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
-    let encoder = JSONEncoder()
-    encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-    let data = try encoder.encode(self)
-    try data.write(to: DAISYNavigation.fileURL(inBookFolder: folder), options: .atomic)
+    try DAISYBookFolderFile.write(self, named: Self.fileName, toBookFolder: folder, fileManager: fileManager)
   }
 }

@@ -14,6 +14,21 @@ public enum MediaServerKind: String, Codable, Hashable {
   case jellyfin
   case hummingbird
   case soundbooth
+  /// A DAISY Online library such as CELA: `connectionId` is the account's id, `itemId` the book's
+  /// content id on the reader's bookshelf
+  case daisyOnline
+
+  /// Whether builds from before December 2026 can read entries of this kind. Those builds read a stored
+  /// map in one go and lose all of it over one entry they can't read, so entries of any other kind are
+  /// stored apart (`MediaServerSourcePersistence`). A new kind is never readable by them
+  public var isReadableByOlderBuilds: Bool {
+    switch self {
+    case .audiobookshelf, .jellyfin, .hummingbird, .soundbooth:
+      return true
+    case .daisyOnline:
+      return false
+    }
+  }
 }
 
 /// Provenance for a library item that was downloaded from a media server integration. Persisted by

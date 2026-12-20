@@ -150,16 +150,13 @@ public struct DAISYLandingJournal: Codable, Equatable, Sendable {
   }
 
   public static func fileURL(inBookFolder folder: URL) -> URL {
-    DAISYNavigation.directory(inBookFolder: folder).appendingPathComponent(fileName, isDirectory: false)
+    DAISYBookFolderFile.url(named: fileName, inBookFolder: folder)
   }
 
   /// The journal in a book's folder; nil when there's none, it can't be read, or a newer build wrote it
   public static func load(fromBookFolder folder: URL) -> DAISYLandingJournal? {
-    guard let data = try? Data(contentsOf: fileURL(inBookFolder: folder)) else {
-      return nil
-    }
     guard
-      let journal = try? JSONDecoder().decode(DAISYLandingJournal.self, from: data),
+      let journal = DAISYBookFolderFile.read(DAISYLandingJournal.self, named: fileName, fromBookFolder: folder),
       journal.formatVersion <= currentFormatVersion
     else {
       return nil
@@ -169,10 +166,7 @@ public struct DAISYLandingJournal: Codable, Equatable, Sendable {
 
   /// Atomic, so the sweep never reads half a journal
   public func write(toBookFolder folder: URL, fileManager: FileManager = .default) throws {
-    try fileManager.createDirectory(at: DAISYNavigation.directory(inBookFolder: folder), withIntermediateDirectories: true)
-    let encoder = JSONEncoder()
-    encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-    try encoder.encode(self).write(to: DAISYLandingJournal.fileURL(inBookFolder: folder), options: .atomic)
+    try DAISYBookFolderFile.write(self, named: Self.fileName, toBookFolder: folder, fileManager: fileManager)
   }
 
   /// Whether a book folder's landing was left unfinished by an earlier launch: a journal that isn't

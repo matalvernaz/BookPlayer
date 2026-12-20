@@ -78,6 +78,14 @@ final class DAISYOnlineService {
     return client
   }
 
+  /// The client for the saved account with `id`; nil when there's no such account anymore
+  func client(forAccountID id: String) throws -> DODPClient? {
+    guard let account = accounts.connections.first(where: { $0.id == id }) else {
+      return nil
+    }
+    return try client(for: account)
+  }
+
   /// Forgets an account and ends its session. Its client is retired, so a download still holding it
   /// stops instead of signing in again
   func remove(id: String) async {

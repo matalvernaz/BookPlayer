@@ -34,9 +34,8 @@ class MainCoordinator: NSObject {
   let hummingbirdConnectionService: HummingbirdConnectionService
   /// SoundBooth (fork)
   let soundboothConnectionService: SoundBoothConnectionService
-  /// DAISY Online libraries such as CELA, and the books downloading from them (fork)
-  let daisyOnlineService: DAISYOnlineService
-  let daisyOnlineDownloads: DAISYOnlineDownloads
+  /// DAISY Online libraries such as CELA, the books downloading from them, and their returns (fork)
+  let daisyOnline: DAISYOnlineServices
   let syncQueueService: SyncQueueService
   let hardcoverService: HardcoverService
   let preferencesService: PreferencesSyncService
@@ -111,12 +110,7 @@ class MainCoordinator: NSObject {
     soundboothService.setup()
     self.soundboothConnectionService = soundboothService
 
-    let daisyOnlineService = DAISYOnlineService()
-    daisyOnlineService.setup()
-    self.daisyOnlineService = daisyOnlineService
-    let daisyOnlineDownloads = DAISYOnlineDownloads()
-    daisyOnlineDownloads.setup(importManager: importManager, libraryService: coreServices.libraryService)
-    self.daisyOnlineDownloads = daisyOnlineDownloads
+    self.daisyOnline = DAISYOnlineServices(coreServices: coreServices, importManager: importManager, sourceStore: sourceStore)
 
     self.mediaServerSourceTracker = MediaServerSourceTracker(
       store: sourceStore,
@@ -183,6 +177,10 @@ class MainCoordinator: NSObject {
     accountService.loginIfUserExists(delegate: self)
 
     hummingbirdWork.start()
+    daisyOnline.loans.onReturnFailed = { [weak self] failure in
+      self?.mainController?.getTopViewController()?.showAlert(failure.title, message: failure.message)
+    }
+    daisyOnline.loans.startListening()
     // Downloads' server identities, for the progress push, now and whenever the connections change
     refreshProvenanceHosts()
     observeConnectionsForProvenanceHosts()
@@ -204,8 +202,9 @@ class MainCoordinator: NSObject {
       .environment(\.audiobookshelfService, audiobookshelfConnectionService)
       .environment(\.hummingbirdService, hummingbirdConnectionService)
       .environment(\.soundboothService, soundboothConnectionService)
-      .environment(\.daisyOnlineService, daisyOnlineService)
-      .environment(\.daisyOnlineDownloads, daisyOnlineDownloads)
+      .environment(\.daisyOnlineService, daisyOnline.service)
+      .environment(\.daisyOnlineDownloads, daisyOnline.downloads)
+      .environment(\.daisyOnlineLoans, daisyOnline.loans)
       .environment(\.mediaServerSourceStore, mediaServerSourceStore)
       .environment(\.hardcoverService, hardcoverService)
       .environment(\.playerState, playerState)

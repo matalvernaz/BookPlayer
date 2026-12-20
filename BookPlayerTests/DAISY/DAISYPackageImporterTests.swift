@@ -218,11 +218,7 @@ final class DAISYPackageImporterTests: XCTestCase {
   }
 
   func testOneRefusedBookDoesntStopTheOthers() throws {
-    var files = DAISYFixtures.mountainsFiles(directory: "good")
-    files["locked/ncc.html"] = "<html><head><meta name=\"dc:title\" content=\"Locked\"/></head><body><h1><a href=\"s.smil#p1\">One</a></h1></body></html>"
-    files["locked/s.smil"] = "<smil><body><seq>" + DAISYFixtures.par("p1", "a.mp3", "0", "5") + "</seq></body></smil>"
-    files["locked/a.mp3"] = DAISYFixtures.emptyAudio
-    files["locked/book.ppf"] = "protected"
+    let files = DAISYFixtures.mountainsFiles(directory: "good").merging(DAISYFixtures.lockedBookFiles(directory: "locked")) { $1 }
     let root = try folder(files)
     let library = try folder([:])
 

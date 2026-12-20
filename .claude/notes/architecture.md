@@ -751,9 +751,71 @@ section above); nothing ties it back to the library afterwards.
   (`DAISYOnlineErrorMessage`), never as a crash or a bare error. Only a book
   on the bookshelf downloads. A downloaded book stays on the bookshelf, as in
   EasyReader, until it's returned (CELA's EasyReader guide: deleting a book
-  there is "Return book", and a return clears it on every device). There is
-  no Return yet; a Return button on the book screen is next (Matt,
-  2026-12-20).
+  there is "Return book", and a return clears it on every device). Search and
+  browse leave out CELA's text-only versions: CELA lists each book's text
+  version beside its audio one, and only the id says which is which
+  (`CELASearchRef`: `<number>-searchRef-D3_TXT_D2P` is text, `..._AUD_...`
+  audio; an id of any other form is kept). The bookshelf is never filtered.
+  A row names who reads the book ("Read by ...", the metadata's narrators as
+  the library gives them, a synthetic voice's name such as "Kendra" included:
+  Matt chose that over guessing human or synthetic, 2026-12-20). CELA has no
+  question that filters by narration, and its website's "human-narrated"
+  preference doesn't reach DODP (tried and turned back off, 2026-12-20).
+- Returns (`DAISYOnlineLoans`, environment `daisyOnlineLoans`, nil where
+  nothing can return books, so no Return shows): a book screen's Return
+  (issued books only, not "new" ones, not one whose metadata says
+  `requiresReturn` false) asks first, naming the library and saying the
+  library copy goes too when there is one. DODP wants a book's files gone
+  before it's returned (5.2.3), so Return stops a download, asks the library
+  whether the book is issued and returnable (`DAISYOnlineLoanStatus`), and only
+  then deletes its copies here (through `LibraryItemRemover`, the same steps
+  as the library's Delete, posting nothing) and sends returnContent. A book
+  that isn't issued anymore has its copies deleted and nothing sent; one the
+  library keeps is refused before anything is deleted; a copy that can't be
+  deleted, or a download's waiting files in Caches that can't be removed
+  (`DAISYOnlineDownloads.discard` throws), stops the return. A bookshelf the
+  library handed over only in part (paging stopped short of its total) proves
+  nothing about a book missing from it: nothing is deleted
+  (`DAISYOnlineLoanStatus.IncompleteBookshelf`). Deleting a book's last copy in the library
+  returns it (`.mediaServerItemsDeleted`), after waiting for a download of it
+  the reader started again: if that lands a copy, the loan is kept. A delete
+  whose return fails says so in an alert, naming the book and saying it's
+  still on the bookshelf. One return per book at a time:
+  `DAISYOnlineDownloads.holdForReturn` is taken before the first await, and
+  a held book doesn't start downloading; Return is refused while the import
+  has the book (`.adding`), since it would land after the return.
+  Copies are found by a mark, never by a remembered path: the import writes
+  `.daisy/loan.json` (`DAISYOnlineLoanMark`, account id and content id) into
+  each book before it moves into the library, and `DAISYOnlineLibraryCopies`
+  walks the library folder for marked book folders (`.daisy` folders skipped;
+  the reader can name a folder ".Reading"),
+  off the main actor; each folder's mark is read again just before it's
+  deleted, since the library can change while the walk runs. A marked folder
+  the library doesn't list is removed as a folder. Return passes whether its
+  question said a library copy goes too: a copy found when it didn't (a
+  download landed while the question was up) refuses (`copyInLibrary`) and the
+  reader is asked again, now told. A loan's import records every book that landed even when another
+  book of it failed, and brings in nothing beside its books (no mark would tie
+  a loose file to the loan). Books downloaded with the first CELA build
+  (20261220051919) carry no mark: Return leaves their library copy, which the
+  reader deletes by hand (decided: matching by title could delete the wrong
+  book). A download
+  whose files hold no DAISY book is refused before the import, which would
+  bring it in as loose audio nothing ties to the loan.
+  A book given back here stays off the bookshelf while the library goes on
+  listing it (`DAISYOnlineReturnedBooks`, per account, in memory for the
+  run): a library can answer from a list it read before the return. It's
+  forgotten once a list leaves it out, or when it's borrowed again, and each
+  bookshelf that still lists one logs a count, never an id. After a return
+  the book screen offers neither Download nor Return (`isGoingBack`), and a
+  "new" list cancelled by leaving the screen isn't logged as a failure.
+- Provenance kind `daisyOnline`: builds from before December 2026 decode the
+  whole provenance map at once and lose every entry over one kind they can't
+  read, so `MediaServerSourcePersistence` stores kinds older builds read under
+  the old key and newer ones (`MediaServerKind.isReadableByOlderBuilds` false)
+  under `<key>.newerKinds`, and reads each entry on its own, so one it can't
+  read costs only itself. A new kind must be added there as not readable by
+  older builds.
 - Downloads (`DAISYOnlineDownloads`, environment `daisyOnlineDownloads`,
   lives as long as the app): every book is issued before its files are asked
   for, on the bookshelf already or not; a service must answer true for a book

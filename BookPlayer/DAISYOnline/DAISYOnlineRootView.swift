@@ -14,6 +14,7 @@ struct DAISYOnlineRootView: View {
   let service: DAISYOnlineService
 
   @Environment(\.daisyOnlineDownloads) private var downloads
+  @Environment(\.daisyOnlineLoans) private var loans
   @Environment(\.closeMediaServers) private var closeMediaServers
   @EnvironmentObject private var theme: ThemeViewModel
 
@@ -71,7 +72,7 @@ struct DAISYOnlineRootView: View {
     case .success(let client):
       // By client, not account: signing in again keeps the account's id but retires its client, and the
       // bookshelf the screen keeps would go on asking through the retired one
-      DAISYOnlineLibraryScreen(account: account, client: client, downloads: downloads)
+      DAISYOnlineLibraryScreen(account: account, client: client, downloads: downloads, loans: loans)
         .id(client.instanceID)
     case .failure(let error):
       ContentUnavailableView(DAISYOnlineErrorMessage.text(for: error), systemImage: "exclamationmark.triangle")

@@ -8,8 +8,8 @@
 import BookPlayerKit
 import SwiftUI
 
-/// What can be done with a DAISY Online book (fork): Borrow when it was found by a search; Download, and
-/// how the download is going, when it's on the bookshelf
+/// What can be done with a DAISY Online book (fork): Borrow when it was found by a search; Download, how
+/// the download is going, and Return, when it's on the bookshelf
 struct DAISYOnlineBookActionsSection: View {
   @ObservedObject var viewModel: DAISYOnlineBookViewModel
 
@@ -31,6 +31,20 @@ struct DAISYOnlineBookActionsSection: View {
         AccessibilityNotification.Announcement(words).post()
       }
     }
+    .alert(
+      viewModel.returnConfirmation?.title ?? "",
+      isPresented: .init(
+        get: { viewModel.returnConfirmation != nil },
+        set: { if !$0 { viewModel.returnConfirmation = nil } }
+      ),
+      actions: {
+        Button("daisy_online_return_button".localized, role: .destructive) {
+          Task { await viewModel.returnBook() }
+        }
+        Button("cancel_button".localized, role: .cancel) {}
+      },
+      message: { Text(viewModel.returnConfirmation?.message ?? "") }
+    )
   }
 
   @ViewBuilder
@@ -48,21 +62,38 @@ struct DAISYOnlineBookActionsSection: View {
         viewModel.download()
       }
     }
+    if viewModel.canReturn || viewModel.isReturning {
+      returnButton
+    }
+  }
+
+  private var returnButton: some View {
+    Button(role: .destructive) {
+      Task { await viewModel.askToReturn() }
+    } label: {
+      busyLabel("daisy_online_return_button".localized, isBusy: viewModel.isReturning)
+    }
+    .disabled(viewModel.isReturning)
   }
 
   private var borrowButton: some View {
     Button {
       Task { await viewModel.borrow() }
     } label: {
-      HStack {
-        Text("daisy_online_borrow_button".localized)
-        Spacer()
-        ProgressView()
-          .opacity(viewModel.isBorrowing ? 1 : 0)
-          .accessibilityHidden(true)
-      }
+      busyLabel("daisy_online_borrow_button".localized, isBusy: viewModel.isBorrowing)
     }
     .disabled(viewModel.isBorrowing)
+  }
+
+  /// A button's words, with a spinner beside them while what it started runs
+  private func busyLabel(_ words: String, isBusy: Bool) -> some View {
+    HStack {
+      Text(words)
+      Spacer()
+      ProgressView()
+        .opacity(isBusy ? 1 : 0)
+        .accessibilityHidden(true)
+    }
   }
 
   private var footer: String {

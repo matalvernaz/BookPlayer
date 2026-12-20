@@ -14,14 +14,20 @@ struct DAISYOnlineLibraryScreen: View {
   let account: DAISYOnlineConnectionData
   let client: DODPClient
   let downloads: DAISYOnlineDownloads
+  let loans: DAISYOnlineLoans?
 
   @StateObject private var bookshelf: DAISYOnlineBookListViewModel
 
-  init(account: DAISYOnlineConnectionData, client: DODPClient, downloads: DAISYOnlineDownloads) {
+  init(account: DAISYOnlineConnectionData, client: DODPClient, downloads: DAISYOnlineDownloads, loans: DAISYOnlineLoans?) {
     self.account = account
     self.client = client
     self.downloads = downloads
-    _bookshelf = StateObject(wrappedValue: .bookshelf(client: client))
+    self.loans = loans
+    let accountID = account.id
+    // A book given back here stays off the bookshelf while the library still lists it
+    _bookshelf = StateObject(wrappedValue: .bookshelf(client: client) { [loans] books in
+      loans?.returnedBooks.shelf(books, accountID: accountID) ?? books
+    })
   }
 
   var body: some View {
@@ -39,7 +45,14 @@ struct DAISYOnlineLibraryScreen: View {
         switch route {
         case .book(let book):
           DAISYOnlineBookView(
-            viewModel: DAISYOnlineBookViewModel(book: book, client: client, accountID: account.id, downloads: downloads)
+            viewModel: DAISYOnlineBookViewModel(
+              book: book,
+              client: client,
+              accountID: account.id,
+              libraryName: account.serverName,
+              downloads: downloads,
+              loans: loans
+            )
           )
         case .find:
           DAISYOnlineQuestionsView(viewModel: DAISYOnlineQuestionsViewModel(client: client), client: client)

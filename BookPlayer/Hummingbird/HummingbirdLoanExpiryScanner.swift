@@ -130,23 +130,15 @@ final class HummingbirdLoanExpiryScanner: BPLogger {
       return false
     }
 
-    if playerManager.currentItem?.relativePath == item.relativePath {
-      playerManager.stop()
-    }
-
     // `.deep`: "folder only" would leave a bound book's audio in the library as loose files, the
     // opposite of a return. A failed delete keeps the item's provenance, so the next scan tries again
     do {
-      try libraryService.delete([item], mode: .deep)
+      try LibraryItemRemover(libraryService: libraryService, playerManager: playerManager, syncService: syncService)
+        .remove([item], mode: .deep)
     } catch {
       Self.logger.warning("Loan-expiry delete of \(relativePath) failed: \(error.localizedDescription)")
       return false
     }
-
-    if let parentFolder = item.parentFolder {
-      libraryService.rebuildFolderDetails(parentFolder)
-    }
-    syncService.scheduleDelete([item], mode: .deep)
     return true
   }
 

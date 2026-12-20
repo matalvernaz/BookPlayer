@@ -9,11 +9,12 @@ import BookPlayerKit
 import SwiftUI
 
 /// One book at a DAISY Online library (fork): its details, then Borrow for a book found by a search, or
-/// Download for one on the bookshelf. Draws and forwards; `DAISYOnlineBookViewModel` decides.
+/// Download and Return for one on the bookshelf. Draws and forwards; `DAISYOnlineBookViewModel` decides.
 struct DAISYOnlineBookView: View {
   @StateObject var viewModel: DAISYOnlineBookViewModel
 
   @EnvironmentObject private var theme: ThemeViewModel
+  @Environment(\.dismiss) private var dismiss
 
   var body: some View {
     Form {
@@ -31,7 +32,14 @@ struct DAISYOnlineBookView: View {
         get: { viewModel.notice != nil },
         set: { if !$0 { viewModel.notice = nil } }
       ),
-      actions: { Button("ok_button".localized, role: .cancel) {} },
+      actions: {
+        // A returned book is off the bookshelf: back to it, which reads itself again
+        Button("ok_button".localized, role: .cancel) {
+          if viewModel.wasReturned {
+            dismiss()
+          }
+        }
+      },
       message: { Text(viewModel.notice?.message ?? "") }
     )
   }

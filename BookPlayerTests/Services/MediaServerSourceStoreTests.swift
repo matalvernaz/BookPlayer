@@ -10,25 +10,7 @@ import XCTest
 
 /// The provenance store's three stages (pending by request URL, landed under Documents, resolved by
 /// library path) and how entries follow paths around
-final class MediaServerSourceStoreTests: XCTestCase {
-  private let suiteName = "MediaServerSourceStoreTests"
-  private var userDefaults: UserDefaults!
-  private var store: MediaServerSourceStore!
-
-  override func setUp() {
-    super.setUp()
-    userDefaults = UserDefaults(suiteName: suiteName)!
-    userDefaults.removePersistentDomain(forName: suiteName)
-    store = MediaServerSourceStore(userDefaults: userDefaults)
-  }
-
-  override func tearDown() {
-    userDefaults.removePersistentDomain(forName: suiteName)
-    store = nil
-    userDefaults = nil
-    super.tearDown()
-  }
-
+final class MediaServerSourceStoreTests: MediaServerSourceStoreTestCase {
   private func info(_ itemId: String, kind: MediaServerKind = .audiobookshelf, bind: Bool? = nil) -> MediaServerSourceInfo {
     MediaServerSourceInfo(kind: kind, connectionId: "conn-1", itemId: itemId, shouldBindFolder: bind)
   }

@@ -28,6 +28,9 @@ extension EnvironmentValues {
   /// DAISY Online libraries (fork): the accounts and their sessions, and the books downloading
   @Entry var daisyOnlineService: DAISYOnlineService = .init()
   @Entry var daisyOnlineDownloads: DAISYOnlineDownloads = .init()
+  /// Gives DAISY Online books back. Nil until `MainCoordinator` injects the real one, so a screen without
+  /// it offers no Return rather than one that does nothing
+  @Entry var daisyOnlineLoans: DAISYOnlineLoans? = nil
   /// Which library items came from a media server (fork). Unlike the placeholders here, the default
   /// is the real store: a second instance would cache what it read and miss the other's writes.
   /// `MainCoordinator` injects the same one

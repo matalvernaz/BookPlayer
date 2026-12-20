@@ -6,6 +6,7 @@
 //
 
 @testable import BookPlayer
+import BookPlayerKit
 import XCTest
 
 /// DAISY Online downloads from start to the import (fork)
@@ -14,7 +15,7 @@ final class DAISYOnlineDownloadsTests: DODPClientTestCase {
   private var fetcher: DAISYOnlineFakeFetcher!
   private var holdingRoot: URL!
   private var downloads: DAISYOnlineDownloads!
-  private var handedOff: [(bookFolder: URL, ownedRoot: URL)] = []
+  private var handedOff: [(bookFolder: URL, ownedRoot: URL, source: MediaServerSourceInfo)] = []
   /// How the stand-in import ends, once `importGate` (when set) opens
   private var importOutcome = ImportOutcome.broughtIn
   private var importGate: TestGate?
@@ -35,8 +36,8 @@ final class DAISYOnlineDownloadsTests: DODPClientTestCase {
     handedOff = []
     importOutcome = .broughtIn
     importGate = nil
-    downloads.setup { [weak self] bookFolder, ownedRoot in
-      self?.handedOff.append((bookFolder, ownedRoot))
+    downloads.setup { [weak self] bookFolder, ownedRoot, source in
+      self?.handedOff.append((bookFolder, ownedRoot, source))
       await self?.importGate?.wait()
       return self?.importOutcome ?? .notBroughtIn
     }
@@ -50,6 +51,9 @@ final class DAISYOnlineDownloadsTests: DODPClientTestCase {
     handedOff = []
     try await super.tearDown()
   }
+
+  /// A DAISY 2.02 book of one audio file: what the import is handed
+  private let daisyBook = DODPFixtures.resources([("ncc.html", "text/html", 1), ("01.mp3", "audio/mpeg", 1)])
 
   private let book = DAISYOnlineBookRef(
     item: DODPContentItem(id: "120086", label: nil, lastModifiedDate: nil),
@@ -65,7 +69,7 @@ final class DAISYOnlineDownloadsTests: DODPClientTestCase {
   }
 
   func testAFinishedBookIsHandedToTheImportInAFolderNamedAfterIt() async throws {
-    transport.script(.getContentResources, .reply(DODPFixtures.resources([("ncc.html", "text/html", 1), ("01.mp3", "audio/mpeg", 1)])))
+    transport.script(.getContentResources, .reply(daisyBook))
 
     let phase = await download()
 
@@ -78,11 +82,12 @@ final class DAISYOnlineDownloadsTests: DODPClientTestCase {
     XCTAssertTrue(FileManager.default.fileExists(atPath: handed.bookFolder.appendingPathComponent("01.mp3").path))
     let inBook = try FileManager.default.contentsOfDirectory(atPath: handed.bookFolder.path).sorted()
     XCTAssertEqual(inBook, ["01.mp3", "ncc.html"], "only the book's own files go to the import")
+    XCTAssertEqual(handed.source, DAISYOnlineLoanMark(accountID: "account", contentID: book.id).source, "the import marks which loan it came from")
   }
 
   /// It says it's in the library only once the import has ended with it in
   func testABookIsAddingUntilTheImportEnds() async {
-    transport.script(.getContentResources, .reply(DODPFixtures.resources([("01.mp3", "audio/mpeg", 1)])))
+    transport.script(.getContentResources, .reply(daisyBook))
     let importing = TestGate()
     importGate = importing
     downloads.start(book, title: "Aliens Stole My Body", accountID: "account", client: client)
@@ -98,7 +103,7 @@ final class DAISYOnlineDownloadsTests: DODPClientTestCase {
 
   /// The library has said why in its own alert; the book screen offers the download again
   func testABookTheImportDidNotBringInCanBeDownloadedAgain() async {
-    transport.script(.getContentResources, .reply(DODPFixtures.resources([("01.mp3", "audio/mpeg", 1)])))
+    transport.script(.getContentResources, .reply(daisyBook))
     importOutcome = .notBroughtIn
 
     let failed = await download()
@@ -112,7 +117,7 @@ final class DAISYOnlineDownloadsTests: DODPClientTestCase {
 
   /// The cancel comes while the last file is arriving, and the file arrives anyway
   func testACancelAsTheLastFileLandsHandsNothingToTheImport() async {
-    transport.script(.getContentResources, .reply(DODPFixtures.resources([("ncc.html", "text/html", 1), ("01.mp3", "audio/mpeg", 1)])))
+    transport.script(.getContentResources, .reply(daisyBook))
     let lastFile = TestGate()
     fetcher.holds = ["01.mp3": lastFile]
     downloads.start(book, title: "Aliens Stole My Body", accountID: "account", client: client)
@@ -186,7 +191,7 @@ final class DAISYOnlineDownloadsTests: DODPClientTestCase {
   }
 
   func testAFailedDownloadCanBeStartedAgain() async {
-    transport.script(.getContentResources, .reply(DODPFixtures.resources([("01.mp3", "audio/mpeg", 1)])))
+    transport.script(.getContentResources, .reply(daisyBook))
     fetcher.fails = ["01.mp3": URLError(.notConnectedToInternet)]
     let failed = await download()
     XCTAssertEqual(failed, .failed(URLError(.notConnectedToInternet).localizedDescription))
@@ -196,5 +201,75 @@ final class DAISYOnlineDownloadsTests: DODPClientTestCase {
 
     XCTAssertEqual(again, .added)
     XCTAssertEqual(handedOff.count, 1)
+  }
+
+  // MARK: - Returns
+
+  /// Brought in as loose audio, nothing would tie them to the loan: deleting them couldn't return it
+  func testFilesWithNoDAISYBookNeverReachTheImport() async {
+    transport.script(.getContentResources, .reply(DODPFixtures.resources([("01.mp3", "audio/mpeg", 1)])))
+
+    let phase = await download()
+
+    XCTAssertEqual(phase, .failed("daisy_online_error_not_daisy".localized))
+    XCTAssertTrue(handedOff.isEmpty)
+    XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: holdingRoot.path), [], "its files are removed")
+  }
+
+  func testABookBeingReturnedDoesntStartDownloading() async {
+    transport.script(.getContentResources, .reply(daisyBook))
+    XCTAssertTrue(downloads.holdForReturn(accountID: "account", bookID: book.id))
+    XCTAssertFalse(downloads.holdForReturn(accountID: "account", bookID: book.id), "one return at a time")
+
+    downloads.start(book, title: "Aliens Stole My Body", accountID: "account", client: client)
+
+    XCTAssertNil(downloads.phase(accountID: "account", bookID: book.id))
+    XCTAssertFalse(downloads.isRunning(accountID: "account", bookID: book.id))
+    downloads.releaseFromReturn(accountID: "account", bookID: book.id)
+    let phase = await download()
+    XCTAssertEqual(phase, .added, "released, it downloads again")
+  }
+
+  func testDiscardForgetsTheBooksPhaseAndWaitingFiles() async throws {
+    transport.script(.getContentResources, .reply(daisyBook))
+    fetcher.fails = ["01.mp3": URLError(.notConnectedToInternet)]
+    _ = await download()
+    XCTAssertFalse(try FileManager.default.contentsOfDirectory(atPath: holdingRoot.path).isEmpty, "a failed download keeps what it has")
+
+    try downloads.discard(accountID: "account", bookID: book.id)
+
+    XCTAssertNil(downloads.phase(accountID: "account", bookID: book.id))
+    XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: holdingRoot.path), [])
+  }
+
+  /// DODP wants a book's files gone before it's returned: a return waits on this
+  func testDiscardThatCantRemoveTheFilesSaysSoAndKeepsThePhase() async throws {
+    transport.script(.getContentResources, .reply(daisyBook))
+    fetcher.fails = ["01.mp3": URLError(.notConnectedToInternet)]
+    let failed = await download()
+    let locked = try ReadOnlyFolder(holdingRoot)
+    defer { locked.restore() }
+
+    XCTAssertThrowsError(try downloads.discard(accountID: "account", bookID: book.id))
+
+    XCTAssertEqual(downloads.phase(accountID: "account", bookID: book.id), failed)
+  }
+
+  func testDiscardLeavesARunningDownloadAlone() async {
+    transport.script(.getContentResources, .reply(daisyBook))
+    let importing = TestGate()
+    importGate = importing
+    downloads.start(book, title: "Aliens Stole My Body", accountID: "account", client: client)
+    let handedOver = await importing.waiter()
+    XCTAssertTrue(handedOver, "the book never reached the import")
+
+    XCTAssertThrowsError(try downloads.discard(accountID: "account", bookID: book.id)) { error in
+      XCTAssertTrue(error is DAISYOnlineDownloads.StillRunning)
+    }
+
+    XCTAssertEqual(downloads.phase(accountID: "account", bookID: book.id), .adding)
+    importing.open()
+    await downloads.finished(accountID: "account", bookID: book.id)
+    XCTAssertEqual(downloads.phase(accountID: "account", bookID: book.id), .added)
   }
 }

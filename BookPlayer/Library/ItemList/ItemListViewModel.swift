@@ -512,23 +512,12 @@ extension ItemListViewModel {
   }
 
   func handleDelete(items: [SimpleLibraryItem], mode: DeleteMode) {
-    if mode == .deep,
-       items.contains(where: { $0.relativePath == playerManager.currentItem?.relativePath }) {
-      playerManager.stop()
-    }
-
-    let parentFolder = items.first?.parentFolder
     /// Where the deleted items came from (fork), read before the delete drops it
     let deletedSources = MediaServerDeletion.snapshot(of: items, mode: mode, store: .shared)
 
     do {
-      try libraryService.delete(items, mode: mode)
-
-      if let parentFolder {
-        libraryService.rebuildFolderDetails(parentFolder)
-      }
-
-      syncService.scheduleDelete(items, mode: mode)
+      try LibraryItemRemover(libraryService: libraryService, playerManager: playerManager, syncService: syncService)
+        .remove(items, mode: mode)
     } catch {
       loadingState.error = error
     }

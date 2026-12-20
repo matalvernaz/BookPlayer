@@ -282,6 +282,16 @@ enum DAISYFixtures {
 
   // MARK: - Small books for single behaviours
 
+  /// A protected DAISY 2.02 book, "Locked", in `directory`: refused at import
+  static func lockedBookFiles(directory: String) -> [String: Any] {
+    [
+      directory + "/ncc.html": "<html><head><meta name=\"dc:title\" content=\"Locked\"/></head><body><h1><a href=\"s.smil#p1\">One</a></h1></body></html>",
+      directory + "/s.smil": "<smil><body><seq>" + par("p1", "a.mp3", "0", "5") + "</seq></body></smil>",
+      directory + "/a.mp3": emptyAudio,
+      directory + "/book.ppf": "protected",
+    ]
+  }
+
   /// A DAISY 2.02 book of one NCC and the given SMIL files (name → body content, wrapped in smil/body/seq)
   static func tinyBook(ncc body: String, smil: [String: String], audio: [String], extra: [String: Any] = [:], head: String = "") -> [String: Any] {
     var files: [String: Any] = [
