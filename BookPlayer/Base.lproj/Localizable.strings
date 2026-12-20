@@ -749,7 +749,7 @@
 "daisy_online_adding" = "Downloaded. Adding it to your library.";
 "daisy_online_added" = "Added to your library.";
 "daisy_online_not_added" = "It couldn't be added to your library. Try downloading it again.";
-"daisy_online_log_out_message" = "BookPlayer forgets this account. Books you downloaded stay in your library.";
+"integration_log_out_message" = "BookPlayer forgets this account. Books you downloaded stay in your library.";
 "daisy_online_error_not_ready" = "The library is still getting this book ready. Try downloading it again in a few minutes.";
 "daisy_online_getting_ready" = "The library is getting this book ready. This can take a few minutes.";
 "daisy_online_error_not_daisy" = "The library sent this book in a form BookPlayer can’t play, so it wasn’t added.";
@@ -774,6 +774,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Books from your Jellyfin server";
 "integration_audiobookshelf_summary" = "Books from your Audiobookshelf server";
-"integration_hummingbird_summary" = "Libraries such as NNELS, through a Hummingbird server";
+"integration_hummingbird_summary" = "Books from NNELS with your library card";
 "integration_soundbooth_summary" = "Audio dramas and audiobooks you own on SoundBooth";
 "integration_daisy_online_summary" = "Borrow books from CELA or another library";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Sign in with your library card number and PIN. Library staff, use your NNELS username and password.";
+"nnels_card_number_placeholder" = "Card number or username";
+"nnels_pin_placeholder" = "PIN or password";
+"nnels_error_wrong_credentials" = "NNELS didn't accept that card number and PIN. Check them and try again.";
+"nnels_error_too_many_tries" = "Too many sign-in attempts. Wait %@, then try again.";
+"nnels_error_busy" = "NNELS sign-in is busy right now. Try again in a moment.";
+"nnels_error_unreachable" = "NNELS isn't answering right now. Try again in a few minutes.";

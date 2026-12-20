@@ -210,6 +210,17 @@ final class IntegrationConnectionStore<Payload: IntegrationConnectionPayload>: B
     return true
   }
 
+  /// Replaces one connection's record in place, keeping its position and leaving the active one as
+  /// it is, unlike `upsert` (fork: Hummingbird's move to its built-in server, which a stop part-way
+  /// through mustn't leave on another account). Returns `false` when the id is unknown.
+  @discardableResult
+  func replace(id: String, with payload: Payload) -> Bool {
+    guard let index = connections.firstIndex(where: { $0.id == id }) else { return false }
+    connections[index] = payload
+    save()
+    return true
+  }
+
   private func save() {
     do {
       try keychain.set(connections, key: keychainKey)

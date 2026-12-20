@@ -22,21 +22,8 @@ final class HummingbirdBookmarkServiceTests: XCTestCase {
   private var http: HummingbirdHTTPStub!
   private var service: HummingbirdConnectionService!
 
-  private let home = HummingbirdConnectionData(
-    id: "home",
-    url: URL(string: "https://hb.example.com")!,
-    serverName: "hb.example.com",
-    userName: "reader",
-    password: "pw"
-  )
-  private let other = HummingbirdConnectionData(
-    id: "other",
-    url: URL(string: "https://other.example.com:8000")!,
-    serverName: "other.example.com",
-    userName: "second",
-    password: "other-pass",
-    customHeaders: ["X-Proxy": "1", "Authorization": "Bearer proxy"]
-  )
+  private let home = HummingbirdFixtures.account(id: "home", userName: "reader", password: "pw")
+  private let other = HummingbirdFixtures.account(id: "other", userName: "second", password: "other-pass")
 
   override func setUpWithError() throws {
     try super.setUpWithError()
@@ -58,10 +45,6 @@ final class HummingbirdBookmarkServiceTests: XCTestCase {
     super.tearDown()
   }
 
-  private func basic(_ user: String, _ password: String) -> String {
-    "Basic " + Data("\(user):\(password)".utf8).base64EncodedString()
-  }
-
   func testABookmarkGoesToItsBookOnItsOwnServer() async throws {
     let bookmark = HummingbirdBookmark(currentTime: 30, duration: 120, isFinished: false)
 
@@ -69,11 +52,9 @@ final class HummingbirdBookmarkServiceTests: XCTestCase {
 
     let request = try XCTUnwrap(http.requests.first)
     XCTAssertEqual(request.httpMethod, "POST")
-    XCTAssertEqual(request.url?.absoluteString, "https://other.example.com:8000/protocols/hummingbird/v1/bookshelf/bookmark/77")
+    XCTAssertEqual(request.url?.absoluteString, HummingbirdFixtures.onTheServer("protocols/hummingbird/v1/bookshelf/bookmark/77"))
     XCTAssertEqual(request.value(forHTTPHeaderField: "Content-Type"), "application/json")
-    XCTAssertEqual(request.value(forHTTPHeaderField: "X-Proxy"), "1")
-    // A custom header named Authorization never replaces the sign-in
-    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), basic("second", "other-pass"))
+    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), HummingbirdFixtures.basic("second", "other-pass"))
     let body = try XCTUnwrap(JSONSerialization.jsonObject(with: try XCTUnwrap(request.httpBody)) as? [String: [String: Any]])
     let sent = try XCTUnwrap(body["bookmark"])
     XCTAssertEqual(sent["currentTime"] as? Double, 30)
@@ -91,8 +72,8 @@ final class HummingbirdBookmarkServiceTests: XCTestCase {
     XCTAssertEqual(bookmark?.isFinished, false)
     let request = try XCTUnwrap(http.requests.first)
     XCTAssertEqual(request.httpMethod ?? "GET", "GET")
-    XCTAssertEqual(request.url?.absoluteString, "https://hb.example.com/protocols/hummingbird/v1/bookshelf/bookmark/77")
-    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), basic("reader", "pw"))
+    XCTAssertEqual(request.url?.absoluteString, HummingbirdFixtures.onTheServer("protocols/hummingbird/v1/bookshelf/bookmark/77"))
+    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), HummingbirdFixtures.basic("reader", "pw"))
   }
 
   /// Only `currentTime` is needed; nothing saved, or a DODP client's bookmark, is no bookmark
@@ -139,7 +120,7 @@ final class HummingbirdBookmarkServiceTests: XCTestCase {
       _ = try await service.fetchBookmark(bookId: "77", connectionId: "home")
       XCTFail("expected an error")
     } catch {
-      XCTAssertEqual(error as? IntegrationError, .sessionExpired(serverName: "hb.example.com"))
+      XCTAssertEqual(error as? IntegrationError, .sessionExpired(serverName: HummingbirdServer.libraryName))
     }
   }
 

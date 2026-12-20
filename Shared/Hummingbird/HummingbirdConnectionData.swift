@@ -67,6 +67,30 @@ extension HummingbirdConnectionData: IntegrationConnectionPayload {
   }
 }
 
+extension HummingbirdConnectionData {
+  /// Whether this sign-in is anything but the built-in server's own form of it: saved by a build that
+  /// let a reader type any Hummingbird's address, or with headers meant for that server's proxy
+  var needsMovingToTheBuiltInServer: Bool {
+    url.canonicalDedupKey != HummingbirdServer.url.canonicalDedupKey
+      || serverName != HummingbirdServer.libraryName
+      || !customHeaders.isEmpty
+  }
+
+  /// The same account on the built-in server. Keeps the id, which downloaded books' provenance names,
+  /// and the name and password, which are the reader's NNELS ones whichever server checked them. Drops
+  /// the custom headers: they were for the old server's proxy (a Cloudflare Access secret, say) and
+  /// must never be sent to another one
+  func movedToTheBuiltInServer() -> HummingbirdConnectionData {
+    HummingbirdConnectionData(
+      id: id,
+      url: HummingbirdServer.url,
+      serverName: HummingbirdServer.libraryName,
+      userName: userName,
+      password: password
+    )
+  }
+}
+
 extension HummingbirdConnectionData: CustomDebugStringConvertible {
   public var debugDescription: String {
     let passwordDebugDesc = password.isEmpty ? "<empty>" : "<redacted>"

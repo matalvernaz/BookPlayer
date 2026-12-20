@@ -65,11 +65,20 @@ final class MediaServerAccountRowTests: XCTestCase {
   func testDetailNamesTheServiceThenTheUser() throws {
     let format = detailFormatKey.localized
     XCTAssertNotEqual(format, detailFormatKey, "the detail format string is missing")
-    let row = try XCTUnwrap(MediaServerAccountRow.list([.hummingbird: [hummingbird(id: "1", name: "NNELS")]]).first)
+    let row = try XCTUnwrap(MediaServerAccountRow.list([.daisyOnline: [library(id: "1", name: "CELA")]]).first)
 
-    XCTAssertEqual(row.detail, String(format: format, "Hummingbird", "matt"))
-    XCTAssertTrue(row.detail.hasPrefix("Hummingbird"))
-    XCTAssertTrue(row.detail.hasSuffix("matt"))
+    XCTAssertEqual(row.detail, String(format: format, IntegrationKind.daisyOnline.displayName, "reader"))
+    XCTAssertTrue(row.detail.hasPrefix(IntegrationKind.daisyOnline.displayName))
+    XCTAssertTrue(row.detail.hasSuffix("reader"))
+  }
+
+  /// NNELS's row is named NNELS, so saying NNELS again under it would only make VoiceOver repeat itself
+  func testAServerNamedAfterItsServiceIsNotNamedTwice() throws {
+    let row = try XCTUnwrap(
+      MediaServerAccountRow.list([.hummingbird: [hummingbird(id: "1", name: HummingbirdServer.libraryName)]]).first
+    )
+
+    XCTAssertEqual(row.detail, "matt")
   }
 
   func testDetailIsJustTheServiceWithoutAUserName() throws {
@@ -77,7 +86,7 @@ final class MediaServerAccountRowTests: XCTestCase {
       MediaServerAccountRow.list([.hummingbird: [hummingbird(id: "1", name: "NNELS", user: "")]]).first
     )
 
-    XCTAssertEqual(row.detail, "Hummingbird")
+    XCTAssertEqual(row.detail, HummingbirdServer.libraryName)
   }
 
   /// `.localized` hands back the key itself when the entry is missing, which the Add menu would show

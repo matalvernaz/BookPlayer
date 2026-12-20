@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Завантажено. Додається до вашої бібліотеки.";
 "daisy_online_added" = "Додано до вашої бібліотеки.";
 "daisy_online_not_added" = "Не вдалося додати до вашої бібліотеки. Спробуйте завантажити знову.";
-"daisy_online_log_out_message" = "BookPlayer забуде цей обліковий запис. Завантажені книжки залишаться у вашій бібліотеці.";
+"integration_log_out_message" = "BookPlayer забуде цей обліковий запис. Завантажені книжки залишаться у вашій бібліотеці.";
 "daisy_online_error_not_ready" = "Бібліотека ще готує цю книжку. Спробуйте завантажити її знову за кілька хвилин.";
 "daisy_online_getting_ready" = "Бібліотека готує цю книжку. Це може тривати кілька хвилин.";
 "daisy_online_error_not_daisy" = "Бібліотека надіслала цю книжку у вигляді, який BookPlayer не може відтворити, тому її не додано.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Книги з вашого сервера Jellyfin";
 "integration_audiobookshelf_summary" = "Книги з вашого сервера Audiobookshelf";
-"integration_hummingbird_summary" = "Бібліотеки, як-от NNELS, через сервер Hummingbird";
+"integration_hummingbird_summary" = "Книги з NNELS за читацьким квитком";
 "integration_soundbooth_summary" = "Аудіовистави та аудіокниги, придбані в SoundBooth";
 "integration_daisy_online_summary" = "Позичайте книги в CELA чи іншій бібліотеці";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Увійдіть за номером читацького квитка та PIN-кодом. Працівники бібліотек входять зі своїм ім'ям користувача та паролем NNELS.";
+"nnels_card_number_placeholder" = "Номер квитка або ім'я користувача";
+"nnels_pin_placeholder" = "PIN-код або пароль";
+"nnels_error_wrong_credentials" = "NNELS не прийняв цей номер квитка та PIN-код. Перевірте їх і спробуйте ще раз.";
+"nnels_error_too_many_tries" = "Забагато спроб входу. Зачекайте %@ і спробуйте ще раз.";
+"nnels_error_busy" = "Вхід до NNELS зараз перевантажений. Спробуйте ще раз за хвилину.";
+"nnels_error_unreachable" = "NNELS зараз не відповідає. Спробуйте ще раз за кілька хвилин.";

@@ -43,18 +43,23 @@ final class DAISYOnlineSignInViewModelTests: XCTestCase {
 
     XCTAssertEqual(viewModel.choice, .known(.cela))
     XCTAssertFalse(viewModel.canSignIn)
-    viewModel.userName = "  "
-    viewModel.password = "secret"
+    viewModel.credentials.userName = "  "
+    viewModel.credentials.password = "secret"
     XCTAssertFalse(viewModel.canSignIn)
-    viewModel.userName = "reader"
+    viewModel.credentials.userName = "reader"
     XCTAssertTrue(viewModel.canSignIn)
+  }
+
+  /// Only NNELS renames the fields; a DAISY Online library keeps "Username" and "Password"
+  func testTheFieldsKeepTheirUsualNames() {
+    XCTAssertEqual(DAISYOnlineSignInViewModel(service: service).fieldLabels, .standard)
   }
 
   func testAnotherLibraryNeedsAnHttpsAddress() {
     let viewModel = DAISYOnlineSignInViewModel(service: service)
     viewModel.choice = .other
-    viewModel.userName = "reader"
-    viewModel.password = "secret"
+    viewModel.credentials.userName = "reader"
+    viewModel.credentials.password = "secret"
 
     XCTAssertFalse(viewModel.isAddressRefused, "nothing typed yet")
     viewModel.address = "http://dodp.example.org/service"
@@ -72,13 +77,13 @@ final class DAISYOnlineSignInViewModelTests: XCTestCase {
 
     let again = DAISYOnlineSignInViewModel(service: service, replacing: known)
     XCTAssertEqual(again.choice, .known(.cela))
-    XCTAssertEqual(again.userName, "reader")
-    XCTAssertEqual(again.password, "", "the password is typed again")
+    XCTAssertEqual(again.credentials.userName, "reader")
+    XCTAssertEqual(again.credentials.password, "", "the password is typed again")
 
     let elsewhere = DAISYOnlineSignInViewModel(service: service, replacing: other)
     XCTAssertEqual(elsewhere.choice, .other)
     XCTAssertEqual(elsewhere.address, DODPFixtures.serviceURL.absoluteString)
-    XCTAssertEqual(elsewhere.userName, "someone")
+    XCTAssertEqual(elsewhere.credentials.userName, "someone")
   }
 
   func testARefusedSignInSaysSoInWords() async {
@@ -86,13 +91,13 @@ final class DAISYOnlineSignInViewModelTests: XCTestCase {
     let viewModel = DAISYOnlineSignInViewModel(service: service)
     viewModel.choice = .other
     viewModel.address = DODPFixtures.serviceURL.absoluteString
-    viewModel.userName = "reader"
-    viewModel.password = "wrong"
+    viewModel.credentials.userName = "reader"
+    viewModel.credentials.password = "wrong"
 
     let signedIn = await viewModel.signIn()
 
     XCTAssertFalse(signedIn)
-    XCTAssertEqual(viewModel.errorMessage, "integration_error_unauthorized".localized)
-    XCTAssertFalse(viewModel.isSigningIn)
+    XCTAssertEqual(viewModel.credentials.errorMessage, "integration_error_unauthorized".localized)
+    XCTAssertFalse(viewModel.credentials.isSigningIn)
   }
 }

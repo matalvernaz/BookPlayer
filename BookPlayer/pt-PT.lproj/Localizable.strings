@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Transferido. A adicionar à sua biblioteca.";
 "daisy_online_added" = "Adicionado à sua biblioteca.";
 "daisy_online_not_added" = "Não foi possível adicionar à sua biblioteca. Tente transferir novamente.";
-"daisy_online_log_out_message" = "O BookPlayer esquece esta conta. Os livros que transferiu ficam na sua biblioteca.";
+"integration_log_out_message" = "O BookPlayer esquece esta conta. Os livros que transferiu ficam na sua biblioteca.";
 "daisy_online_error_not_ready" = "A biblioteca ainda está a preparar este livro. Tente transferi-lo novamente daqui a alguns minutos.";
 "daisy_online_getting_ready" = "A biblioteca está a preparar este livro. Isto pode demorar alguns minutos.";
 "daisy_online_error_not_daisy" = "A biblioteca enviou este livro num formato que o BookPlayer não consegue reproduzir, por isso não foi adicionado.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Livros do seu servidor Jellyfin";
 "integration_audiobookshelf_summary" = "Livros do seu servidor Audiobookshelf";
-"integration_hummingbird_summary" = "Bibliotecas como a NNELS, através de um servidor Hummingbird";
+"integration_hummingbird_summary" = "Livros da NNELS com o seu cartão de biblioteca";
 "integration_soundbooth_summary" = "Audiodramas e audiolivros que tem no SoundBooth";
 "integration_daisy_online_summary" = "Requisite livros à CELA ou a outra biblioteca";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Inicie sessão com o número do seu cartão de biblioteca e o PIN. Os funcionários de bibliotecas usam o nome de utilizador e a palavra-passe da NNELS.";
+"nnels_card_number_placeholder" = "Número do cartão ou nome de utilizador";
+"nnels_pin_placeholder" = "PIN ou palavra-passe";
+"nnels_error_wrong_credentials" = "A NNELS não aceitou esse número de cartão e PIN. Verifique-os e tente novamente.";
+"nnels_error_too_many_tries" = "Demasiadas tentativas de início de sessão. Aguarde %@ e tente novamente.";
+"nnels_error_busy" = "O início de sessão na NNELS está ocupado neste momento. Tente novamente daqui a pouco.";
+"nnels_error_unreachable" = "A NNELS não está a responder neste momento. Tente novamente daqui a alguns minutos.";

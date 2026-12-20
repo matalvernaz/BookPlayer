@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Scaricato. Aggiunta alla tua libreria in corso.";
 "daisy_online_added" = "Aggiunto alla tua libreria.";
 "daisy_online_not_added" = "Non è stato possibile aggiungerlo alla tua libreria. Prova a scaricarlo di nuovo.";
-"daisy_online_log_out_message" = "BookPlayer dimentica questo account. I libri scaricati restano nella tua libreria.";
+"integration_log_out_message" = "BookPlayer dimentica questo account. I libri scaricati restano nella tua libreria.";
 "daisy_online_error_not_ready" = "La biblioteca sta ancora preparando questo libro. Prova a scaricarlo di nuovo tra qualche minuto.";
 "daisy_online_getting_ready" = "La biblioteca sta preparando questo libro. Può richiedere qualche minuto.";
 "daisy_online_error_not_daisy" = "La biblioteca ha inviato questo libro in un formato che BookPlayer non può riprodurre, quindi non è stato aggiunto.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Libri dal tuo server Jellyfin";
 "integration_audiobookshelf_summary" = "Libri dal tuo server Audiobookshelf";
-"integration_hummingbird_summary" = "Biblioteche come NNELS, tramite un server Hummingbird";
+"integration_hummingbird_summary" = "Libri da NNELS con la tessera della biblioteca";
 "integration_soundbooth_summary" = "Audiodrammi e audiolibri che possiedi su SoundBooth";
 "integration_daisy_online_summary" = "Prendi in prestito libri da CELA o da un’altra biblioteca";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Accedi con il numero della tessera della biblioteca e il PIN. Il personale delle biblioteche usa il nome utente e la password NNELS.";
+"nnels_card_number_placeholder" = "Numero di tessera o nome utente";
+"nnels_pin_placeholder" = "PIN o password";
+"nnels_error_wrong_credentials" = "NNELS non ha accettato questo numero di tessera e questo PIN. Controllali e riprova.";
+"nnels_error_too_many_tries" = "Troppi tentativi di accesso. Attendi %@, poi riprova.";
+"nnels_error_busy" = "L'accesso a NNELS è occupato in questo momento. Riprova tra un attimo.";
+"nnels_error_unreachable" = "NNELS non risponde in questo momento. Riprova tra qualche minuto.";

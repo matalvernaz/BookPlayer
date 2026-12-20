@@ -51,6 +51,8 @@ final class DAISYOnlineService {
     let name = userName.trimmingCharacters(in: .whitespacesAndNewlines)
     let client = try makeClient(url: library.serviceURL, userName: name, password: password)
     try await client.signIn()
+    // The sign-in screen closed while the library answered: nobody is waiting for this account
+    try Task.checkCancellation()
 
     let saved = accounts.save(
       url: library.serviceURL,

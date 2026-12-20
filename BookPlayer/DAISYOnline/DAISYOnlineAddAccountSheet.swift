@@ -17,17 +17,10 @@ struct DAISYOnlineAddAccountSheet: View {
   @Environment(\.dismiss) private var dismiss
 
   var body: some View {
-    NavigationStack {
+    CredentialsSignInSheet(title: DAISYOnlineLibrary.serviceName, onCancel: { dismiss() }) {
       DAISYOnlineSignInView(service: service) {
         onSignedIn()
         dismiss()
-      }
-      .navigationTitle(DAISYOnlineLibrary.serviceName)
-      .navigationBarTitleDisplayMode(.inline)
-      .toolbar {
-        ToolbarItem(placement: .cancellationAction) {
-          Button("cancel_button".localized) { dismiss() }
-        }
       }
     }
   }

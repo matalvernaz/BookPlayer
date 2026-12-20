@@ -748,7 +748,7 @@
 "daisy_online_adding" = "İndirildi. Kitaplığınıza ekleniyor.";
 "daisy_online_added" = "Kitaplığınıza eklendi.";
 "daisy_online_not_added" = "Kitaplığınıza eklenemedi. Yeniden indirmeyi deneyin.";
-"daisy_online_log_out_message" = "BookPlayer bu hesabı unutur. İndirdiğiniz kitaplar kitaplığınızda kalır.";
+"integration_log_out_message" = "BookPlayer bu hesabı unutur. İndirdiğiniz kitaplar kitaplığınızda kalır.";
 "daisy_online_error_not_ready" = "Kütüphane bu kitabı hâlâ hazırlıyor. Birkaç dakika sonra yeniden indirmeyi deneyin.";
 "daisy_online_getting_ready" = "Kütüphane bu kitabı hazırlıyor. Bu birkaç dakika sürebilir.";
 "daisy_online_error_not_daisy" = "Kütüphane bu kitabı BookPlayer'ın oynatamadığı bir biçimde gönderdi, bu yüzden eklenmedi.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Jellyfin sunucunuzdaki kitaplar";
 "integration_audiobookshelf_summary" = "Audiobookshelf sunucunuzdaki kitaplar";
-"integration_hummingbird_summary" = "Hummingbird sunucusu üzerinden NNELS gibi kütüphaneler";
+"integration_hummingbird_summary" = "Kütüphane kartınızla NNELS'ten kitaplar";
 "integration_soundbooth_summary" = "SoundBooth’ta sahip olduğunuz sesli dramalar ve sesli kitaplar";
 "integration_daisy_online_summary" = "CELA’dan veya başka bir kütüphaneden kitap ödünç alın";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Kütüphane kartı numaranız ve PIN kodunuzla oturum açın. Kütüphane çalışanları NNELS kullanıcı adı ve parolasını kullanır.";
+"nnels_card_number_placeholder" = "Kart numarası veya kullanıcı adı";
+"nnels_pin_placeholder" = "PIN veya parola";
+"nnels_error_wrong_credentials" = "NNELS bu kart numarasını ve PIN kodunu kabul etmedi. Kontrol edip yeniden deneyin.";
+"nnels_error_too_many_tries" = "Çok fazla oturum açma denemesi. %@ bekleyin, sonra yeniden deneyin.";
+"nnels_error_busy" = "NNELS oturum açma şu anda yoğun. Biraz sonra yeniden deneyin.";
+"nnels_error_unreachable" = "NNELS şu anda yanıt vermiyor. Birkaç dakika sonra yeniden deneyin.";

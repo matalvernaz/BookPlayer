@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Letöltve. Hozzáadás a könyvtáradhoz folyamatban.";
 "daisy_online_added" = "Hozzáadva a könyvtáradhoz.";
 "daisy_online_not_added" = "Nem sikerült hozzáadni a könyvtáradhoz. Próbáld meg újra letölteni.";
-"daisy_online_log_out_message" = "A BookPlayer elfelejti ezt a fiókot. A letöltött könyvek a könyvtáradban maradnak.";
+"integration_log_out_message" = "A BookPlayer elfelejti ezt a fiókot. A letöltött könyvek a könyvtáradban maradnak.";
 "daisy_online_error_not_ready" = "A könyvtár még készíti ezt a könyvet. Próbáld meg újra letölteni néhány perc múlva.";
 "daisy_online_getting_ready" = "A könyvtár készíti ezt a könyvet. Ez eltarthat néhány percig.";
 "daisy_online_error_not_daisy" = "A könyvtár olyan formában küldte el ezt a könyvet, amelyet a BookPlayer nem tud lejátszani, ezért nem lett hozzáadva.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Könyvek a Jellyfin-kiszolgálódról";
 "integration_audiobookshelf_summary" = "Könyvek az Audiobookshelf-kiszolgálódról";
-"integration_hummingbird_summary" = "Könyvtárak, például az NNELS, egy Hummingbird-kiszolgálón keresztül";
+"integration_hummingbird_summary" = "Könyvek az NNELS-től a könyvtári olvasójegyeddel";
 "integration_soundbooth_summary" = "A SoundBoothon megvásárolt hangjátékaid és hangoskönyveid";
 "integration_daisy_online_summary" = "Kölcsönözz könyveket a CELA-tól vagy más könyvtártól";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Jelentkezz be a könyvtári olvasójegyed számával és a PIN-kódoddal. A könyvtári dolgozók az NNELS-felhasználónevükkel és jelszavukkal lépnek be.";
+"nnels_card_number_placeholder" = "Olvasójegyszám vagy felhasználónév";
+"nnels_pin_placeholder" = "PIN-kód vagy jelszó";
+"nnels_error_wrong_credentials" = "Az NNELS nem fogadta el ezt az olvasójegyszámot és PIN-kódot. Ellenőrizd őket, és próbáld újra.";
+"nnels_error_too_many_tries" = "Túl sok bejelentkezési kísérlet. Várj %@, aztán próbáld újra.";
+"nnels_error_busy" = "Az NNELS-bejelentkezés most foglalt. Próbáld újra egy pillanat múlva.";
+"nnels_error_unreachable" = "Az NNELS most nem válaszol. Próbáld újra néhány perc múlva.";

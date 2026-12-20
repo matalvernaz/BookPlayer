@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Ladattu. Lisätään kirjastoosi.";
 "daisy_online_added" = "Lisätty kirjastoosi.";
 "daisy_online_not_added" = "Sitä ei voitu lisätä kirjastoosi. Yritä ladata se uudelleen.";
-"daisy_online_log_out_message" = "BookPlayer unohtaa tämän tilin. Lataamasi kirjat jäävät kirjastoosi.";
+"integration_log_out_message" = "BookPlayer unohtaa tämän tilin. Lataamasi kirjat jäävät kirjastoosi.";
 "daisy_online_error_not_ready" = "Kirjasto valmistelee tätä kirjaa vielä. Yritä ladata se uudelleen muutaman minuutin kuluttua.";
 "daisy_online_getting_ready" = "Kirjasto valmistelee tätä kirjaa. Se voi kestää muutaman minuutin.";
 "daisy_online_error_not_daisy" = "Kirjasto lähetti tämän kirjan muodossa, jota BookPlayer ei voi toistaa, joten sitä ei lisätty.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Kirjat Jellyfin-palvelimeltasi";
 "integration_audiobookshelf_summary" = "Kirjat Audiobookshelf-palvelimeltasi";
-"integration_hummingbird_summary" = "Kirjastot kuten NNELS Hummingbird-palvelimen kautta";
+"integration_hummingbird_summary" = "Kirjoja NNELSistä kirjastokortillasi";
 "integration_soundbooth_summary" = "Omistamasi kuunnelmat ja äänikirjat SoundBoothissa";
 "integration_daisy_online_summary" = "Lainaa kirjoja CELAsta tai muusta kirjastosta";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Kirjaudu sisään kirjastokortin numerolla ja PIN-koodilla. Kirjastojen henkilökunta käyttää NNELS-käyttäjätunnustaan ja salasanaansa.";
+"nnels_card_number_placeholder" = "Kortin numero tai käyttäjätunnus";
+"nnels_pin_placeholder" = "PIN-koodi tai salasana";
+"nnels_error_wrong_credentials" = "NNELS ei hyväksynyt tätä kortin numeroa ja PIN-koodia. Tarkista ne ja yritä uudelleen.";
+"nnels_error_too_many_tries" = "Liian monta kirjautumisyritystä. Odota %@ ja yritä sitten uudelleen.";
+"nnels_error_busy" = "NNELS-kirjautuminen on juuri nyt ruuhkainen. Yritä hetken päästä uudelleen.";
+"nnels_error_unreachable" = "NNELS ei vastaa juuri nyt. Yritä uudelleen muutaman minuutin päästä.";

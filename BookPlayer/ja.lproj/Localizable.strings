@@ -748,7 +748,7 @@
 "daisy_online_adding" = "ダウンロードしました。ライブラリに追加しています。";
 "daisy_online_added" = "ライブラリに追加しました。";
 "daisy_online_not_added" = "ライブラリに追加できませんでした。もう一度ダウンロードしてください。";
-"daisy_online_log_out_message" = "BookPlayer はこのアカウントを削除します。ダウンロードした本はライブラリに残ります。";
+"integration_log_out_message" = "BookPlayer はこのアカウントを削除します。ダウンロードした本はライブラリに残ります。";
 "daisy_online_error_not_ready" = "図書館がまだこの本を準備しています。数分後にもう一度ダウンロードしてください。";
 "daisy_online_getting_ready" = "図書館がこの本を準備しています。数分かかることがあります。";
 "daisy_online_error_not_daisy" = "図書館から送られた本は BookPlayer で再生できない形式だったため、追加されませんでした。";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@、%2$@";
 "integration_jellyfin_summary" = "Jellyfinサーバーの本";
 "integration_audiobookshelf_summary" = "Audiobookshelfサーバーの本";
-"integration_hummingbird_summary" = "Hummingbirdサーバー経由のNNELSなどの図書館";
+"integration_hummingbird_summary" = "図書館カードで NNELS の本を利用";
 "integration_soundbooth_summary" = "SoundBoothで所有しているオーディオドラマとオーディオブック";
 "integration_daisy_online_summary" = "CELAやほかの図書館から本を借りる";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "図書館カードの番号と PIN でサインインしてください。図書館職員の方は NNELS のユーザ名とパスワードを使用してください。";
+"nnels_card_number_placeholder" = "カード番号またはユーザ名";
+"nnels_pin_placeholder" = "PIN またはパスワード";
+"nnels_error_wrong_credentials" = "NNELS がこのカード番号と PIN を受け付けませんでした。確認してもう一度お試しください。";
+"nnels_error_too_many_tries" = "サインインの試行回数が多すぎます。%@待ってから、もう一度お試しください。";
+"nnels_error_busy" = "NNELS のサインインは現在混み合っています。少ししてからもう一度お試しください。";
+"nnels_error_unreachable" = "NNELS が現在応答していません。数分後にもう一度お試しください。";

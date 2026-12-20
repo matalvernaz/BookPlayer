@@ -748,7 +748,7 @@
 "daisy_online_adding" = "تم التنزيل. تجري إضافته إلى مكتبتك.";
 "daisy_online_added" = "تمت الإضافة إلى مكتبتك.";
 "daisy_online_not_added" = "تعذّرت إضافته إلى مكتبتك. حاول تنزيله مرة أخرى.";
-"daisy_online_log_out_message" = "سينسى BookPlayer هذا الحساب. تبقى الكتب التي نزّلتها في مكتبتك.";
+"integration_log_out_message" = "سينسى BookPlayer هذا الحساب. تبقى الكتب التي نزّلتها في مكتبتك.";
 "daisy_online_error_not_ready" = "لا تزال المكتبة تجهّز هذا الكتاب. حاول تنزيله مرة أخرى بعد بضع دقائق.";
 "daisy_online_getting_ready" = "تجهّز المكتبة هذا الكتاب. قد يستغرق ذلك بضع دقائق.";
 "daisy_online_error_not_daisy" = "أرسلت المكتبة هذا الكتاب بصيغة لا يستطيع BookPlayer تشغيلها، لذلك لم تتم إضافته.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@، %2$@";
 "integration_jellyfin_summary" = "كتب من خادم Jellyfin الخاص بك";
 "integration_audiobookshelf_summary" = "كتب من خادم Audiobookshelf الخاص بك";
-"integration_hummingbird_summary" = "مكتبات مثل NNELS عبر خادم Hummingbird";
+"integration_hummingbird_summary" = "كتب من NNELS باستخدام بطاقة مكتبتك";
 "integration_soundbooth_summary" = "الدراما الصوتية والكتب المسموعة التي تملكها على SoundBooth";
 "integration_daisy_online_summary" = "استعِر كتبًا من CELA أو من مكتبة أخرى";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "سجّل الدخول برقم بطاقة المكتبة ورمز PIN. موظفو المكتبات: استخدموا اسم المستخدم وكلمة المرور الخاصين بكم في NNELS.";
+"nnels_card_number_placeholder" = "رقم البطاقة أو اسم المستخدم";
+"nnels_pin_placeholder" = "رمز PIN أو كلمة المرور";
+"nnels_error_wrong_credentials" = "لم يقبل NNELS رقم البطاقة ورمز PIN هذين. تحقق منهما وحاول مرة أخرى.";
+"nnels_error_too_many_tries" = "محاولات تسجيل دخول كثيرة جدًا. انتظر %@ ثم حاول مرة أخرى.";
+"nnels_error_busy" = "تسجيل الدخول إلى NNELS مشغول الآن. حاول مرة أخرى بعد قليل.";
+"nnels_error_unreachable" = "لا يستجيب NNELS الآن. حاول مرة أخرى بعد بضع دقائق.";

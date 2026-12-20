@@ -58,6 +58,14 @@ final class HummingbirdLibraryViewModel: ObservableObject, BPLogger {
     self.sourceStore = sourceStore
   }
 
+  /// Whether the library must close because the active account changed under it: its rows are the
+  /// bookshelf of the account it opened for, and a download from them would go out with the other
+  /// account's card number and PIN. Signed out of the last account closes it too. A first sign-in
+  /// (no account before) keeps it open, to load its bookshelf
+  static func mustClose(previousAccount: String?, currentAccount: String?) -> Bool {
+    previousAccount != nil && previousAccount != currentAccount
+  }
+
   private var trimmedQuery: String {
     searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
   }

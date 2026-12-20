@@ -17,9 +17,11 @@ struct MediaServerAccountRow: Identifiable {
   /// Unique across services, which choose their account ids independently
   var id: String { "\(kind.rawValue)-\(server.id)" }
 
-  /// The line under the server's name: the service, then the account's user when it has one
+  /// The line under the server's name: the service, then the account's user when it has one. A server
+  /// named after its service (NNELS) isn't named twice: its line is just the user
   var detail: String {
     guard !server.userName.isEmpty else { return kind.displayName }
+    guard server.serverName != kind.displayName else { return server.userName }
     return String(format: "integration_account_detail_format".localized, kind.displayName, server.userName)
   }
 

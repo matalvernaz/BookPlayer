@@ -13,7 +13,7 @@ import Foundation
 enum IntegrationKind: String, Identifiable, CaseIterable {
   case jellyfin
   case audiobookshelf
-  /// Fork
+  /// Fork: NNELS, through the built-in Hummingbird server (`HummingbirdServer`)
   case hummingbird
   /// Fork
   case soundbooth
@@ -26,7 +26,7 @@ enum IntegrationKind: String, Identifiable, CaseIterable {
     switch self {
     case .jellyfin: return "Jellyfin"
     case .audiobookshelf: return "Audiobookshelf"
-    case .hummingbird: return "Hummingbird"
+    case .hummingbird: return HummingbirdServer.libraryName
     case .soundbooth: return "SoundBooth"
     case .daisyOnline: return DAISYOnlineLibrary.serviceName
     }

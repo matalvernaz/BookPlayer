@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Gedownload. Wordt aan je bibliotheek toegevoegd.";
 "daisy_online_added" = "Aan je bibliotheek toegevoegd.";
 "daisy_online_not_added" = "Kon niet aan je bibliotheek worden toegevoegd. Probeer het opnieuw te downloaden.";
-"daisy_online_log_out_message" = "BookPlayer vergeet dit account. Gedownloade boeken blijven in je bibliotheek.";
+"integration_log_out_message" = "BookPlayer vergeet dit account. Gedownloade boeken blijven in je bibliotheek.";
 "daisy_online_error_not_ready" = "De bibliotheek is dit boek nog aan het klaarmaken. Probeer het over een paar minuten opnieuw te downloaden.";
 "daisy_online_getting_ready" = "De bibliotheek maakt dit boek klaar. Dit kan een paar minuten duren.";
 "daisy_online_error_not_daisy" = "De bibliotheek heeft dit boek gestuurd in een vorm die BookPlayer niet kan afspelen, dus het is niet toegevoegd.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Boeken van je Jellyfin-server";
 "integration_audiobookshelf_summary" = "Boeken van je Audiobookshelf-server";
-"integration_hummingbird_summary" = "Bibliotheken zoals NNELS, via een Hummingbird-server";
+"integration_hummingbird_summary" = "Boeken van NNELS met je bibliotheekpas";
 "integration_soundbooth_summary" = "Hoorspelen en luisterboeken die je bij SoundBooth bezit";
 "integration_daisy_online_summary" = "Leen boeken van CELA of een andere bibliotheek";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Log in met het nummer van je bibliotheekpas en je pincode. Bibliotheekmedewerkers gebruiken hun NNELS-gebruikersnaam en -wachtwoord.";
+"nnels_card_number_placeholder" = "Pasnummer of gebruikersnaam";
+"nnels_pin_placeholder" = "Pincode of wachtwoord";
+"nnels_error_wrong_credentials" = "NNELS heeft dit pasnummer en deze pincode niet geaccepteerd. Controleer ze en probeer het opnieuw.";
+"nnels_error_too_many_tries" = "Te veel inlogpogingen. Wacht %@ en probeer het dan opnieuw.";
+"nnels_error_busy" = "Inloggen bij NNELS is op dit moment druk. Probeer het zo meteen opnieuw.";
+"nnels_error_unreachable" = "NNELS reageert op dit moment niet. Probeer het over een paar minuten opnieuw.";

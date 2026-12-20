@@ -9,35 +9,6 @@
 @testable import BookPlayerKit
 import XCTest
 
-/// `@unchecked Sendable`: a test double used from one task at a time
-final class HummingbirdHTTPStub: IntegrationHTTPClient, @unchecked Sendable {
-  struct Reply {
-    var status: Int
-    var body: String
-    var headers: [String: String] = [:]
-  }
-
-  private(set) var requests = [URLRequest]()
-  /// Answered in order; the last one repeats
-  var replies = [Reply(status: 200, body: "{}")]
-
-  func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
-    requests.append(request)
-    let reply = replies.count > 1 ? replies.removeFirst() : replies[0]
-    let response = HTTPURLResponse(
-      url: request.url!,
-      statusCode: reply.status,
-      httpVersion: nil,
-      headerFields: reply.headers
-    )!
-    return (Data(reply.body.utf8), response)
-  }
-
-  func redirectLocation(for request: URLRequest) async throws -> URL {
-    throw URLError(.unsupportedURL)
-  }
-}
-
 @MainActor
 final class HummingbirdConnectionServiceTests: XCTestCase {
   private var suiteName: String!
@@ -47,21 +18,8 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
   private var clock: TestClock!
   private var service: HummingbirdConnectionService!
 
-  private let home = HummingbirdConnectionData(
-    id: "home",
-    url: URL(string: "https://hb.example.com")!,
-    serverName: "hb.example.com",
-    userName: "reader",
-    password: " pass word "
-  )
-  private let other = HummingbirdConnectionData(
-    id: "other",
-    url: URL(string: "https://other.example.com:8000")!,
-    serverName: "other.example.com",
-    userName: "second",
-    password: "other-pass",
-    customHeaders: ["X-Proxy": "1"]
-  )
+  private let home = HummingbirdFixtures.account(id: "home", userName: "reader", password: " pass word ")
+  private let other = HummingbirdFixtures.account(id: "other", userName: "second", password: "other-pass")
 
   override func setUp() {
     super.setUp()
@@ -87,12 +45,7 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     saved: [HummingbirdConnectionData] = [],
     active: String? = nil
   ) throws -> HummingbirdConnectionService {
-    if !saved.isEmpty {
-      try keychain.set(saved, key: .hummingbirdConnection)
-    }
-    if let active {
-      defaults.set(active, forKey: "hummingbird_active_connection_id")
-    }
+    try HummingbirdFixtures.save(saved, active: active, keychain: keychain, defaults: defaults)
     let clock = self.clock!
     let service = HummingbirdConnectionService(
       keychainService: keychain,
@@ -103,10 +56,6 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     )
     service.setup()
     return service
-  }
-
-  private func basic(_ user: String, _ password: String) -> String {
-    "Basic " + Data("\(user):\(password)".utf8).base64EncodedString()
   }
 
   private func item(bookId: Int = 77, format: Int = 11) -> HummingbirdLibraryItem {
@@ -123,7 +72,8 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
   // MARK: - Keychain records from the July builds
 
   /// The July record shape loads through the shared store, including one saved before custom
-  /// headers existed
+  /// headers existed, and launch moves each to the built-in server: same id, name and password, no
+  /// headers
   func testJulyRecordsLoad() throws {
     let july = """
       [{"id":"j1","url":"https://hb.example.com","serverName":"hb.example.com","userName":"reader","password":"secret","customHeaders":{"X-Proxy":"1"}},
@@ -137,22 +87,31 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     let first = try XCTUnwrap(service.connections.first)
     XCTAssertEqual(first.userName, "reader")
     XCTAssertEqual(first.password, "secret")
-    XCTAssertEqual(first.customHeaders, ["X-Proxy": "1"])
-    XCTAssertEqual(service.connections.last?.customHeaders, [:])
+    XCTAssertEqual(service.connections.map(\.url), [HummingbirdServer.url, HummingbirdServer.url])
+    XCTAssertEqual(service.connections.map(\.serverName), [HummingbirdServer.libraryName, HummingbirdServer.libraryName])
+    XCTAssertEqual(service.connections.map(\.customHeaders), [[:], [:]])
   }
 
   /// What the store writes back has exactly the July keys: `selectedLibraryId` and the store's
   /// `userID` and `token` are computed, so July builds read it as before
   func testASavedRecordKeepsTheJulyShape() throws {
-    service = try makeService(saved: [home], active: "home")
+    let july = HummingbirdConnectionData(
+      id: "home",
+      url: URL(string: "https://hb.example.com")!,
+      serverName: "hb.example.com",
+      userName: "reader",
+      password: "pw",
+      customHeaders: ["X-Proxy": "1"]
+    )
 
-    service.updateCustomHeaders(id: "home", ["X-New": "2"])
+    service = try makeService(saved: [july], active: "home")
 
     let data = try XCTUnwrap(keychain.entries[.hummingbirdConnection])
     let records = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [[String: Any]])
     XCTAssertEqual(records.count, 1)
     XCTAssertEqual(Set(records[0].keys), ["id", "url", "serverName", "userName", "password", "customHeaders"])
-    XCTAssertEqual(records[0]["customHeaders"] as? [String: String], ["X-New": "2"])
+    XCTAssertEqual(records[0]["url"] as? String, HummingbirdServer.url.absoluteString)
+    XCTAssertEqual(records[0]["customHeaders"] as? [String: String], [:])
   }
 
   func testTheJulyActiveConnectionIsStillChosen() throws {
@@ -184,45 +143,6 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     XCTAssertNil(home.selectedLibraryId)
   }
 
-  // MARK: - Server probe
-
-  func testThePingRecognisesAHummingbird() async throws {
-    service = try makeService()
-    http.replies = [.init(status: 200, body: #"{"service": "hummingbird", "version": "0.6.2"}"#)]
-
-    let name = try await service.pingServer(at: "https://hb.example.com:8000", customHeaders: ["X-Proxy": "1"])
-
-    XCTAssertEqual(name, "hb.example.com")
-    XCTAssertEqual(http.requests.first?.value(forHTTPHeaderField: "X-Proxy"), "1")
-    XCTAssertNil(http.requests.first?.value(forHTTPHeaderField: "Authorization"))
-  }
-
-  func testThePingRefusesAnotherServer() async throws {
-    service = try makeService()
-    http.replies = [.init(status: 200, body: #"{"service": "jellyfin"}"#)]
-
-    do {
-      _ = try await service.pingServer(at: "https://hb.example.com")
-      XCTFail("took another server for a Hummingbird")
-    } catch let error as IntegrationError {
-      XCTAssertEqual(error, .unexpectedResponse(code: nil))
-    }
-  }
-
-  /// A probe before signing in is never "your session expired", whatever server answers
-  func testAPing401IsNotAnExpiredSession() async throws {
-    service = try makeService(saved: [home], active: "home")
-    http.replies = [.init(status: 401, body: "")]
-
-    do {
-      _ = try await service.pingServer(at: "https://hb.example.com")
-      XCTFail("a 401 ping passed")
-    } catch let error as IntegrationError {
-      XCTAssertEqual(error, .unexpectedResponse(code: 401))
-      XCTAssertFalse(error.isSessionExpired)
-    }
-  }
-
   // MARK: - Sign in
 
   /// hummingbird 0.3.1 dropped the query form: it put passwords in every access log on the way
@@ -230,26 +150,20 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     service = try makeService()
     http.replies = [signedIn]
 
-    try await service.signIn(
-      username: "reader",
-      password: " p@ss word ",
-      serverUrl: "https://hb.example.com",
-      serverName: "hb.example.com",
-      customHeaders: ["X-Proxy": "1"]
-    )
+    try await service.signIn(username: " reader\n", password: " p@ss word ")
 
     let request = try XCTUnwrap(http.requests.first)
     XCTAssertEqual(request.httpMethod, "POST")
-    XCTAssertEqual(request.url?.absoluteString, "https://hb.example.com/protocols/hummingbird/v1/login")
+    XCTAssertEqual(request.url?.absoluteString, HummingbirdFixtures.onTheServer("protocols/hummingbird/v1/login"))
     XCTAssertNil(request.url?.query)
     XCTAssertEqual(request.value(forHTTPHeaderField: "Content-Type"), "application/json")
-    XCTAssertEqual(request.value(forHTTPHeaderField: "X-Proxy"), "1")
     let body = try XCTUnwrap(request.httpBody)
     let fields = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: String])
-    XCTAssertEqual(fields, ["username": "reader", "password": " p@ss word "])
+    XCTAssertEqual(fields, ["username": "reader", "password": " p@ss word "], "the name trimmed, the password as typed")
     XCTAssertEqual(service.connection?.userName, "reader")
     XCTAssertEqual(service.connection?.password, " p@ss word ")
-    XCTAssertEqual(service.connection?.customHeaders, ["X-Proxy": "1"])
+    XCTAssertEqual(service.connection?.url, HummingbirdServer.url)
+    XCTAssertEqual(service.connection?.serverName, HummingbirdServer.libraryName)
   }
 
   /// A wrong password at sign-in is a sign-in failure, not an expired session
@@ -258,10 +172,10 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     http.replies = [.init(status: 401, body: "")]
 
     do {
-      try await service.signIn(username: "reader", password: "bad", serverUrl: "https://hb.example.com", serverName: "hb")
+      try await service.signIn(username: "reader", password: "bad")
       XCTFail("signed in on a 401")
-    } catch let error as URLError {
-      XCTAssertEqual(error.code, .userAuthenticationRequired)
+    } catch let error as HummingbirdSignInError {
+      XCTAssertEqual(error, .wrongNameOrPassword)
     }
     XCTAssertTrue(service.connections.isEmpty)
   }
@@ -271,7 +185,7 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     http.replies = [.init(status: 200, body: #"{"authenticated": false}"#)]
 
     do {
-      try await service.signIn(username: "reader", password: "pw", serverUrl: "https://hb.example.com", serverName: "hb")
+      try await service.signIn(username: "reader", password: "pw")
       XCTFail("signed in without authenticated: true")
     } catch let error as IntegrationError {
       XCTAssertEqual(error, .unexpectedResponse(code: nil))
@@ -279,22 +193,15 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     XCTAssertTrue(service.connections.isEmpty)
   }
 
-  /// Signing in again from an expired session, at an edited URL, updates that connection: its id is
-  /// what the downloaded books' provenance names
+  /// Signing in again from an expired session updates that connection: its id is what the downloaded
+  /// books' provenance names
   func testSigningInAgainKeepsTheConnectionsId() async throws {
     service = try makeService(saved: [home], active: "home")
     http.replies = [signedIn]
 
-    try await service.signIn(
-      username: "reader",
-      password: "new",
-      serverUrl: "https://moved.example.com",
-      serverName: "moved.example.com",
-      replacingID: "home"
-    )
+    try await service.signIn(username: "reader", password: "new", replacingID: "home")
 
     XCTAssertEqual(service.connections.map(\.id), ["home"])
-    XCTAssertEqual(service.connection?.url.absoluteString, "https://moved.example.com")
     XCTAssertEqual(service.connection?.password, "new")
   }
 
@@ -317,7 +224,7 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     XCTAssertNil(items.last?.dueDate)
     let request = try XCTUnwrap(http.requests.first)
     let url = try XCTUnwrap(request.url)
-    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), basic("reader", " pass word "))
+    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), HummingbirdFixtures.basic("reader", " pass word "))
     XCTAssertEqual(
       URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
       [URLQueryItem(name: "username", value: "reader")]
@@ -332,15 +239,15 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
 
     let request = try XCTUnwrap(http.requests.first)
     let url = try XCTUnwrap(request.url)
-    XCTAssertEqual(url.host, "other.example.com")
-    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), basic("second", "other-pass"))
-    XCTAssertEqual(request.value(forHTTPHeaderField: "X-Proxy"), "1")
+    XCTAssertEqual(url.host, HummingbirdServer.url.host)
+    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), HummingbirdFixtures.basic("second", "other-pass"))
     let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
     XCTAssertTrue(query.contains(URLQueryItem(name: "q", value: "dune")))
   }
 
-  /// A custom header named Authorization can't replace the credentials
-  func testBasicAuthGoesOnLast() async throws {
+  /// Headers saved for an old server's proxy go nowhere, even one named Authorization: the request goes
+  /// to the built-in server with the reader's NNELS credentials only
+  func testAnOldServersProxyHeadersAreNeverSent() async throws {
     let proxied = HummingbirdConnectionData(
       id: "proxied",
       url: URL(string: "https://proxied.example.com")!,
@@ -354,8 +261,10 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
 
     _ = try await service.fetchBookshelf()
 
-    XCTAssertEqual(http.requests.first?.value(forHTTPHeaderField: "Authorization"), basic("reader", "pw"))
-    XCTAssertEqual(http.requests.first?.value(forHTTPHeaderField: "X-Proxy"), "1")
+    let request = try XCTUnwrap(http.requests.first)
+    XCTAssertEqual(request.url?.host, HummingbirdServer.url.host)
+    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), HummingbirdFixtures.basic("reader", "pw"))
+    XCTAssertNil(request.value(forHTTPHeaderField: "X-Proxy"))
   }
 
   /// A 401 or 403 from a saved connection is an expired session, so the UI offers to sign in again
@@ -369,7 +278,7 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
         _ = try await service.fetchBookshelf()
         XCTFail("\(status) passed")
       } catch let error as IntegrationError {
-        XCTAssertEqual(error, .sessionExpired(serverName: "hb.example.com"))
+        XCTAssertEqual(error, .sessionExpired(serverName: HummingbirdServer.libraryName))
       }
     }
     XCTAssertEqual(service.connections.map(\.id), ["home"])
@@ -384,8 +293,8 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
 
     let request = try XCTUnwrap(http.requests.first)
     XCTAssertEqual(request.httpMethod, "POST")
-    XCTAssertEqual(request.url?.absoluteString, "https://other.example.com:8000/protocols/hummingbird/v1/bookshelf/remove/88")
-    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), basic("second", "other-pass"))
+    XCTAssertEqual(request.url?.absoluteString, HummingbirdFixtures.onTheServer("protocols/hummingbird/v1/bookshelf/remove/88"))
+    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), HummingbirdFixtures.basic("second", "other-pass"))
   }
 
   /// Servers can reuse numeric ids, so a book whose connection is gone is never returned to another
@@ -426,9 +335,9 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     XCTAssertEqual(http.requests.count, 3)
     XCTAssertEqual(
       http.requests.first?.url?.absoluteString,
-      "https://hb.example.com/protocols/hummingbird/v1/resources/11/77"
+      HummingbirdFixtures.onTheServer("protocols/hummingbird/v1/resources/11/77")
     )
-    XCTAssertTrue(http.requests.allSatisfy { $0.value(forHTTPHeaderField: "Authorization") == basic("reader", " pass word ") })
+    XCTAssertTrue(http.requests.allSatisfy { $0.value(forHTTPHeaderField: "Authorization") == HummingbirdFixtures.basic("reader", " pass word ") })
   }
 
   /// A broken or hostile Retry-After can't make the poll spin or stall: 1...30 seconds, 10 when it
@@ -471,7 +380,7 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
   /// A cancel that arrives while the poll waits (the banner closed) stops it before it asks again
   func testACancelDuringTheWaitStopsThePoll() async throws {
     try keychain.set([home], key: .hummingbirdConnection)
-    defaults.set("home", forKey: "hummingbird_active_connection_id")
+    defaults.set("home", forKey: HummingbirdFixtures.activeConnectionDefaultsKey)
     let clock = self.clock!
     let cancelling = HummingbirdConnectionService(
       keychainService: keychain,
@@ -499,19 +408,36 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
   /// active by the time the server has the book ready
   func testResourceRequestsCarryTheirOwnConnectionsCredentials() throws {
     service = try makeService(saved: [home, other], active: "home")
-    let resource = DODPResource(
-      uri: "https://other.example.com:8000/protocols/hummingbird/v1/download/4/88/file/01.mp3",
-      mimeType: "audio/mpeg",
-      size: 1,
-      localURI: "01.mp3"
-    )
+    let resource = file(at: HummingbirdFixtures.onTheServer("protocols/hummingbird/v1/download/4/88/file/01.mp3"))
 
     let request = try service.createResourceDownloadRequest(resource, connectionId: "other")
 
     XCTAssertEqual(request.url, URL(string: resource.uri))
-    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), basic("second", "other-pass"))
-    XCTAssertEqual(request.value(forHTTPHeaderField: "X-Proxy"), "1")
+    XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), HummingbirdFixtures.basic("second", "other-pass"))
     XCTAssertThrowsError(try service.createResourceDownloadRequest(resource, connectionId: "gone"))
+  }
+
+  /// Whatever the resource list says, the reader's password goes only to the built-in server over https
+  func testAFileAnywhereElseGetsNoPassword() throws {
+    service = try makeService(saved: [home], active: "home")
+    let path = "/protocols/hummingbird/v1/download/4/88/file/01.mp3"
+    let host = try XCTUnwrap(HummingbirdServer.url.host)
+    let elsewhere = [
+      "http://\(host)\(path)",
+      "https://other.example.com\(path)",
+      "https://\(host):8443\(path)",
+      "https://someone:secret@\(host)\(path)",
+      "https://\(host).evil.example\(path)",
+    ]
+
+    for address in elsewhere {
+      XCTAssertThrowsError(try service.createResourceDownloadRequest(file(at: address), connectionId: "home"), address)
+    }
+    XCTAssertTrue(http.requests.isEmpty)
+  }
+
+  private func file(at address: String) -> DODPResource {
+    DODPResource(uri: address, mimeType: "audio/mpeg", size: 1, localURI: "01.mp3")
   }
 
   func testResourcesFromARemovedConnectionSendNothing() async throws {

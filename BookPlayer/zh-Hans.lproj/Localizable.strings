@@ -748,7 +748,7 @@
 "daisy_online_adding" = "已下载。正在添加到你的资料库。";
 "daisy_online_added" = "已添加到你的资料库。";
 "daisy_online_not_added" = "无法添加到你的资料库。请尝试重新下载。";
-"daisy_online_log_out_message" = "BookPlayer 会忘记这个账户。你下载的图书会保留在资料库中。";
+"integration_log_out_message" = "BookPlayer 会忘记这个账户。你下载的图书会保留在资料库中。";
 "daisy_online_error_not_ready" = "图书馆仍在准备这本书。请过几分钟再尝试下载。";
 "daisy_online_getting_ready" = "图书馆正在准备这本书。这可能需要几分钟。";
 "daisy_online_error_not_daisy" = "图书馆发来的这本书格式无法在 BookPlayer 中播放，所以没有添加。";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@，%2$@";
 "integration_jellyfin_summary" = "来自你的 Jellyfin 服务器的图书";
 "integration_audiobookshelf_summary" = "来自你的 Audiobookshelf 服务器的图书";
-"integration_hummingbird_summary" = "通过 Hummingbird 服务器访问 NNELS 等图书馆";
+"integration_hummingbird_summary" = "用借书证获取 NNELS 图书";
 "integration_soundbooth_summary" = "你在 SoundBooth 拥有的广播剧和有声书";
 "integration_daisy_online_summary" = "从 CELA 或其他图书馆借书";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "请使用图书馆借书证号码和 PIN 码登录。图书馆工作人员请使用 NNELS 用户名和密码。";
+"nnels_card_number_placeholder" = "借书证号码或用户名";
+"nnels_pin_placeholder" = "PIN 码或密码";
+"nnels_error_wrong_credentials" = "NNELS 未接受该借书证号码和 PIN 码。请检查后重试。";
+"nnels_error_too_many_tries" = "登录尝试次数过多。请等待%@后再试。";
+"nnels_error_busy" = "NNELS 登录当前繁忙。请稍后再试。";
+"nnels_error_unreachable" = "NNELS 目前没有响应。请几分钟后再试。";

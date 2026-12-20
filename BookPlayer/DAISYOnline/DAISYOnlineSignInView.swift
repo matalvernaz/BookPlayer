@@ -24,37 +24,9 @@ struct DAISYOnlineSignInView: View {
   @EnvironmentObject private var theme: ThemeViewModel
 
   var body: some View {
-    Form {
+    CredentialsSignInForm(model: viewModel, onSignedIn: onSignedIn) {
       librarySection
-      IntegrationServerFoundView(
-        username: $viewModel.userName,
-        password: $viewModel.password,
-        onCommit: signIn
-      )
-      ThemedSection {
-        Button(action: signIn) {
-          HStack {
-            Text("integration_sign_in_button".localized)
-            Spacer()
-            ProgressView()
-              .opacity(viewModel.isSigningIn ? 1 : 0)
-              .accessibilityHidden(true)
-          }
-        }
-        .disabled(!viewModel.canSignIn)
-        .accessibilityValue(viewModel.isSigningIn ? "integration_quick_connect_authenticating_message".localized : "")
-      }
     }
-    .applyListStyle(with: theme, background: theme.systemBackgroundColor)
-    .alert(
-      "error_title".localized,
-      isPresented: .init(
-        get: { viewModel.errorMessage != nil },
-        set: { if !$0 { viewModel.errorMessage = nil } }
-      ),
-      actions: { Button("ok_button".localized, role: .cancel) {} },
-      message: { Text(viewModel.errorMessage ?? "") }
-    )
   }
 
   /// No heading: the picker is already called Library, and VoiceOver would say it twice
@@ -82,15 +54,6 @@ struct DAISYOnlineSignInView: View {
           : "daisy_online_sign_in_footer".localized
       )
       .foregroundStyle(theme.secondaryColor)
-    }
-  }
-
-  private func signIn() {
-    guard viewModel.canSignIn else { return }
-    Task {
-      if await viewModel.signIn() {
-        onSignedIn()
-      }
     }
   }
 }

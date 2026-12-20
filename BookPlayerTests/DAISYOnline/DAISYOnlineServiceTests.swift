@@ -80,6 +80,29 @@ final class DAISYOnlineServiceTests: XCTestCase {
     XCTAssertNil(stored)
   }
 
+  /// The sign-in screen closed while the library was still answering: the account isn't saved
+  func testASignInCancelledWhileTheLibraryAnswersSavesNothing() async {
+    let answering = TestGate()
+    transport.hold(.setReadingSystemAttributes, at: answering)
+    let service = makeService()
+    let library = self.library
+
+    let signIn = Task { try await service.signIn(to: library, userName: "reader", password: "secret") }
+    let arrived = await answering.waiter()
+    signIn.cancel()
+    answering.open()
+
+    XCTAssertTrue(arrived, "the sign-in never reached its last call")
+    do {
+      _ = try await signIn.value
+      XCTFail("a cancelled sign-in finished")
+    } catch {
+      XCTAssertTrue(error is CancellationError, "\(error)")
+    }
+    XCTAssertTrue(service.accounts.connections.isEmpty)
+    XCTAssertNil(service.accounts.active)
+  }
+
   func testAnAccountKeepsOneSession() async throws {
     let service = makeService()
     let saved = try await service.signIn(to: library, userName: "reader", password: "secret")

@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Téléchargé. Ajout à votre bibliothèque en cours.";
 "daisy_online_added" = "Ajouté à votre bibliothèque.";
 "daisy_online_not_added" = "Impossible de l'ajouter à votre bibliothèque. Essayez de le télécharger à nouveau.";
-"daisy_online_log_out_message" = "BookPlayer oublie ce compte. Les livres téléchargés restent dans votre bibliothèque.";
+"integration_log_out_message" = "BookPlayer oublie ce compte. Les livres téléchargés restent dans votre bibliothèque.";
 "daisy_online_error_not_ready" = "La bibliothèque prépare encore ce livre. Essayez de le télécharger à nouveau dans quelques minutes.";
 "daisy_online_getting_ready" = "La bibliothèque prépare ce livre. Cela peut prendre quelques minutes.";
 "daisy_online_error_not_daisy" = "La bibliothèque a envoyé ce livre sous une forme que BookPlayer ne peut pas lire, il n'a donc pas été ajouté.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Livres de votre serveur Jellyfin";
 "integration_audiobookshelf_summary" = "Livres de votre serveur Audiobookshelf";
-"integration_hummingbird_summary" = "Bibliothèques comme NNELS, via un serveur Hummingbird";
+"integration_hummingbird_summary" = "Des livres de NNELS avec votre carte de bibliothèque";
 "integration_soundbooth_summary" = "Fictions audio et livres audio que vous possédez sur SoundBooth";
 "integration_daisy_online_summary" = "Empruntez des livres à CELA ou à une autre bibliothèque";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Connectez-vous avec le numéro de votre carte de bibliothèque et votre NIP. Le personnel des bibliothèques utilise son nom d'utilisateur et son mot de passe NNELS.";
+"nnels_card_number_placeholder" = "Numéro de carte ou nom d'utilisateur";
+"nnels_pin_placeholder" = "NIP ou mot de passe";
+"nnels_error_wrong_credentials" = "NNELS n'a pas accepté ce numéro de carte et ce NIP. Vérifiez-les et réessayez.";
+"nnels_error_too_many_tries" = "Trop de tentatives de connexion. Attendez %@, puis réessayez.";
+"nnels_error_busy" = "La connexion à NNELS est occupée pour le moment. Réessayez dans un instant.";
+"nnels_error_unreachable" = "NNELS ne répond pas pour le moment. Réessayez dans quelques minutes.";

@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Heruntergeladen. Wird zu deiner Bibliothek hinzugefügt.";
 "daisy_online_added" = "Zu deiner Bibliothek hinzugefügt.";
 "daisy_online_not_added" = "Konnte nicht zu deiner Bibliothek hinzugefügt werden. Versuche, es erneut herunterzuladen.";
-"daisy_online_log_out_message" = "BookPlayer vergisst dieses Konto. Heruntergeladene Bücher bleiben in deiner Bibliothek.";
+"integration_log_out_message" = "BookPlayer vergisst dieses Konto. Heruntergeladene Bücher bleiben in deiner Bibliothek.";
 "daisy_online_error_not_ready" = "Die Bibliothek bereitet dieses Buch noch vor. Versuche in ein paar Minuten, es erneut herunterzuladen.";
 "daisy_online_getting_ready" = "Die Bibliothek bereitet dieses Buch vor. Das kann ein paar Minuten dauern.";
 "daisy_online_error_not_daisy" = "Die Bibliothek hat dieses Buch in einer Form geschickt, die BookPlayer nicht abspielen kann. Deshalb wurde es nicht hinzugefügt.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Bücher von deinem Jellyfin-Server";
 "integration_audiobookshelf_summary" = "Bücher von deinem Audiobookshelf-Server";
-"integration_hummingbird_summary" = "Bibliotheken wie NNELS über einen Hummingbird-Server";
+"integration_hummingbird_summary" = "Bücher von NNELS mit deinem Bibliotheksausweis";
 "integration_soundbooth_summary" = "Hörspiele und Hörbücher, die du bei SoundBooth besitzt";
 "integration_daisy_online_summary" = "Bücher bei CELA oder einer anderen Bibliothek ausleihen";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Melde dich mit der Nummer deines Bibliotheksausweises und deiner PIN an. Bibliothekspersonal meldet sich mit dem NNELS-Benutzernamen und Passwort an.";
+"nnels_card_number_placeholder" = "Ausweisnummer oder Benutzername";
+"nnels_pin_placeholder" = "PIN oder Passwort";
+"nnels_error_wrong_credentials" = "NNELS hat diese Ausweisnummer und PIN nicht akzeptiert. Prüfe sie und versuche es erneut.";
+"nnels_error_too_many_tries" = "Zu viele Anmeldeversuche. Warte %@ und versuche es dann erneut.";
+"nnels_error_busy" = "Die NNELS-Anmeldung ist gerade ausgelastet. Versuche es gleich noch einmal.";
+"nnels_error_unreachable" = "NNELS antwortet gerade nicht. Versuche es in ein paar Minuten erneut.";

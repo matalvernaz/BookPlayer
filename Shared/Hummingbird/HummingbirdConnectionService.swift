@@ -11,7 +11,9 @@ import Foundation
 /// Talks to a Hummingbird server (cobdfamily/hummingbird) over its v1 REST surface (fork).
 ///
 /// Hummingbird puts accessible libraries (NNELS today) behind one REST API through server plugins,
-/// so one connection reaches whichever library the server's plugin serves.
+/// so one connection reaches whichever library the server's plugin serves. There is one server,
+/// built in (`HummingbirdServer`): a reader signs in with their NNELS name and password and never
+/// sees an address.
 ///
 /// Auth is HTTP Basic on every authenticated call: `/login` checks the credentials and the server
 /// caches that for about 15 minutes. The password stays in the saved connection so the header can be
@@ -24,6 +26,10 @@ public class HummingbirdConnectionService: BPLogger {
 
   /// Keychain persistence, de-duplication and the active choice, shared with Jellyfin and ABS
   private let store: IntegrationConnectionStore<HummingbirdConnectionData>
+  /// The store's active choice and the move's aliases live here. `nonisolated(unsafe)` so the
+  /// `nonisolated init` can set it, as in `IntegrationConnectionStore`: `UserDefaults` isn't
+  /// `Sendable`, and it's written once there and only read afterwards
+  private nonisolated(unsafe) let defaults: UserDefaults
 
   public var connections: [HummingbirdConnectionData] { store.connections }
   public var connection: HummingbirdConnectionData? { store.active }
@@ -53,6 +59,7 @@ public class HummingbirdConnectionService: BPLogger {
       keychain: keychainService,
       defaults: defaults
     )
+    self.defaults = defaults
     self.httpClient = httpClient
     self.waitBeforeRetry = waitBeforeRetry
     self.now = now
@@ -60,65 +67,38 @@ public class HummingbirdConnectionService: BPLogger {
 
   public func setup() {
     store.reload()
-  }
-
-  // MARK: - Server probe
-
-  /// Asks the server root whether it's a Hummingbird and returns a name for it (its host). A probe
-  /// before signing in: a 401 here is never "your session expired".
-  public func pingServer(
-    at absolutePath: String,
-    customHeaders: [String: String] = [:]
-  ) async throws -> String {
-    guard let url = URL(string: absolutePath) else {
-      throw IntegrationError.urlMalformed(nil)
+    let outcome = HummingbirdBuiltInServerMove(store: store, defaults: defaults).run()
+    if outcome.moved > 0 || outcome.removed > 0 {
+      Self.logger.info("moved \(outcome.moved) Hummingbird sign-in(s) to the built-in server, removed \(outcome.removed) duplicate(s)")
     }
-    var request = URLRequest(url: url)
-    request.httpMethod = "GET"
-    request.timeoutInterval = 10
-    applyCustomHeaders(to: &request, headers: customHeaders)
-
-    let (data, response) = try await httpClient.data(for: request)
-    guard (200...299).contains(response.statusCode) else {
-      throw IntegrationError.unexpectedResponse(code: response.statusCode)
-    }
-
-    guard
-      let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-      json["service"] as? String == "hummingbird"
-    else {
-      throw IntegrationError.unexpectedResponse(code: nil)
-    }
-    return url.host ?? "Hummingbird"
   }
 
   // MARK: - Sign in
 
-  /// Checks the credentials against `/protocols/hummingbird/v1/login` and saves the connection.
-  /// Hummingbird answers `{"authenticated": true, "username": …}`; no token is issued, the password
-  /// goes with every later request.
+  /// Checks the reader's NNELS name and password against the built-in server's
+  /// `/protocols/hummingbird/v1/login` and saves the connection. Hummingbird answers
+  /// `{"authenticated": true, "username": …}`; no token is issued, the password goes with every later
+  /// request.
   ///
-  /// - Parameter replacingID: the connection a re-authentication started from, so signing in to the
-  ///   same account at an edited URL updates that row instead of leaving an orphan
+  /// - Parameter replacingID: the connection a re-authentication started from, so signing in again
+  ///   updates that row (and keeps its id) instead of adding another
   public func signIn(
     username: String,
     password: String,
-    serverUrl: String,
-    serverName: String,
-    customHeaders: [String: String] = [:],
     replacingID: String? = nil
   ) async throws {
-    guard let url = URL(string: serverUrl) else {
-      throw IntegrationError.urlMalformed(nil)
-    }
+    let url = HummingbirdServer.url
 
     // In the body, never the URL: hummingbird 0.3.1 dropped the query form because it put
     // passwords in every access log on the way (uvicorn, Traefik, any CDN, Console.app)
     let loginURL = url.appendingPathComponent("protocols/hummingbird/v1/login")
     var request = URLRequest(url: loginURL)
     request.httpMethod = "POST"
-    applyCustomHeaders(to: &request, headers: customHeaders)
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    // The name is trimmed (autocorrect adds a trailing space), the password is sent as typed: a
+    // password can start or end with a space, and it's replayed as Basic auth on every request, so a
+    // trimmed one would fail every time after this
+    let username = username.trimmingCharacters(in: .whitespacesAndNewlines)
     request.httpBody = try JSONSerialization.data(withJSONObject: ["username": username, "password": password])
 
     let (data, response) = try await httpClient.data(for: request)
@@ -126,10 +106,7 @@ public class HummingbirdConnectionService: BPLogger {
     try Task.checkCancellation()
 
     guard (200...299).contains(response.statusCode) else {
-      if response.statusCode == 401 {
-        throw URLError(.userAuthenticationRequired)
-      }
-      throw IntegrationError.unexpectedResponse(code: response.statusCode)
+      throw HummingbirdSignInError(response: response)
     }
 
     guard
@@ -146,22 +123,11 @@ public class HummingbirdConnectionService: BPLogger {
       HummingbirdConnectionData(
         id: existing?.id ?? UUID().uuidString,
         url: url,
-        serverName: serverName,
+        serverName: HummingbirdServer.libraryName,
         userName: returnedUser,
-        password: password,
-        customHeaders: customHeaders
+        password: password
       )
     }
-  }
-
-  public func updateCustomHeaders(_ headers: [String: String]) {
-    guard let activeID = connection?.id else { return }
-    updateCustomHeaders(id: activeID, headers)
-  }
-
-  /// Saves `headers` on the connection with `id`, whichever is active
-  public func updateCustomHeaders(id: String, _ headers: [String: String]) {
-    store.updateCustomHeaders(id: id, headers)
   }
 
   public func activateConnection(id: String) {
@@ -346,7 +312,9 @@ public class HummingbirdConnectionService: BPLogger {
   /// list came from: the active one may have changed during a long wait for the server to prepare it
   public func createResourceDownloadRequest(_ resource: DODPResource, connectionId: String) throws -> URLRequest {
     let connection = try savedConnection(connectionId)
-    guard let url = URL(string: resource.uri) else {
+    // The resource list names each file's address; the reader's NNELS password goes to no other
+    // server than the built-in one, and never over plain http, whatever the list says
+    guard let url = URL(string: resource.uri), HummingbirdServer.isOnTheServer(url) else {
       throw IntegrationError.urlMalformed(nil)
     }
     var request = URLRequest(url: url)
@@ -356,10 +324,19 @@ public class HummingbirdConnectionService: BPLogger {
 
   // MARK: - Auth and validation
 
-  /// The saved connection with `id`; signed out (removed) fails as a sign-in being needed, before
+  /// The id the sign-in a book names goes by now: a duplicate dropped when sign-ins moved to the
+  /// built-in server goes by the one kept in its place. Compare books' sign-ins through this, never
+  /// their stored ids
+  public func currentConnectionID(for id: String) -> String {
+    HummingbirdBuiltInServerMove.currentID(for: id, defaults: defaults)
+  }
+
+  /// The saved connection with `id` (a duplicate dropped when sign-ins moved to the built-in server
+  /// finds the one kept in its place); signed out (removed) fails as a sign-in being needed, before
   /// any request is made
   private func savedConnection(_ id: String) throws -> HummingbirdConnectionData {
-    guard let saved = connections.first(where: { $0.id == id }) else {
+    let currentID = currentConnectionID(for: id)
+    guard let saved = connections.first(where: { $0.id == currentID }) else {
       throw URLError(.userAuthenticationRequired)
     }
     return saved
@@ -379,16 +356,10 @@ public class HummingbirdConnectionService: BPLogger {
     }
   }
 
-  private func applyCustomHeaders(to request: inout URLRequest, headers: [String: String]) {
-    for (key, value) in headers {
-      request.setValue(value, forHTTPHeaderField: key)
-    }
-  }
-
-  /// Custom headers first, Basic auth last, so a custom header named Authorization can't replace it.
-  /// The header also gets the request through a reverse proxy in front of Hummingbird
+  /// Basic auth only. A saved connection's custom headers were for a proxy in front of a server the reader
+  /// typed in; there's one server now, reached directly, and launch drops them
+  /// (`moveSavedConnectionsToTheBuiltInServer`), so they're never sent
   private func applyAuthenticatedHeaders(to request: inout URLRequest, connection: HummingbirdConnectionData) {
-    applyCustomHeaders(to: &request, headers: connection.customHeaders)
     let credentials = Data("\(connection.userName):\(connection.password)".utf8).base64EncodedString()
     request.setValue("Basic \(credentials)", forHTTPHeaderField: "Authorization")
   }

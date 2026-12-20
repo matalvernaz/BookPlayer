@@ -24,13 +24,7 @@ final class HummingbirdDownloadTests: XCTestCase {
   /// What the tests put in Processed or Documents, removed afterwards
   private var leftovers = [URL]()
 
-  private let home = HummingbirdConnectionData(
-    id: "home",
-    url: URL(string: "https://hb.example.com")!,
-    serverName: "hb.example.com",
-    userName: "reader",
-    password: "pw"
-  )
+  private let home = HummingbirdFixtures.account(id: "home", userName: "reader", password: "pw")
   private let due = Date(timeIntervalSince1970: 1_793_491_200)
 
   override func setUpWithError() throws {
@@ -72,7 +66,7 @@ final class HummingbirdDownloadTests: XCTestCase {
       bookId: bookId,
       format: format,
       title: title,
-      downloadURL: URL(string: "https://hb.example.com/protocols/hummingbird/v1/download/\(format)/\(bookId)/")!,
+      downloadURL: URL(string: HummingbirdFixtures.onTheServer("protocols/hummingbird/v1/download/\(format)/\(bookId)/"))!,
       dueDate: due
     )
   }
@@ -80,7 +74,7 @@ final class HummingbirdDownloadTests: XCTestCase {
   private func resources(_ localURIs: [String], bookId: Int = 77) -> [DODPResource] {
     localURIs.map {
       DODPResource(
-        uri: "https://hb.example.com/protocols/hummingbird/v1/download/11/\(bookId)/file/"
+        uri: HummingbirdFixtures.onTheServer("protocols/hummingbird/v1/download/11/\(bookId)/file/")
           + ($0.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? $0),
         mimeType: "audio/mpeg",
         size: 1,
@@ -252,6 +246,18 @@ final class HummingbirdDownloadTests: XCTestCase {
     )
     XCTAssertTrue(downloadService.downloadQueue.isEmpty)
     XCTAssertFalse(store.hasLandedSource(at: "Gone"))
+  }
+
+  // MARK: - Whose bookshelf
+
+  /// The library closes when the account it opened for goes or another becomes active (signing out of
+  /// one of two accounts makes the other active), so no row of one card's bookshelf downloads with
+  /// another card. Opening for a first sign-in, or signing in again as the same card, keeps it open
+  func testTheLibraryClosesWhenItsAccountIsNoLongerActive() {
+    XCTAssertTrue(HummingbirdLibraryViewModel.mustClose(previousAccount: "a", currentAccount: "b"))
+    XCTAssertTrue(HummingbirdLibraryViewModel.mustClose(previousAccount: "a", currentAccount: nil))
+    XCTAssertFalse(HummingbirdLibraryViewModel.mustClose(previousAccount: nil, currentAccount: "a"))
+    XCTAssertFalse(HummingbirdLibraryViewModel.mustClose(previousAccount: "a", currentAccount: "a"))
   }
 
   // MARK: - Due dates on the list

@@ -78,12 +78,17 @@ The tab title is upstream's `folders_title`.
 
 ### Hummingbird (`Shared/Hummingbird/`, `BookPlayer/Hummingbird/`)
 
-Talks to a self-hosted Hummingbird server (`cobdfamily/hummingbird`, port
-8000 by default), which puts accessible libraries (NNELS today) behind one
-REST surface through server plugins. 6.0 base since slice 2; its
+Talks to one Hummingbird server (`cobdfamily/hummingbird`), which puts
+NNELS behind a REST surface through its NNELS plugin. Since December 2026
+the server is built in: `HummingbirdServer.url`
+(`https://hummingbird.apps.blindhub.ca/`, COBD's work server) and the
+reader only signs in to NNELS, named "NNELS" everywhere
+(`HummingbirdServer.libraryName`; `IntegrationKind.hummingbird` keeps its
+case name so stored kinds don't change). 6.0 base since slice 2; its
 bookmark sync (reporter and puller) since slice 4, see "Progress sync".
 
-**Where it lives.** The connection data, the library item and
+**Where it lives.** The connection data, the library item,
+`HummingbirdServer`, `HummingbirdSignInError` and
 `HummingbirdConnectionService` are in `Shared/Hummingbird/` (both
 frameworks, like 6.0's Jellyfin and ABS services) because 6.0's
 `IntegrationConnectionStore` and `IntegrationConnectionPayload` are
@@ -92,29 +97,68 @@ delete-return observer are in `BookPlayer/Hummingbird/`.
 
 **Connections.** `IntegrationConnectionStore<HummingbirdConnectionData>`
 under the July Keychain key `hummingbird_connection` and active-id key
-`hummingbird_active_connection_id`, so July installs keep their servers.
+`hummingbird_active_connection_id`, so July installs keep their sign-ins.
 The stored shape is July's six keys (id, url, serverName, userName,
 password, customHeaders): the store's `userID` (the user name), `token`
 (`"user:password"`, so an empty password isn't dropped as unusable at
 launch) and `selectedLibraryId` (always nil) are computed. Auth is HTTP
-Basic on every request, custom headers first and `Authorization` last;
-login credentials go in the POST body, never the URL (0.3.1 dropped the
-query form: it put passwords in access logs). A 401/403 from a saved
-connection is `sessionExpired`; the login's 401 is
-`URLError(.userAuthenticationRequired)`; the ping only checks for
-`{"service": "hummingbird"}`. Every call goes through an injectable
-`IntegrationHTTPClient`.
+Basic on every request and nothing else: custom headers are no longer
+sent (they were for a reader's own proxy in front of their own server).
+Login credentials go in the POST body, never the URL. A 401/403 from a
+saved connection is `sessionExpired`. Every call goes through an
+injectable `IntegrationHTTPClient`.
 
-**Sign-in flow.** `HummingbirdConnectionViewModel` is 6.0's
-`IntegrationConnectionViewModelProtocol` on the ABS view model's pattern:
-`IntegrationConnectionFlowView(kind: .hummingbird)` (port placeholder
-8000), password only so Connect goes straight to the password step,
-credentials only to the URL Connect pinged, `prepareReauth` from the
-session-expired alert, re-auth keeps the connection id. The user name is
-trimmed; the password is sent as typed (Basic replays it every request).
-`MediaServersView` reads the service from the `hummingbirdService`
-environment entry, so upstream's init and its three call sites are
-unchanged; `MainCoordinator` injects it at the root.
+**Moving old sign-ins.** `setup()` runs `HummingbirdBuiltInServerMove`:
+every saved connection at a typed address moves to the built-in one
+(`movedToTheBuiltInServer()`: same id, name and password, name "NNELS",
+headers dropped), and one connection is kept per user name (the active
+one, else the first). Rows move in place (`IntegrationConnectionStore.replace`),
+never through `upsert`, which makes each row it saves the active one: a
+move stopped half-way can't leave another account active. Every Hummingbird ran the
+NNELS plugin, so a user name is an NNELS identity and an item id an NNELS
+node id; a moved password that's wrong gets a 401 on first use, which is
+the ordinary sign-in-again path. Books stored under a dropped duplicate
+keep working: the move records dropped id → kept id under
+`hummingbird_connection_aliases` BEFORE removing anything (a move cut off
+half-way can't strand them), and every lookup by connection id goes
+through `currentConnectionID(for:)`: the saved connection, file requests,
+returns, bookmarks, and the loan scanner's "another copy is still on loan"
+check, which compares resolved ids on both sides.
+
+Several NNELS accounts can be saved (a family on one phone). An open
+library belongs to the account it opened for: it closes when that account
+stops being the active one (`HummingbirdLibraryViewModel.mustClose`), since
+its download path uses the active account. A one-account
+rule was tried and dropped: Media Servers' menu was the only gate, and
+Sign In Again with another card number got round it.
+
+**Passwords go to one place.** `createResourceDownloadRequest` attaches
+Basic auth only when the resource URI is on the built-in server
+(`HummingbirdServer.isOnTheServer`: https, same host ignoring case, port
+443, no user or password in the URL); anything else is refused with
+`urlMalformed`. The resource list comes from the server, so this keeps a
+wrong or hostile link from carrying the card number and PIN anywhere else.
+Hummingbird before 0.8.1 built those links from the request it saw, which
+behind a proxy that didn't pass the scheme gave `http://` links; the
+server sets `HUMMINGBIRD_PUBLIC_BASE_URL` to the built-in address.
+
+**Sign-in.** `NNELSSignInView` / `NNELSSignInViewModel` on the shared
+name-and-password form (`CredentialsSignInForm`, `CredentialsSignInModel`,
+also used by DAISY Online), in `NNELSSignInSheet` from Media Servers, the
+library's session-expired alert and the account details. The fields say
+"Card number or username" and "PIN or password": patrons sign in with a
+library card number and PIN, library staff with an NNELS username, and
+NNELS works out the library from the card number, so there's no library
+to pick. The user name is trimmed; the password is sent as typed (Basic
+replays it every request). The server's refusals map to
+`HummingbirdSignInError`: 401 wrong card number or PIN, 429 too many
+tries (Retry-After, said in minutes), 503 too many sign-ins at once, 504
+NNELS didn't answer (Hummingbird 0.8.0+, so an NNELS outage isn't said
+as a wrong PIN). Account details (`NNELSAccountDetailsView`, on the
+shared `CredentialsAccountDetailsView`) show the card number, sign in
+again and log out. `MediaServersView` reads the service from the
+`hummingbirdService` environment entry, so upstream's init and its call
+sites are unchanged; `MainCoordinator` injects it at the root.
 
 **Audio-format filter.** `HummingbirdLibraryItem.audioFormatIds` keeps
 format ids 1, 2, 4, 10, 11, 13 (DAISY 2.02 / DAISY 3 / MP3 / EPUB 3

@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Загружено. Добавляется в вашу библиотеку.";
 "daisy_online_added" = "Добавлено в вашу библиотеку.";
 "daisy_online_not_added" = "Не удалось добавить в вашу библиотеку. Попробуйте загрузить снова.";
-"daisy_online_log_out_message" = "BookPlayer забудет эту учётную запись. Загруженные книги останутся в вашей библиотеке.";
+"integration_log_out_message" = "BookPlayer забудет эту учётную запись. Загруженные книги останутся в вашей библиотеке.";
 "daisy_online_error_not_ready" = "Библиотека ещё готовит эту книгу. Попробуйте загрузить её снова через несколько минут.";
 "daisy_online_getting_ready" = "Библиотека готовит эту книгу. Это может занять несколько минут.";
 "daisy_online_error_not_daisy" = "Библиотека прислала эту книгу в виде, который BookPlayer не может воспроизвести, поэтому она не была добавлена.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Книги с вашего сервера Jellyfin";
 "integration_audiobookshelf_summary" = "Книги с вашего сервера Audiobookshelf";
-"integration_hummingbird_summary" = "Библиотеки, например NNELS, через сервер Hummingbird";
+"integration_hummingbird_summary" = "Книги из NNELS по читательскому билету";
 "integration_soundbooth_summary" = "Аудиоспектакли и аудиокниги, купленные в SoundBooth";
 "integration_daisy_online_summary" = "Берите книги в CELA или другой библиотеке";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Войдите, указав номер читательского билета и PIN-код. Сотрудники библиотек входят со своим именем пользователя и паролем NNELS.";
+"nnels_card_number_placeholder" = "Номер билета или имя пользователя";
+"nnels_pin_placeholder" = "PIN-код или пароль";
+"nnels_error_wrong_credentials" = "NNELS не принял этот номер билета и PIN-код. Проверьте их и попробуйте снова.";
+"nnels_error_too_many_tries" = "Слишком много попыток входа. Подождите %@ и попробуйте снова.";
+"nnels_error_busy" = "Вход в NNELS сейчас перегружен. Попробуйте снова через минуту.";
+"nnels_error_unreachable" = "NNELS сейчас не отвечает. Попробуйте снова через несколько минут.";

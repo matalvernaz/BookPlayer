@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Stiahnuté. Pridáva sa do vašej knižnice.";
 "daisy_online_added" = "Pridané do vašej knižnice.";
 "daisy_online_not_added" = "Pridanie do vašej knižnice sa nepodarilo. Skúste sťahovanie zopakovať.";
-"daisy_online_log_out_message" = "BookPlayer tento účet zabudne. Stiahnuté knihy zostanú vo vašej knižnici.";
+"integration_log_out_message" = "BookPlayer tento účet zabudne. Stiahnuté knihy zostanú vo vašej knižnici.";
 "daisy_online_error_not_ready" = "Knižnica túto knihu ešte pripravuje. Skúste ju stiahnuť znova o pár minút.";
 "daisy_online_getting_ready" = "Knižnica túto knihu pripravuje. Môže to trvať pár minút.";
 "daisy_online_error_not_daisy" = "Knižnica poslala túto knihu vo forme, ktorú BookPlayer neprehrá, preto nebola pridaná.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Knihy z vášho servera Jellyfin";
 "integration_audiobookshelf_summary" = "Knihy z vášho servera Audiobookshelf";
-"integration_hummingbird_summary" = "Knižnice ako NNELS cez server Hummingbird";
+"integration_hummingbird_summary" = "Knihy z NNELS s vaším čitateľským preukazom";
 "integration_soundbooth_summary" = "Audiodrámy a audioknihy, ktoré vlastníte v SoundBooth";
 "integration_daisy_online_summary" = "Požičiavajte si knihy z CELA alebo inej knižnice";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Prihláste sa číslom čitateľského preukazu a PIN kódom. Zamestnanci knižníc použijú svoje používateľské meno a heslo NNELS.";
+"nnels_card_number_placeholder" = "Číslo preukazu alebo používateľské meno";
+"nnels_pin_placeholder" = "PIN kód alebo heslo";
+"nnels_error_wrong_credentials" = "NNELS toto číslo preukazu a PIN kód neprijal. Skontrolujte ich a skúste to znova.";
+"nnels_error_too_many_tries" = "Príliš veľa pokusov o prihlásenie. Počkajte %@ a skúste to znova.";
+"nnels_error_busy" = "Prihlasovanie do NNELS je teraz vyťažené. Skúste to o chvíľu znova.";
+"nnels_error_unreachable" = "NNELS teraz neodpovedá. Skúste to znova o niekoľko minút.";

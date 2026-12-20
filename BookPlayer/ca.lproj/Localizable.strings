@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Baixat. S'està afegint a la teva biblioteca.";
 "daisy_online_added" = "Afegit a la teva biblioteca.";
 "daisy_online_not_added" = "No s'ha pogut afegir a la teva biblioteca. Prova de tornar-lo a baixar.";
-"daisy_online_log_out_message" = "BookPlayer oblida aquest compte. Els llibres que has baixat es queden a la teva biblioteca.";
+"integration_log_out_message" = "BookPlayer oblida aquest compte. Els llibres que has baixat es queden a la teva biblioteca.";
 "daisy_online_error_not_ready" = "La biblioteca encara està preparant aquest llibre. Prova de tornar-lo a baixar d'aquí a uns minuts.";
 "daisy_online_getting_ready" = "La biblioteca està preparant aquest llibre. Pot trigar uns minuts.";
 "daisy_online_error_not_daisy" = "La biblioteca ha enviat aquest llibre en un format que BookPlayer no pot reproduir, així que no s'ha afegit.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Llibres del teu servidor Jellyfin";
 "integration_audiobookshelf_summary" = "Llibres del teu servidor Audiobookshelf";
-"integration_hummingbird_summary" = "Biblioteques com NNELS, a través d’un servidor Hummingbird";
+"integration_hummingbird_summary" = "Llibres de NNELS amb el carnet de la biblioteca";
 "integration_soundbooth_summary" = "Drames sonors i audiollibres que tens a SoundBooth";
 "integration_daisy_online_summary" = "Agafa llibres en préstec de CELA o d’una altra biblioteca";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Inicia la sessió amb el número del carnet de la biblioteca i el PIN. Si treballes en una biblioteca, fes servir el teu nom d'usuari i contrasenya de NNELS.";
+"nnels_card_number_placeholder" = "Número de carnet o nom d'usuari";
+"nnels_pin_placeholder" = "PIN o contrasenya";
+"nnels_error_wrong_credentials" = "NNELS no ha acceptat aquest número de carnet i PIN. Comprova'ls i torna-ho a provar.";
+"nnels_error_too_many_tries" = "Massa intents d'inici de sessió. Espera %@ i torna-ho a provar.";
+"nnels_error_busy" = "L'inici de sessió de NNELS està ocupat ara mateix. Torna-ho a provar d'aquí a un moment.";
+"nnels_error_unreachable" = "NNELS no respon ara mateix. Torna-ho a provar d'aquí a uns minuts.";

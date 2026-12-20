@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Hentet. Den føjes til dit bibliotek.";
 "daisy_online_added" = "Føjet til dit bibliotek.";
 "daisy_online_not_added" = "Den kunne ikke føjes til dit bibliotek. Prøv at hente den igen.";
-"daisy_online_log_out_message" = "BookPlayer glemmer denne konto. Bøger, du har hentet, bliver i dit bibliotek.";
+"integration_log_out_message" = "BookPlayer glemmer denne konto. Bøger, du har hentet, bliver i dit bibliotek.";
 "daisy_online_error_not_ready" = "Biblioteket er stadig ved at gøre bogen klar. Prøv at hente den igen om et par minutter.";
 "daisy_online_getting_ready" = "Biblioteket gør bogen klar. Det kan tage et par minutter.";
 "daisy_online_error_not_daisy" = "Biblioteket sendte bogen i en form, BookPlayer ikke kan afspille, så den blev ikke tilføjet.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Bøger fra din Jellyfin-server";
 "integration_audiobookshelf_summary" = "Bøger fra din Audiobookshelf-server";
-"integration_hummingbird_summary" = "Biblioteker som NNELS via en Hummingbird-server";
+"integration_hummingbird_summary" = "Bøger fra NNELS med dit lånerkort";
 "integration_soundbooth_summary" = "Lyddramaer og lydbøger, du ejer på SoundBooth";
 "integration_daisy_online_summary" = "Lån bøger fra CELA eller et andet bibliotek";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Log ind med dit lånerkortnummer og din pinkode. Bibliotekspersonale logger ind med deres NNELS-brugernavn og adgangskode.";
+"nnels_card_number_placeholder" = "Kortnummer eller brugernavn";
+"nnels_pin_placeholder" = "Pinkode eller adgangskode";
+"nnels_error_wrong_credentials" = "NNELS accepterede ikke det kortnummer og den pinkode. Tjek dem, og prøv igen.";
+"nnels_error_too_many_tries" = "For mange loginforsøg. Vent %@, og prøv så igen.";
+"nnels_error_busy" = "NNELS-login har travlt lige nu. Prøv igen om et øjeblik.";
+"nnels_error_unreachable" = "NNELS svarer ikke lige nu. Prøv igen om et par minutter.";

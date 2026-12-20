@@ -148,10 +148,11 @@ final class HummingbirdLoanExpiryScanner: BPLogger {
     besides relativePath: String,
     at currentTime: Date
   ) -> Bool {
-    sourceStore.allResolved.contains { path, other in
+    let connection = connectionService.currentConnectionID(for: info.connectionId)
+    return sourceStore.allResolved.contains { path, other in
       path != relativePath
         && other.kind == info.kind
-        && other.connectionId == info.connectionId
+        && connectionService.currentConnectionID(for: other.connectionId) == connection
         && other.itemId == info.itemId
         && (other.dueDate.map { $0 >= currentTime } ?? true)
     }

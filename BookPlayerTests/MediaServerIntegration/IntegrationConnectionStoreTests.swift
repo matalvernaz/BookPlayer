@@ -57,6 +57,27 @@ final class IntegrationConnectionStoreTests: XCTestCase {
     )
   }
 
+  // MARK: - Replacing in place
+
+  /// `replace` swaps one record where it stands and leaves the active connection alone
+  func testReplaceKeepsThePositionAndTheActiveConnection() {
+    sut.upsert(url: URL(string: "https://one.example.com")!, userID: "user-1") { _ in
+      self.makeConnection(id: "one", url: "https://one.example.com", userID: "user-1")
+    }
+    sut.upsert(url: URL(string: "https://two.example.com")!, userID: "user-2") { _ in
+      self.makeConnection(id: "two", url: "https://two.example.com", userID: "user-2")
+    }
+    XCTAssertEqual(sut.activeConnectionID, "two")
+
+    let replaced = sut.replace(id: "one", with: makeConnection(id: "one", url: "https://moved.example.com", userID: "user-1"))
+
+    XCTAssertTrue(replaced)
+    XCTAssertEqual(sut.connections.map(\.id), ["one", "two"])
+    XCTAssertEqual(sut.connections.first?.url.absoluteString, "https://moved.example.com")
+    XCTAssertEqual(sut.activeConnectionID, "two")
+    XCTAssertFalse(sut.replace(id: "gone", with: makeConnection(id: "gone")))
+  }
+
   // MARK: - Re-auth against a moved server
 
   /// The store half of the moved-server contract, pinned here because the Jellyfin service has no

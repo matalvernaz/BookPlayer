@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Lastet ned. Legges til i biblioteket ditt.";
 "daisy_online_added" = "Lagt til i biblioteket ditt.";
 "daisy_online_not_added" = "Den kunne ikke legges til i biblioteket ditt. Prøv å laste den ned på nytt.";
-"daisy_online_log_out_message" = "BookPlayer glemmer denne kontoen. Bøker du har lastet ned, blir værende i biblioteket ditt.";
+"integration_log_out_message" = "BookPlayer glemmer denne kontoen. Bøker du har lastet ned, blir værende i biblioteket ditt.";
 "daisy_online_error_not_ready" = "Biblioteket gjør fortsatt boken klar. Prøv å laste den ned på nytt om noen minutter.";
 "daisy_online_getting_ready" = "Biblioteket gjør boken klar. Det kan ta noen minutter.";
 "daisy_online_error_not_daisy" = "Biblioteket sendte boken i en form BookPlayer ikke kan spille av, så den ble ikke lagt til.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Bøker fra Jellyfin-serveren din";
 "integration_audiobookshelf_summary" = "Bøker fra Audiobookshelf-serveren din";
-"integration_hummingbird_summary" = "Biblioteker som NNELS, via en Hummingbird-server";
+"integration_hummingbird_summary" = "Bøker fra NNELS med lånekortet ditt";
 "integration_soundbooth_summary" = "Hørespill og lydbøker du eier på SoundBooth";
 "integration_daisy_online_summary" = "Lån bøker fra CELA eller et annet bibliotek";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Logg på med lånekortnummeret og PIN-koden din. Bibliotekansatte bruker NNELS-brukernavnet og passordet sitt.";
+"nnels_card_number_placeholder" = "Kortnummer eller brukernavn";
+"nnels_pin_placeholder" = "PIN-kode eller passord";
+"nnels_error_wrong_credentials" = "NNELS godtok ikke det kortnummeret og den PIN-koden. Sjekk dem og prøv igjen.";
+"nnels_error_too_many_tries" = "For mange påloggingsforsøk. Vent %@, og prøv igjen.";
+"nnels_error_busy" = "NNELS-pålogging er opptatt akkurat nå. Prøv igjen om et øyeblikk.";
+"nnels_error_unreachable" = "NNELS svarer ikke akkurat nå. Prøv igjen om noen minutter.";

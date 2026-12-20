@@ -12,6 +12,20 @@ private enum ServerFoundViewFields: Focusable {
   case none, username, password
 }
 
+/// What the name and password fields are called (fork). Most servers say "Username" and "Password"; a
+/// library whose readers sign in with a card number and PIN says that.
+struct CredentialsFieldLabels: Equatable {
+  let userName: String
+  let password: String
+
+  static var standard: CredentialsFieldLabels {
+    CredentialsFieldLabels(
+      userName: "integration_username_placeholder".localized,
+      password: "integration_password_placeholder".localized
+    )
+  }
+}
+
 struct IntegrationServerFoundView: View {
   @Binding var username: String
   @Binding var password: String
@@ -25,12 +39,14 @@ struct IntegrationServerFoundView: View {
   /// it covers the SSO option they may have come here to use.
   var autoFocusesUsername: Bool = true
 
+  var labels: CredentialsFieldLabels = .standard
+
   var onCommit: () -> Void = {}
 
   var body: some View {
     ThemedSection {
       ClearableTextField(
-        "integration_username_placeholder".localized,
+        labels.userName,
         text: $username,
         onCommit: {
           focusedField = .password
@@ -41,7 +57,7 @@ struct IntegrationServerFoundView: View {
       .focused($focusedField, selfKey: .username)
 
       SecureField(
-        "integration_password_placeholder".localized,
+        labels.password,
         text: $password,
         onCommit: {
           if !username.isEmpty && !password.isEmpty {

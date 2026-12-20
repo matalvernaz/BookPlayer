@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Descărcată. Se adaugă în biblioteca ta.";
 "daisy_online_added" = "Adăugată în biblioteca ta.";
 "daisy_online_not_added" = "Nu a putut fi adăugată în biblioteca ta. Încearcă să o descarci din nou.";
-"daisy_online_log_out_message" = "BookPlayer uită acest cont. Cărțile descărcate rămân în biblioteca ta.";
+"integration_log_out_message" = "BookPlayer uită acest cont. Cărțile descărcate rămân în biblioteca ta.";
 "daisy_online_error_not_ready" = "Biblioteca încă pregătește această carte. Încearcă să o descarci din nou peste câteva minute.";
 "daisy_online_getting_ready" = "Biblioteca pregătește această carte. Poate dura câteva minute.";
 "daisy_online_error_not_daisy" = "Biblioteca a trimis această carte într-o formă pe care BookPlayer nu o poate reda, așa că nu a fost adăugată.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Cărți de pe serverul tău Jellyfin";
 "integration_audiobookshelf_summary" = "Cărți de pe serverul tău Audiobookshelf";
-"integration_hummingbird_summary" = "Biblioteci precum NNELS, printr-un server Hummingbird";
+"integration_hummingbird_summary" = "Cărți de la NNELS cu permisul de bibliotecă";
 "integration_soundbooth_summary" = "Teatru radiofonic și cărți audio pe care le deții pe SoundBooth";
 "integration_daisy_online_summary" = "Împrumută cărți de la CELA sau de la altă bibliotecă";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Conectează-te cu numărul permisului de bibliotecă și codul PIN. Personalul bibliotecilor folosește numele de utilizator și parola NNELS.";
+"nnels_card_number_placeholder" = "Numărul permisului sau numele de utilizator";
+"nnels_pin_placeholder" = "Cod PIN sau parolă";
+"nnels_error_wrong_credentials" = "NNELS nu a acceptat acest număr de permis și acest cod PIN. Verifică-le și încearcă din nou.";
+"nnels_error_too_many_tries" = "Prea multe încercări de conectare. Așteaptă %@, apoi încearcă din nou.";
+"nnels_error_busy" = "Conectarea la NNELS este ocupată acum. Încearcă din nou peste câteva momente.";
+"nnels_error_unreachable" = "NNELS nu răspunde acum. Încearcă din nou peste câteva minute.";

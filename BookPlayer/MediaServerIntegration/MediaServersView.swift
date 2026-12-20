@@ -272,8 +272,9 @@ struct MediaServersView: View {
       }
       .environmentObject(theme)
     case .hummingbird:
-      AddServerHummingbirdSheet(connectionService: hummingbirdService) {
+      NNELSSignInSheet(service: hummingbirdService, onCancel: { presentedSheet = nil }) {
         completedSignInKind = .hummingbird
+        presentedSheet = nil
       }
       .environmentObject(theme)
     case .soundbooth:
@@ -321,10 +322,9 @@ struct MediaServersView: View {
       )
       .environmentObject(theme)
     case .hummingbird:
-      ConnectionDetailsHummingbirdSheet(
-        connectionService: hummingbirdService,
-        connectionId: connectionId
-      )
+      NavigationStack {
+        NNELSAccountDetailsView(service: hummingbirdService, accountID: connectionId)
+      }
       .environmentObject(theme)
     case .soundbooth:
       ConnectionDetailsSoundBoothSheet(
@@ -425,36 +425,6 @@ private struct AddServerAudiobookShelfSheet: View {
   }
 }
 
-private struct AddServerHummingbirdSheet: View {
-  let connectionService: HummingbirdConnectionService
-  @StateObject private var viewModel: HummingbirdConnectionViewModel
-  @EnvironmentObject private var theme: ThemeViewModel
-  @Environment(\.dismiss) private var dismiss
-
-  var onSignedIn: () -> Void
-
-  init(connectionService: HummingbirdConnectionService, onSignedIn: @escaping () -> Void) {
-    self.connectionService = connectionService
-    self.onSignedIn = onSignedIn
-    self._viewModel = .init(
-      wrappedValue: HummingbirdConnectionViewModel(
-        connectionService: connectionService,
-        mode: .addServer
-      )
-    )
-  }
-
-  var body: some View {
-    IntegrationConnectionFlowView(viewModel: viewModel, kind: .hummingbird, integrationName: "Hummingbird")
-      .environmentObject(theme)
-      .onChange(of: viewModel.signInCompletedAt) { _, newValue in
-        guard newValue != nil else { return }
-        onSignedIn()
-        dismiss()
-      }
-  }
-}
-
 // MARK: - Connection details sheets (per-server, scoped via `connectionId`)
 // Reuses `IntegrationConnectionView`'s saved-list rendering (signInFlow == nil),
 // but the VM is initialized with a specific `connectionId` so the form data and
@@ -514,39 +484,6 @@ private struct ConnectionDetailsAudiobookShelfSheet: View {
   var body: some View {
     NavigationStack {
       IntegrationConnectionView(viewModel: viewModel, integrationName: "Audiobookshelf")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-          ToolbarItem(placement: .confirmationAction) {
-            Button("done_title".localized) { dismiss() }
-              .foregroundStyle(theme.linkColor)
-          }
-        }
-    }
-    .tint(theme.linkColor)
-    .environmentObject(theme)
-  }
-}
-
-private struct ConnectionDetailsHummingbirdSheet: View {
-  let connectionService: HummingbirdConnectionService
-  @StateObject private var viewModel: HummingbirdConnectionViewModel
-  @EnvironmentObject private var theme: ThemeViewModel
-  @Environment(\.dismiss) private var dismiss
-
-  init(connectionService: HummingbirdConnectionService, connectionId: String) {
-    self.connectionService = connectionService
-    self._viewModel = .init(
-      wrappedValue: HummingbirdConnectionViewModel(
-        connectionService: connectionService,
-        mode: .viewDetails,
-        connectionId: connectionId
-      )
-    )
-  }
-
-  var body: some View {
-    NavigationStack {
-      IntegrationConnectionView(viewModel: viewModel, integrationName: "Hummingbird")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
           ToolbarItem(placement: .confirmationAction) {

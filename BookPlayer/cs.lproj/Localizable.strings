@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Staženo. Přidává se do vaší knihovny.";
 "daisy_online_added" = "Přidáno do vaší knihovny.";
 "daisy_online_not_added" = "Přidání do vaší knihovny se nezdařilo. Zkuste stahování zopakovat.";
-"daisy_online_log_out_message" = "BookPlayer tento účet zapomene. Stažené knihy zůstanou ve vaší knihovně.";
+"integration_log_out_message" = "BookPlayer tento účet zapomene. Stažené knihy zůstanou ve vaší knihovně.";
 "daisy_online_error_not_ready" = "Knihovna tuto knihu ještě připravuje. Zkuste ji stáhnout znovu za pár minut.";
 "daisy_online_getting_ready" = "Knihovna tuto knihu připravuje. Může to pár minut trvat.";
 "daisy_online_error_not_daisy" = "Knihovna poslala tuto knihu ve formě, kterou BookPlayer nepřehraje, proto nebyla přidána.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Knihy z vašeho serveru Jellyfin";
 "integration_audiobookshelf_summary" = "Knihy z vašeho serveru Audiobookshelf";
-"integration_hummingbird_summary" = "Knihovny jako NNELS přes server Hummingbird";
+"integration_hummingbird_summary" = "Knihy z NNELS s vaším čtenářským průkazem";
 "integration_soundbooth_summary" = "Audiodramata a audioknihy, které vlastníte na SoundBooth";
 "integration_daisy_online_summary" = "Půjčujte si knihy z CELA nebo jiné knihovny";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Přihlaste se číslem čtenářského průkazu a PINem. Zaměstnanci knihoven použijí své uživatelské jméno a heslo NNELS.";
+"nnels_card_number_placeholder" = "Číslo průkazu nebo uživatelské jméno";
+"nnels_pin_placeholder" = "PIN nebo heslo";
+"nnels_error_wrong_credentials" = "NNELS toto číslo průkazu a PIN nepřijal. Zkontrolujte je a zkuste to znovu.";
+"nnels_error_too_many_tries" = "Příliš mnoho pokusů o přihlášení. Počkejte %@ a zkuste to znovu.";
+"nnels_error_busy" = "Přihlašování do NNELS je teď vytížené. Zkuste to za chvíli znovu.";
+"nnels_error_unreachable" = "NNELS teď neodpovídá. Zkuste to znovu za několik minut.";

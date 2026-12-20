@@ -9,8 +9,8 @@
 import BookPlayerKit
 import SwiftUI
 
-/// The Hummingbird library (fork): the bookshelf of the active connection, or the sign-in flow when
-/// there's no connection or its session expired. Takes what the screen needs from the environment,
+/// The NNELS library through the built-in Hummingbird server (fork): the bookshelf of the active account,
+/// or the NNELS sign-in when there's no account or its session expired. Takes what the screen needs from the environment,
 /// as the other integrations' roots do, and hands it to the screen's view models.
 struct HummingbirdRootView: View {
   let connectionService: HummingbirdConnectionService
@@ -31,13 +31,14 @@ struct HummingbirdRootView: View {
 private struct HummingbirdLibraryRoot: View {
   let connectionService: HummingbirdConnectionService
 
-  @StateObject private var connectionViewModel: HummingbirdConnectionViewModel
   @StateObject private var libraryViewModel: HummingbirdLibraryViewModel
 
   @EnvironmentObject private var theme: ThemeViewModel
   @Environment(\.dismiss) private var dismiss
 
-  @State private var showConnectionForm = false
+  @State private var showSignIn = false
+  /// The account a sign-in is for: the active one when its session expired, none for a first sign-in
+  @State private var signingInAgain: HummingbirdConnectionData?
   @State private var showConnectionDetails = false
 
   init(
@@ -46,9 +47,6 @@ private struct HummingbirdLibraryRoot: View {
     sourceStore: MediaServerSourceStore
   ) {
     self.connectionService = connectionService
-    self._connectionViewModel = .init(
-      wrappedValue: .init(connectionService: connectionService)
-    )
     self._libraryViewModel = .init(
       wrappedValue: HummingbirdLibraryViewModel(
         connectionService: connectionService,
@@ -61,7 +59,7 @@ private struct HummingbirdLibraryRoot: View {
   var body: some View {
     NavigationStack {
       HummingbirdLibraryView(viewModel: libraryViewModel)
-        .navigationTitle(connectionService.connection?.serverName ?? "Hummingbird")
+        .navigationTitle(HummingbirdServer.libraryName)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
           IntegrationLibraryToolbar(
@@ -79,12 +77,11 @@ private struct HummingbirdLibraryRoot: View {
         set: { if !$0 { libraryViewModel.sessionExpiredError = nil } }
       ),
       actions: {
-        // To the address step with the saved connection filled in: the details screen has no way to
-        // sign in again
+        // The NNELS sign-in with the account's name filled in
         Button("integration_sign_in_button".localized) {
           libraryViewModel.sessionExpiredError = nil
-          connectionViewModel.prepareReauth()
-          showConnectionForm = true
+          signingInAgain = connectionService.connection
+          showSignIn = true
         }
         Button("cancel_button".localized, role: .cancel) {
           libraryViewModel.sessionExpiredError = nil
@@ -93,58 +90,44 @@ private struct HummingbirdLibraryRoot: View {
       },
       message: { Text(libraryViewModel.sessionExpiredError?.localizedDescription ?? "") }
     )
-    .sheet(isPresented: $showConnectionForm) {
-      // The flow has its own NavigationStack and cancel buttons
-      IntegrationConnectionFlowView(viewModel: connectionViewModel, kind: .hummingbird, integrationName: "Hummingbird")
-        .environmentObject(theme)
-    }
-    .sheet(isPresented: $showConnectionDetails) {
-      NavigationStack {
-        IntegrationSettingsView(integrationName: "Hummingbird") {
-          HummingbirdConnectionViewModel(
-            connectionService: connectionService,
-            mode: .viewDetails
-          )
-        }
-        .toolbar {
-          if connectionService.connection == nil {
-            ToolbarItemGroup(placement: .cancellationAction) {
-              Button {
-                dismiss()
-              } label: {
-                Image(systemName: "xmark")
-                  .foregroundStyle(theme.linkColor)
-              }
-              .accessibilityLabel("voiceover_close_button".localized)
-            }
-          } else {
-            ToolbarItemGroup(placement: .confirmationAction) {
-              Button("done_title".localized) {
-                showConnectionDetails = false
-              }
-            }
-          }
-        }
+    .sheet(isPresented: $showSignIn) {
+      NNELSSignInSheet(service: connectionService, replacing: signingInAgain, onCancel: cancelSignIn) {
+        showSignIn = false
+        Task { await libraryViewModel.loadBookshelf() }
       }
-      .tint(theme.linkColor)
       .environmentObject(theme)
     }
-    .environmentObject(theme)
-    .onChange(of: connectionService.connection?.id) { _, newValue in
-      // Signed out from the details screen: nothing left here to browse
-      if newValue == nil { dismiss() }
+    .sheet(isPresented: $showConnectionDetails) {
+      if let accountID = connectionService.connection?.id {
+        NavigationStack {
+          NNELSAccountDetailsView(service: connectionService, accountID: accountID)
+        }
+        .tint(theme.linkColor)
+        .environmentObject(theme)
+      }
     }
-    .onChange(of: connectionViewModel.signInCompletedAt) { _, newValue in
-      guard newValue != nil else { return }
-      showConnectionForm = false
-      Task { await libraryViewModel.loadBookshelf() }
+    .environmentObject(theme)
+    .onChange(of: connectionService.connection?.id) { oldValue, newValue in
+      // Signed out from the details screen, or another account active now: this bookshelf isn't its
+      if HummingbirdLibraryViewModel.mustClose(previousAccount: oldValue, currentAccount: newValue) {
+        dismiss()
+      }
     }
     .task {
       if connectionService.connections.isEmpty {
-        showConnectionForm = true
+        signingInAgain = nil
+        showSignIn = true
       } else {
         await libraryViewModel.loadBookshelf()
       }
+    }
+  }
+
+  /// Without an account there's nothing here to browse, so cancelling the first sign-in closes the library
+  private func cancelSignIn() {
+    showSignIn = false
+    if connectionService.connections.isEmpty {
+      dismiss()
     }
   }
 }

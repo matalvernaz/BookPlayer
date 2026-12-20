@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Nedladdad. Läggs till i ditt bibliotek.";
 "daisy_online_added" = "Tillagd i ditt bibliotek.";
 "daisy_online_not_added" = "Den kunde inte läggas till i ditt bibliotek. Försök ladda ned den igen.";
-"daisy_online_log_out_message" = "BookPlayer glömmer det här kontot. Böcker du har laddat ner finns kvar i ditt bibliotek.";
+"integration_log_out_message" = "BookPlayer glömmer det här kontot. Böcker du har laddat ner finns kvar i ditt bibliotek.";
 "daisy_online_error_not_ready" = "Biblioteket håller fortfarande på att göra i ordning boken. Försök ladda ned den igen om några minuter.";
 "daisy_online_getting_ready" = "Biblioteket gör i ordning boken. Det kan ta några minuter.";
 "daisy_online_error_not_daisy" = "Biblioteket skickade boken i en form som BookPlayer inte kan spela upp, så den lades inte till.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Böcker från din Jellyfin-server";
 "integration_audiobookshelf_summary" = "Böcker från din Audiobookshelf-server";
-"integration_hummingbird_summary" = "Bibliotek som NNELS, via en Hummingbird-server";
+"integration_hummingbird_summary" = "Böcker från NNELS med ditt lånekort";
 "integration_soundbooth_summary" = "Ljuddramer och ljudböcker du äger på SoundBooth";
 "integration_daisy_online_summary" = "Låna böcker från CELA eller ett annat bibliotek";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Logga in med ditt lånekortsnummer och din pinkod. Bibliotekspersonal använder sitt NNELS-användarnamn och lösenord.";
+"nnels_card_number_placeholder" = "Kortnummer eller användarnamn";
+"nnels_pin_placeholder" = "Pinkod eller lösenord";
+"nnels_error_wrong_credentials" = "NNELS godtog inte det kortnumret och den pinkoden. Kontrollera dem och försök igen.";
+"nnels_error_too_many_tries" = "För många inloggningsförsök. Vänta %@ och försök sedan igen.";
+"nnels_error_busy" = "NNELS-inloggningen är upptagen just nu. Försök igen om en stund.";
+"nnels_error_unreachable" = "NNELS svarar inte just nu. Försök igen om några minuter.";

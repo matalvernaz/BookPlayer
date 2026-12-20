@@ -748,7 +748,7 @@
 "daisy_online_adding" = "Pobrano. Trwa dodawanie do Twojej biblioteki.";
 "daisy_online_added" = "Dodano do Twojej biblioteki.";
 "daisy_online_not_added" = "Nie udało się dodać do Twojej biblioteki. Spróbuj pobrać ponownie.";
-"daisy_online_log_out_message" = "BookPlayer zapomni to konto. Pobrane książki zostaną w Twojej bibliotece.";
+"integration_log_out_message" = "BookPlayer zapomni to konto. Pobrane książki zostaną w Twojej bibliotece.";
 "daisy_online_error_not_ready" = "Biblioteka wciąż przygotowuje tę książkę. Spróbuj pobrać ją ponownie za kilka minut.";
 "daisy_online_getting_ready" = "Biblioteka przygotowuje tę książkę. Może to potrwać kilka minut.";
 "daisy_online_error_not_daisy" = "Biblioteka przysłała tę książkę w formie, której BookPlayer nie może odtworzyć, więc nie została dodana.";
@@ -773,6 +773,15 @@
 "integration_account_detail_format" = "%1$@, %2$@";
 "integration_jellyfin_summary" = "Książki z Twojego serwera Jellyfin";
 "integration_audiobookshelf_summary" = "Książki z Twojego serwera Audiobookshelf";
-"integration_hummingbird_summary" = "Biblioteki takie jak NNELS, przez serwer Hummingbird";
+"integration_hummingbird_summary" = "Książki z NNELS z kartą biblioteczną";
 "integration_soundbooth_summary" = "Słuchowiska i audiobooki, które masz w SoundBooth";
 "integration_daisy_online_summary" = "Wypożyczaj książki z CELA lub innej biblioteki";
+
+/* NNELS sign-in (fork) */
+"nnels_sign_in_message" = "Zaloguj się numerem karty bibliotecznej i kodem PIN. Pracownicy bibliotek używają swojej nazwy użytkownika i hasła NNELS.";
+"nnels_card_number_placeholder" = "Numer karty lub nazwa użytkownika";
+"nnels_pin_placeholder" = "PIN lub hasło";
+"nnels_error_wrong_credentials" = "NNELS nie przyjął tego numeru karty i kodu PIN. Sprawdź je i spróbuj ponownie.";
+"nnels_error_too_many_tries" = "Zbyt wiele prób logowania. Poczekaj %@, a potem spróbuj ponownie.";
+"nnels_error_busy" = "Logowanie do NNELS jest teraz zajęte. Spróbuj ponownie za chwilę.";
+"nnels_error_unreachable" = "NNELS teraz nie odpowiada. Spróbuj ponownie za kilka minut.";

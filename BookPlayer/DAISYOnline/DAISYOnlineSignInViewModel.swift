@@ -11,7 +11,7 @@ import Foundation
 /// Signing in to a DAISY Online library (fork): a library picked by name, or any other by its address,
 /// then the reader's name and password. The account is saved only once the library takes them.
 @MainActor
-final class DAISYOnlineSignInViewModel: ObservableObject {
+final class DAISYOnlineSignInViewModel: CredentialsSignInModel {
   /// Which library the reader picked
   enum LibraryChoice: Hashable {
     case known(DAISYOnlineLibrary)
@@ -21,11 +21,7 @@ final class DAISYOnlineSignInViewModel: ObservableObject {
 
   @Published var choice: LibraryChoice
   @Published var address = ""
-  @Published var userName = ""
-  @Published var password = ""
-  @Published private(set) var isSigningIn = false
-  /// What went wrong with the last try, in words for the reader
-  @Published var errorMessage: String?
+  @Published var credentials = CredentialsSignInState()
 
   private let service: DAISYOnlineService
   /// The account being signed in again, when there is one
@@ -46,7 +42,7 @@ final class DAISYOnlineSignInViewModel: ObservableObject {
       self.choice = .other
       self.address = replacing.url.absoluteString
     }
-    self.userName = replacing.userName
+    self.credentials.userName = replacing.userName
   }
 
   /// The libraries offered by name
@@ -67,27 +63,16 @@ final class DAISYOnlineSignInViewModel: ObservableObject {
     choice == .other && !address.trimmingCharacters(in: .whitespaces).isEmpty && library == nil
   }
 
-  var canSignIn: Bool {
-    library != nil
-      && !userName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      && !password.isEmpty
-      && !isSigningIn
+  var hasDestination: Bool { library != nil }
+
+  func submit(userName: String, password: String) async throws {
+    guard let library else {
+      throw DODPError.insecureAddress
+    }
+    try await service.signIn(to: library, userName: userName, password: password, replacingID: replacing?.id)
   }
 
-  /// Signs in and saves the account. True when the library took the name and password
-  func signIn() async -> Bool {
-    guard let library else {
-      errorMessage = "daisy_online_error_insecure_address".localized
-      return false
-    }
-    isSigningIn = true
-    defer { isSigningIn = false }
-    do {
-      try await service.signIn(to: library, userName: userName, password: password, replacingID: replacing?.id)
-      return true
-    } catch {
-      errorMessage = DAISYOnlineErrorMessage.text(for: error)
-      return false
-    }
+  func message(for error: Error) -> String {
+    DAISYOnlineErrorMessage.text(for: error)
   }
 }

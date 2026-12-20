@@ -30,9 +30,16 @@
 		11A972EC3C4426DD4D02867E /* TagsFlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75AADE0F4BFEC0640FC687FA /* TagsFlowLayout.swift */; };
 		1272E07015C4EFB575022015 /* SoundBoothConnectionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54636C03261199651473AB49 /* SoundBoothConnectionData.swift */; };
 		15746268B18AD1A9A01F11BD /* DAISYOnlineQuestionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08198012C2D754F9101F3F3 /* DAISYOnlineQuestionsView.swift */; };
-		16000315318B32E19AD77ADA /* HummingbirdConnectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC86F22AA2EA5072B6974379 /* HummingbirdConnectionViewModel.swift */; };
+		34CA591F3AFE5F3629E4A8C8 /* NNELSSignInSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96D98B953EBBFBB1851CD202 /* NNELSSignInSheet.swift */; };
+		CA01D771D5200AB7DAE504DC /* NNELSAccountDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52FC54F637915A003DD7F1B /* NNELSAccountDetailsView.swift */; };
+		DFC6D28ACCB73DA0ED1D5C55 /* NNELSSignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D398AF446530009E80742FF /* NNELSSignInView.swift */; };
+		11F4333F5EA143DA1FF754A8 /* NNELSSignInViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E48AE79AE5FFEC7CA8942ED /* NNELSSignInViewModel.swift */; };
 		162FFD51D09C96801F39F763 /* SoundBoothRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 389BC3BA0DC29194C6FBA856 /* SoundBoothRootView.swift */; };
 		17239057BBE31E405AFFBBCD /* IntegrationServerFoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3511F737DCDEE7A12B713AE /* IntegrationServerFoundView.swift */; };
+		4D13580999A21EDF5C4C5074 /* CredentialsAccountDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 038DF170F6A3FE5FAC2F3A0F /* CredentialsAccountDetailsView.swift */; };
+		EB432A86D09A488B1B27DBF1 /* CredentialsSignInSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B35A8B030B7C178957F7E8 /* CredentialsSignInSheet.swift */; };
+		355AE1BDF86974C653229379 /* CredentialsSignInForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0775C5FC510E98582DA16E /* CredentialsSignInForm.swift */; };
+		F381E2E50D9A9A6107F50505 /* CredentialsSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FA11C9A42B927A8807A36A0 /* CredentialsSignIn.swift */; };
 		17CB970BD3E51070882E3ACC /* DAISYBookMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEC67678757E3F356C1B5990 /* DAISYBookMetadata.swift */; };
 		18D0AD99D1AAA10976F75C11 /* BPNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E55F466D61AE62A69DE4D371 /* BPNavigation.swift */; };
 		18DD53A2B8751C204EA39A65 /* DAISYOnlineDownloadPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40434AA39F2FFF5F30A0F38 /* DAISYOnlineDownloadPlan.swift */; };
@@ -128,8 +135,8 @@
 		7293A77D988F362646255717 /* ShareDownloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBFDBD71C79E442CB19A1357 /* ShareDownloads.swift */; };
 		731997EF9C73A23403C3AC9F /* ShareImportFailureStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B0BEE0997D8A5A5F8D8CCB /* ShareImportFailureStore.swift */; };
 		7737E9155B65301D7B76F1CF /* DAISYClockValueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2390239282BB58848621EB8 /* DAISYClockValueTests.swift */; };
-		775853C8B32BB8AEAB3B7C6A /* HummingbirdConnectionViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9FC2101A29AE7B172712D8 /* HummingbirdConnectionViewModelTests.swift */; };
 		77637412E50708DC138EFDA9 /* HummingbirdLoanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A983940A4C648275162EDF14 /* HummingbirdLoanTests.swift */; };
+		3CC950EE6B349FE04D763A54 /* HummingbirdLoanExpiryScannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62105628307BE3DBFAE0A142 /* HummingbirdLoanExpiryScannerTests.swift */; };
 		796E01A294E595249DE59D61 /* SoundBoothConnectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EA414E2EC0911BCBDD1875 /* SoundBoothConnectionService.swift */; };
 		7AF3C5CE69E6645A9EDD5F9F /* ShareDownloadReceiverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 638B59DD1871BA4BA15011D9 /* ShareDownloadReceiverTests.swift */; };
 		7BE79C3935FD505766B6B8E8 /* DAISYBookReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508E7756A1C52C243EDAC791 /* DAISYBookReader.swift */; };
@@ -293,12 +300,19 @@
 		BB343A2E7AB33A6480A5308D /* CookielessSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A149CDB07C84CF3527269E7B /* CookielessSession.swift */; };
 		BB6DBCA6C7DD1393DFC02BEF /* HummingbirdLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 095D8EE2E075C5F663E0AD61 /* HummingbirdLibraryView.swift */; };
 		BDA4E4A14A1C7D075BFEA78A /* HummingbirdConnectionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 702EDC1AAB2F2B7FE96CF0E5 /* HummingbirdConnectionData.swift */; };
+		2F05FBFDFF553544357CEF63 /* HummingbirdBuiltInServerMove.swift in Sources */ = {isa = PBXBuildFile; fileRef = B41161290A312DFC9E04FC5E /* HummingbirdBuiltInServerMove.swift */; };
+		45339211F42BEEA517933012 /* HummingbirdSignInError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A8A027DBB4531F4F2082FB6 /* HummingbirdSignInError.swift */; };
+		424B0394791F3900A3BE7255 /* HummingbirdServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3525A627438CAFB9610FC6 /* HummingbirdServer.swift */; };
 		BDE7441054BD2626D921B542 /* ShareDownloadReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF4617C0B46E771285FEA96A /* ShareDownloadReceiver.swift */; };
 		BE12D46C3B210D992C811E37 /* HummingbirdLoanReturns.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADD30AEFFFEF629B7F65765 /* HummingbirdLoanReturns.swift */; };
 		14F6FF54D1462E7872FC58EC /* HummingbirdBackgroundWork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 109DB9620425E5B3BAE09465 /* HummingbirdBackgroundWork.swift */; };
 		BF3FFE3BF0AA189D0C5CEDE1 /* AudiobookShelfShareLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB2B39F7DE40C54133A0ED3 /* AudiobookShelfShareLinkTests.swift */; };
 		BF8A17DAF3475D12A7F55958 /* SoundBoothConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73768D19B8E7B23F7DFF31E /* SoundBoothConnectionView.swift */; };
 		C0F287787DA6664F61EBC1DF /* HummingbirdConnectionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81C26F35FD18BAC64DA7C594 /* HummingbirdConnectionServiceTests.swift */; };
+		C7044809E3C24F899D487D76 /* NNELSSignInViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D45F52762D1D735C40DF02E /* NNELSSignInViewModelTests.swift */; };
+		ADC4EC7337E0D9AC54CC8413 /* HummingbirdBuiltInServerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 629BD0F24AB21B92DD00D929 /* HummingbirdBuiltInServerTests.swift */; };
+		5989AC30F8C1087BC69B07FA /* HummingbirdFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = E860C50F96F80AB4F745307D /* HummingbirdFixtures.swift */; };
+		07EB6E1E12310BA6DFC52763 /* HummingbirdHTTPStub.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEC03827A144FBECB3C68918 /* HummingbirdHTTPStub.swift */; };
 		C20028E5071F246BD969F06F /* ISO8601DateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4169744AA21A4421D94A216 /* ISO8601DateTests.swift */; };
 		C2F652D3B6D9253E701F0848 /* ISO8601Date.swift in Sources */ = {isa = PBXBuildFile; fileRef = F635C985836E3322688BECF6 /* ISO8601Date.swift */; };
 		C3A07F92C2B6DAD1A5AE0156 /* MediaServerBoundBookCompleter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0539E45E46341AE193AA6E3 /* MediaServerBoundBookCompleter.swift */; };
@@ -342,6 +356,9 @@
 		EB0D18BAC6F95362ACC8C950 /* DAISYOnlineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B720B79F3F89C102843E6896 /* DAISYOnlineService.swift */; };
 		6E1C14FFDC2307446202360F /* DAISYOnlineServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A9B9629537F7B4AED36243C /* DAISYOnlineServices.swift */; };
 		EB1C6653F83C8FA52846DB25 /* HummingbirdConnectionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 702EDC1AAB2F2B7FE96CF0E5 /* HummingbirdConnectionData.swift */; };
+		2F16B47318E81E0E6B236C34 /* HummingbirdBuiltInServerMove.swift in Sources */ = {isa = PBXBuildFile; fileRef = B41161290A312DFC9E04FC5E /* HummingbirdBuiltInServerMove.swift */; };
+		26B0B66A8D2CC714E629EA55 /* HummingbirdSignInError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A8A027DBB4531F4F2082FB6 /* HummingbirdSignInError.swift */; };
+		87BEA40B94CAC4B3D651C124 /* HummingbirdServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3525A627438CAFB9610FC6 /* HummingbirdServer.swift */; };
 		EBEE2B2ECF604BFBEE9FA3B2 /* DAISYOnlineErrorMessageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2912E8B3621E66E4D14324D /* DAISYOnlineErrorMessageTests.swift */; };
 		BAFD35147CD14C7520A93E8B /* DAISYOnlineFileFetcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1D9E08B4E40DA7734D2F79 /* DAISYOnlineFileFetcherTests.swift */; };
 		EBF3A71A4015FF33ECE6F1A0 /* DODPReadingSystemAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6217CD49C537D486A613797 /* DODPReadingSystemAttributes.swift */; };
@@ -1477,7 +1494,6 @@
 		4BB2B39F7DE40C54133A0ED3 /* AudiobookShelfShareLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudiobookShelfShareLinkTests.swift; sourceTree = "<group>"; };
 		4BE11ECAF900449C87917F91 /* DODPContentList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPContentList.swift; sourceTree = "<group>"; };
 		4C0FC9331F0C5048960EE712 /* DAISYTextDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYTextDecoder.swift; sourceTree = "<group>"; };
-		4C9FC2101A29AE7B172712D8 /* HummingbirdConnectionViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdConnectionViewModelTests.swift; sourceTree = "<group>"; };
 		5023DDBD92018DA77F71EB33 /* DODPLocalPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPLocalPath.swift; sourceTree = "<group>"; };
 		508E7756A1C52C243EDAC791 /* DAISYBookReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYBookReader.swift; sourceTree = "<group>"; };
 		514FA9F56F970B54EEF37368 /* DAISYOnlineFakeFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineFakeFetcher.swift; sourceTree = "<group>"; };
@@ -1499,6 +1515,9 @@
 		6B6C0D2F00AD230F638DB4C2 /* MediaServerSourceInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaServerSourceInfo.swift; sourceTree = "<group>"; };
 		6FB1C0C261A1D28343D9C570 /* SoundBoothConnectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBoothConnectionViewModel.swift; sourceTree = "<group>"; };
 		702EDC1AAB2F2B7FE96CF0E5 /* HummingbirdConnectionData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdConnectionData.swift; sourceTree = "<group>"; };
+		B41161290A312DFC9E04FC5E /* HummingbirdBuiltInServerMove.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdBuiltInServerMove.swift; sourceTree = "<group>"; };
+		3A8A027DBB4531F4F2082FB6 /* HummingbirdSignInError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdSignInError.swift; sourceTree = "<group>"; };
+		5A3525A627438CAFB9610FC6 /* HummingbirdServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdServer.swift; sourceTree = "<group>"; };
 		707B0ABB3EB521D5925B03FC /* SoundBoothConnectionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBoothConnectionServiceTests.swift; sourceTree = "<group>"; };
 		727FF997C75AC5E33FDB8DED /* SoundBoothHTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBoothHTTPClient.swift; sourceTree = "<group>"; };
 		72C39D30BCC0DCDB66A037E9 /* DAISYOnlineRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineRoute.swift; sourceTree = "<group>"; };
@@ -1509,6 +1528,10 @@
 		7DA10618102215D37BA9A65C /* DAISYPackageLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYPackageLocator.swift; sourceTree = "<group>"; };
 		81ABF5D5F719691A04177DC4 /* DODPCookieJar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPCookieJar.swift; sourceTree = "<group>"; };
 		81C26F35FD18BAC64DA7C594 /* HummingbirdConnectionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdConnectionServiceTests.swift; sourceTree = "<group>"; };
+		3D45F52762D1D735C40DF02E /* NNELSSignInViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NNELSSignInViewModelTests.swift; sourceTree = "<group>"; };
+		629BD0F24AB21B92DD00D929 /* HummingbirdBuiltInServerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdBuiltInServerTests.swift; sourceTree = "<group>"; };
+		E860C50F96F80AB4F745307D /* HummingbirdFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdFixtures.swift; sourceTree = "<group>"; };
+		FEC03827A144FBECB3C68918 /* HummingbirdHTTPStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdHTTPStub.swift; sourceTree = "<group>"; };
 		81C50F19113771420AB780C0 /* DODPClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPClientTests.swift; sourceTree = "<group>"; };
 		0DEF76D4319D37B88616CBE4 /* DODPLogDescriptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPLogDescriptionTests.swift; sourceTree = "<group>"; };
 		81F8EB5C1CDBDE9EF73AF6F9 /* ShareImportFailure+Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareImportFailure+Message.swift"; sourceTree = "<group>"; };
@@ -1548,6 +1571,7 @@
 		A874B90B7F2722ACD398ABC6 /* DAISYOnlineBookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYOnlineBookView.swift; sourceTree = "<group>"; };
 		A8F65E099D68BF156526FC0A /* DAISYASCII.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYASCII.swift; sourceTree = "<group>"; };
 		A983940A4C648275162EDF14 /* HummingbirdLoanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdLoanTests.swift; sourceTree = "<group>"; };
+		62105628307BE3DBFAE0A142 /* HummingbirdLoanExpiryScannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdLoanExpiryScannerTests.swift; sourceTree = "<group>"; };
 		AA88789F74259B91F3BBE876 /* DAISYNavigationEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAISYNavigationEntry.swift; sourceTree = "<group>"; };
 		AACCEA7050E8D069FBE0D7DF /* SoundBoothLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBoothLibraryView.swift; sourceTree = "<group>"; };
 		AB3FB543EC55FB9564648534 /* DODPEnvelope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DODPEnvelope.swift; sourceTree = "<group>"; };
@@ -2287,7 +2311,10 @@
 		F5B7EA50469723CE6626EB2A /* TimeListenedConfigurationIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeListenedConfigurationIntent.swift; sourceTree = "<group>"; };
 		F635C985836E3322688BECF6 /* ISO8601Date.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISO8601Date.swift; sourceTree = "<group>"; };
 		FA33D0AB2C248E55F4C3B93B /* mp3_TPE2_TOAL_only.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = mp3_TPE2_TOAL_only.mp3; sourceTree = "<group>"; };
-		FC86F22AA2EA5072B6974379 /* HummingbirdConnectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HummingbirdConnectionViewModel.swift; sourceTree = "<group>"; };
+		96D98B953EBBFBB1851CD202 /* NNELSSignInSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NNELSSignInSheet.swift; sourceTree = "<group>"; };
+		F52FC54F637915A003DD7F1B /* NNELSAccountDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NNELSAccountDetailsView.swift; sourceTree = "<group>"; };
+		3D398AF446530009E80742FF /* NNELSSignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NNELSSignInView.swift; sourceTree = "<group>"; };
+		0E48AE79AE5FFEC7CA8942ED /* NNELSSignInViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NNELSSignInViewModel.swift; sourceTree = "<group>"; };
 		FCC4219B7DA1CD232AE12888 /* SyncPauseReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncPauseReport.swift; sourceTree = "<group>"; };
 		99329DB62F3AA8F6003F8E73 /* PlayControlsRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayControlsRowView.swift; sourceTree = "<group>"; };
 		99329DBA2F3AAA61003F8E73 /* ListeningProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningProgressView.swift; sourceTree = "<group>"; };
@@ -2445,6 +2472,10 @@
 		9FFCC08E289418CA00F4952E /* SimpleChapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimpleChapter.swift; sourceTree = "<group>"; };
 		A11C418B028982CF431C589F /* LibraryServiceReloadChaptersTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryServiceReloadChaptersTests.swift; sourceTree = "<group>"; };
 		A3511F737DCDEE7A12B713AE /* IntegrationServerFoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationServerFoundView.swift; sourceTree = "<group>"; };
+		038DF170F6A3FE5FAC2F3A0F /* CredentialsAccountDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialsAccountDetailsView.swift; sourceTree = "<group>"; };
+		D4B35A8B030B7C178957F7E8 /* CredentialsSignInSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialsSignInSheet.swift; sourceTree = "<group>"; };
+		CE0775C5FC510E98582DA16E /* CredentialsSignInForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialsSignInForm.swift; sourceTree = "<group>"; };
+		2FA11C9A42B927A8807A36A0 /* CredentialsSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialsSignIn.swift; sourceTree = "<group>"; };
 		A4D9C8B6E5F1D2A7C4E9B81B /* IntegrationImageSizing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IntegrationImageSizing.swift; sourceTree = "<group>"; };
 		A566F222C6660938B3A71638 /* m4b_MALFORMED.m4b */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = m4b_MALFORMED.m4b; sourceTree = "<group>"; };
 		A5F919ABFCEF9B58EFE9D82E /* IntegrationServerInformationSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationServerInformationSectionView.swift; sourceTree = "<group>"; };
@@ -2709,6 +2740,10 @@
 				4D9D68F735D2519CDBC18495 /* IntegrationSettingsView.swift */,
 				E1FDA0B60D7BE4CFE100A612 /* IntegrationDisconnectedView.swift */,
 				A3511F737DCDEE7A12B713AE /* IntegrationServerFoundView.swift */,
+				038DF170F6A3FE5FAC2F3A0F /* CredentialsAccountDetailsView.swift */,
+				D4B35A8B030B7C178957F7E8 /* CredentialsSignInSheet.swift */,
+				CE0775C5FC510E98582DA16E /* CredentialsSignInForm.swift */,
+				2FA11C9A42B927A8807A36A0 /* CredentialsSignIn.swift */,
 				35C564A7BDE3A2D98E02BF8B /* IntegrationConnectedView.swift */,
 				A5F919ABFCEF9B58EFE9D82E /* IntegrationServerInformationSectionView.swift */,
 				6FB91B577BC77F45EDB2AAAA /* IntegrationConnectionFormViewModel.swift */,
@@ -2734,6 +2769,9 @@
 			isa = PBXGroup;
 			children = (
 				702EDC1AAB2F2B7FE96CF0E5 /* HummingbirdConnectionData.swift */,
+				B41161290A312DFC9E04FC5E /* HummingbirdBuiltInServerMove.swift */,
+				3A8A027DBB4531F4F2082FB6 /* HummingbirdSignInError.swift */,
+				5A3525A627438CAFB9610FC6 /* HummingbirdServer.swift */,
 				E6C9B27BF16908653D9CA32D /* HummingbirdLibraryItem.swift */,
 				2C5C4C112636A223AC11728E /* HummingbirdConnectionService.swift */,
 			);
@@ -3450,9 +3488,13 @@
 				D97B3044678118997C72BDC2 /* MediaServerAccountRowTests.swift */,
 				4BB2B39F7DE40C54133A0ED3 /* AudiobookShelfShareLinkTests.swift */,
 				81C26F35FD18BAC64DA7C594 /* HummingbirdConnectionServiceTests.swift */,
-				4C9FC2101A29AE7B172712D8 /* HummingbirdConnectionViewModelTests.swift */,
+				3D45F52762D1D735C40DF02E /* NNELSSignInViewModelTests.swift */,
+				629BD0F24AB21B92DD00D929 /* HummingbirdBuiltInServerTests.swift */,
+				E860C50F96F80AB4F745307D /* HummingbirdFixtures.swift */,
+				FEC03827A144FBECB3C68918 /* HummingbirdHTTPStub.swift */,
 				C6C22C90167D0A8A8BDDDABA /* HummingbirdDownloadTests.swift */,
 				A983940A4C648275162EDF14 /* HummingbirdLoanTests.swift */,
+				62105628307BE3DBFAE0A142 /* HummingbirdLoanExpiryScannerTests.swift */,
 				E5D2935519D4462878032F8B /* SoundBoothHTTPClientTests.swift */,
 				EB413CC0B7108E78B8736AB5 /* SoundBoothAPIClientTests.swift */,
 				707B0ABB3EB521D5925B03FC /* SoundBoothConnectionServiceTests.swift */,
@@ -4194,7 +4236,10 @@
 		7B8F0FB422E156D393656BFB /* Connection Screen */ = {
 			isa = PBXGroup;
 			children = (
-				FC86F22AA2EA5072B6974379 /* HummingbirdConnectionViewModel.swift */,
+				96D98B953EBBFBB1851CD202 /* NNELSSignInSheet.swift */,
+				F52FC54F637915A003DD7F1B /* NNELSAccountDetailsView.swift */,
+				3D398AF446530009E80742FF /* NNELSSignInView.swift */,
+				0E48AE79AE5FFEC7CA8942ED /* NNELSSignInViewModel.swift */,
 			);
 			path = "Connection Screen";
 			sourceTree = "<group>";
@@ -5756,6 +5801,9 @@
 				8A11FE89666C7D794E0E536B /* MediaServerSourceStore.swift in Sources */,
 				C6E91722B15A7A28582BCDD4 /* MediaServerSourcePersistence.swift in Sources */,
 				BDA4E4A14A1C7D075BFEA78A /* HummingbirdConnectionData.swift in Sources */,
+				2F05FBFDFF553544357CEF63 /* HummingbirdBuiltInServerMove.swift in Sources */,
+				45339211F42BEEA517933012 /* HummingbirdSignInError.swift in Sources */,
+				424B0394791F3900A3BE7255 /* HummingbirdServer.swift in Sources */,
 				4AF38A2010EED4735B01B0D5 /* HummingbirdLibraryItem.swift in Sources */,
 				ECD1F4B6AC66B224B4752F0D /* HummingbirdConnectionService.swift in Sources */,
 				E55780FFCB309F41C5D3927D /* SoundBoothModels.swift in Sources */,
@@ -5835,6 +5883,10 @@
 				98BA9BA4D6A94BC8BCCE5F8B /* IntegrationSettingsView.swift in Sources */,
 				66DF1F3E6AFECB623A558F04 /* IntegrationDisconnectedView.swift in Sources */,
 				17239057BBE31E405AFFBBCD /* IntegrationServerFoundView.swift in Sources */,
+				4D13580999A21EDF5C4C5074 /* CredentialsAccountDetailsView.swift in Sources */,
+				EB432A86D09A488B1B27DBF1 /* CredentialsSignInSheet.swift in Sources */,
+				355AE1BDF86974C653229379 /* CredentialsSignInForm.swift in Sources */,
+				F381E2E50D9A9A6107F50505 /* CredentialsSignIn.swift in Sources */,
 				0EF52614EF6770D09CA81CE4 /* IntegrationConnectedView.swift in Sources */,
 				B26B34D894351E8452FBB64B /* IntegrationServerInformationSectionView.swift in Sources */,
 				634BA58D2C14D5330015314D /* SecondOnboardingType.swift in Sources */,
@@ -6211,7 +6263,10 @@
 				C3A07F92C2B6DAD1A5AE0156 /* MediaServerBoundBookCompleter.swift in Sources */,
 				0F0EAF4DDF3188A7B875EA1D /* SharedLinkImportService.swift in Sources */,
 				DEF28DF16A55FEF13AF25A13 /* ShareLinkSheetView.swift in Sources */,
-				16000315318B32E19AD77ADA /* HummingbirdConnectionViewModel.swift in Sources */,
+				34CA591F3AFE5F3629E4A8C8 /* NNELSSignInSheet.swift in Sources */,
+				CA01D771D5200AB7DAE504DC /* NNELSAccountDetailsView.swift in Sources */,
+				DFC6D28ACCB73DA0ED1D5C55 /* NNELSSignInView.swift in Sources */,
+				11F4333F5EA143DA1FF754A8 /* NNELSSignInViewModel.swift in Sources */,
 				23B611054CBB754179339408 /* HummingbirdLibraryViewModel.swift in Sources */,
 				BB6DBCA6C7DD1393DFC02BEF /* HummingbirdLibraryView.swift in Sources */,
 				89EF133DD79D14323DD94579 /* HummingbirdLibraryListItemView.swift in Sources */,
@@ -6397,9 +6452,13 @@
 				9FC76736E06218F8D43EB5C6 /* MediaServerDownloadLandingTests.swift in Sources */,
 				BF3FFE3BF0AA189D0C5CEDE1 /* AudiobookShelfShareLinkTests.swift in Sources */,
 				C0F287787DA6664F61EBC1DF /* HummingbirdConnectionServiceTests.swift in Sources */,
-				775853C8B32BB8AEAB3B7C6A /* HummingbirdConnectionViewModelTests.swift in Sources */,
+				C7044809E3C24F899D487D76 /* NNELSSignInViewModelTests.swift in Sources */,
+				ADC4EC7337E0D9AC54CC8413 /* HummingbirdBuiltInServerTests.swift in Sources */,
+				5989AC30F8C1087BC69B07FA /* HummingbirdFixtures.swift in Sources */,
+				07EB6E1E12310BA6DFC52763 /* HummingbirdHTTPStub.swift in Sources */,
 				3A0470C5F1BAC0EAB7881443 /* HummingbirdDownloadTests.swift in Sources */,
 				77637412E50708DC138EFDA9 /* HummingbirdLoanTests.swift in Sources */,
+				3CC950EE6B349FE04D763A54 /* HummingbirdLoanExpiryScannerTests.swift in Sources */,
 				E2DDEA54B2F86166B6D2CE70 /* SoundBoothHTTPClientTests.swift in Sources */,
 				DD28F2D51B255279FD8CBFB2 /* SoundBoothAPIClientTests.swift in Sources */,
 				593F2EF1DFF344A6B5E8DEAF /* SoundBoothConnectionServiceTests.swift in Sources */,
@@ -6631,6 +6690,9 @@
 				1B41C073549C09B5DCBE50E9 /* MediaServerSourceStore.swift in Sources */,
 				55C0F62BECE03A0C408C4199 /* MediaServerSourcePersistence.swift in Sources */,
 				EB1C6653F83C8FA52846DB25 /* HummingbirdConnectionData.swift in Sources */,
+				2F16B47318E81E0E6B236C34 /* HummingbirdBuiltInServerMove.swift in Sources */,
+				26B0B66A8D2CC714E629EA55 /* HummingbirdSignInError.swift in Sources */,
+				87BEA40B94CAC4B3D651C124 /* HummingbirdServer.swift in Sources */,
 				35801A3A885EBED05A38490B /* HummingbirdLibraryItem.swift in Sources */,
 				ACF19C064D3757CE54FC9C55 /* HummingbirdConnectionService.swift in Sources */,
 				44C9FE1AAB4C0D86D85F0FF4 /* SoundBoothModels.swift in Sources */,
