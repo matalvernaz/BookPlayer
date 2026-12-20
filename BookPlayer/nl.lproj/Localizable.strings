@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "De bibliotheek neemt dit boek niet terug. Het blijft in je boekenkast staan tot de bibliotheek het weghaalt.";
 "daisy_online_error_copy_not_removed" = "De kopie in je bibliotheek kon niet worden verwijderd, dus het is niet ingeleverd. Probeer het opnieuw.";
 "daisy_online_read_by" = "Voorgelezen door %@";
+"library_sort_display_title" = "Sorteren en weergave";
+"back_button" = "Terug";
+"integration_switch_library_button" = "Wissel van bibliotheek";
+"integration_no_servers_message" = "Nog niets verbonden. Gebruik Server toevoegen om een mediaserver of bibliotheek te verbinden.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Boeken van je Jellyfin-server";
+"integration_audiobookshelf_summary" = "Boeken van je Audiobookshelf-server";
+"integration_hummingbird_summary" = "Bibliotheken zoals NNELS, via een Hummingbird-server";
+"integration_soundbooth_summary" = "Hoorspelen en luisterboeken die je bij SoundBooth bezit";
+"integration_daisy_online_summary" = "Leen boeken van CELA of een andere bibliotheek";

@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "A könyvtár nem veszi vissza ezt a könyvet. A könyvespolcodon marad, amíg a könyvtár el nem távolítja.";
 "daisy_online_error_copy_not_removed" = "A könyvtáradban lévő másolatát nem sikerült törölni, ezért nem lett visszaadva. Próbáld újra.";
 "daisy_online_read_by" = "Felolvasta: %@";
+"library_sort_display_title" = "Rendezés és megjelenítés";
+"back_button" = "Vissza";
+"integration_switch_library_button" = "Könyvtár váltása";
+"integration_no_servers_message" = "Még nincs semmi csatlakoztatva. A Kiszolgáló hozzáadása gombbal csatlakoztathatsz médiakiszolgálót vagy könyvtárat.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Könyvek a Jellyfin-kiszolgálódról";
+"integration_audiobookshelf_summary" = "Könyvek az Audiobookshelf-kiszolgálódról";
+"integration_hummingbird_summary" = "Könyvtárak, például az NNELS, egy Hummingbird-kiszolgálón keresztül";
+"integration_soundbooth_summary" = "A SoundBoothon megvásárolt hangjátékaid és hangoskönyveid";
+"integration_daisy_online_summary" = "Kölcsönözz könyveket a CELA-tól vagy más könyvtártól";

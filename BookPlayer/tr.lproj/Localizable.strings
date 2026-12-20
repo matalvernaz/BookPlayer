@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "Kütüphane bu kitabı geri almıyor. Kütüphane kaldırana kadar rafınızda kalır.";
 "daisy_online_error_copy_not_removed" = "Kitaplığınızdaki kopyası silinemedi, bu yüzden iade edilmedi. Yeniden deneyin.";
 "daisy_online_read_by" = "Okuyan: %@";
+"library_sort_display_title" = "Sıralama ve görünüm";
+"back_button" = "Geri";
+"integration_switch_library_button" = "Kitaplığı değiştir";
+"integration_no_servers_message" = "Henüz bağlı bir şey yok. Bir medya sunucusu veya kütüphane bağlamak için Sunucu ekle’yi kullanın.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Jellyfin sunucunuzdaki kitaplar";
+"integration_audiobookshelf_summary" = "Audiobookshelf sunucunuzdaki kitaplar";
+"integration_hummingbird_summary" = "Hummingbird sunucusu üzerinden NNELS gibi kütüphaneler";
+"integration_soundbooth_summary" = "SoundBooth’ta sahip olduğunuz sesli dramalar ve sesli kitaplar";
+"integration_daisy_online_summary" = "CELA’dan veya başka bir kütüphaneden kitap ödünç alın";

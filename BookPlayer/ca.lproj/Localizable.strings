@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "La biblioteca no accepta aquest llibre de tornada. Es queda al teu prestatge fins que la biblioteca el retiri.";
 "daisy_online_error_copy_not_removed" = "No s'ha pogut suprimir la còpia de la teva biblioteca, així que no s'ha retornat. Torna-ho a provar.";
 "daisy_online_read_by" = "Llegit per %@";
+"library_sort_display_title" = "Ordena i mostra";
+"back_button" = "Enrere";
+"integration_switch_library_button" = "Canvia de biblioteca";
+"integration_no_servers_message" = "Encara no hi ha res connectat. Fes servir «Afegeix un servidor» per connectar un servidor multimèdia o una biblioteca.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Llibres del teu servidor Jellyfin";
+"integration_audiobookshelf_summary" = "Llibres del teu servidor Audiobookshelf";
+"integration_hummingbird_summary" = "Biblioteques com NNELS, a través d’un servidor Hummingbird";
+"integration_soundbooth_summary" = "Drames sonors i audiollibres que tens a SoundBooth";
+"integration_daisy_online_summary" = "Agafa llibres en préstec de CELA o d’una altra biblioteca";

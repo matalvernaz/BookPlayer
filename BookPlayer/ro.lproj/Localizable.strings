@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "Biblioteca nu primește această carte înapoi. Rămâne pe raftul tău până o elimină biblioteca.";
 "daisy_online_error_copy_not_removed" = "Copia ei din biblioteca ta nu a putut fi ștearsă, așa că nu a fost returnată. Încearcă din nou.";
 "daisy_online_read_by" = "Citită de %@";
+"library_sort_display_title" = "Sortare și afișare";
+"back_button" = "Înapoi";
+"integration_switch_library_button" = "Schimbă biblioteca";
+"integration_no_servers_message" = "Nimic conectat încă. Folosește Adaugă server pentru a conecta un server media sau o bibliotecă.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Cărți de pe serverul tău Jellyfin";
+"integration_audiobookshelf_summary" = "Cărți de pe serverul tău Audiobookshelf";
+"integration_hummingbird_summary" = "Biblioteci precum NNELS, printr-un server Hummingbird";
+"integration_soundbooth_summary" = "Teatru radiofonic și cărți audio pe care le deții pe SoundBooth";
+"integration_daisy_online_summary" = "Împrumută cărți de la CELA sau de la altă bibliotecă";

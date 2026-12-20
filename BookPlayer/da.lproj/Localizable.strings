@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "Biblioteket tager ikke imod denne bog igen. Den bliver på din bogreol, indtil biblioteket fjerner den.";
 "daisy_online_error_copy_not_removed" = "Dens kopi i dit bibliotek kunne ikke slettes, så den blev ikke afleveret. Prøv igen.";
 "daisy_online_read_by" = "Læst af %@";
+"library_sort_display_title" = "Sortering og visning";
+"back_button" = "Tilbage";
+"integration_switch_library_button" = "Skift bibliotek";
+"integration_no_servers_message" = "Intet forbundet endnu. Brug Tilføj server til at forbinde en medieserver eller et bibliotek.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Bøger fra din Jellyfin-server";
+"integration_audiobookshelf_summary" = "Bøger fra din Audiobookshelf-server";
+"integration_hummingbird_summary" = "Biblioteker som NNELS via en Hummingbird-server";
+"integration_soundbooth_summary" = "Lyddramaer og lydbøger, du ejer på SoundBooth";
+"integration_daisy_online_summary" = "Lån bøger fra CELA eller et andet bibliotek";

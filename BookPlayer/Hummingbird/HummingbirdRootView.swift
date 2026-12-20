@@ -36,7 +36,6 @@ private struct HummingbirdLibraryRoot: View {
 
   @EnvironmentObject private var theme: ThemeViewModel
   @Environment(\.dismiss) private var dismiss
-  @Environment(\.closeMediaServers) private var closeMediaServers
 
   @State private var showConnectionForm = false
   @State private var showConnectionDetails = false
@@ -65,24 +64,11 @@ private struct HummingbirdLibraryRoot: View {
         .navigationTitle(connectionService.connection?.serverName ?? "Hummingbird")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-          ToolbarItem(placement: .cancellationAction) {
-            Menu {
-              Button {
-                showConnectionDetails = true
-              } label: {
-                Label("integration_connection_details_title".localized, systemImage: "server.rack")
-              }
-              Button {
-                closeMediaServers()
-              } label: {
-                Label("voiceover_close_button".localized, systemImage: "xmark")
-              }
-            } label: {
-              Image(systemName: "gearshape")
-                .foregroundStyle(theme.linkColor)
-            }
-            .accessibilityLabel("settings_title".localized)
-          }
+          IntegrationLibraryToolbar(
+            onBack: { dismiss() },
+            onConnectionDetails: { showConnectionDetails = true },
+            tint: theme.linkColor
+          )
         }
     }
     .tint(theme.linkColor)

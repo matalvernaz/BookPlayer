@@ -621,8 +621,10 @@ data, and share the error type `MediaServerIntegration/IntegrationError.swift` (
   (`ItemDetailsIntegrationsSectionView`, titled as in Settings) holds the Hardcover row and one "<integration>
   <host>" row per media server the item streams from. Tapping that row opens the Media Servers list only, never a
   server's library directly (decided: landing in a library there looks like picking another book for the item).
-  The server browsers end the flow (their Close, and the close after a confirmed import) through the
-  `closeMediaServers` environment action, which each presenter supplies; never through `listState` directly. A new
+  A server's library opens as a sheet over that list, and its toolbar (`IntegrationLibraryToolbar`, shared by every
+  server) has Back, which closes only the library and lands on the list, and Connection Details as a button of its
+  own. The close after a confirmed import ends the whole flow through the `closeMediaServers` environment action,
+  which each presenter supplies; never through `listState` directly. A new
   presenter must set it and, as a cover over the library, register `.mediaServers` in `coversOnScreen` (see the
   import placement prompt).
 
@@ -914,7 +916,7 @@ it from the diff against upstream.
   were not re-ported, see `.claude/notes/architecture.md`),
   select-all and the whole-level actions loading every page (upstream #1661),
   DAISY books (import, heading and page navigation; see `.claude/notes/architecture.md`),
-  DAISY Online libraries such as CELA (Media Servers' "DAISY Online" section, same notes),
+  DAISY Online libraries such as CELA ("DAISY Online" in Media Servers' Add Server menu, same notes),
   the title/author tag fallbacks (#1665), and the TestFlight and Pro-gating
   bypasses — those last ones must never appear in an upstream PR.
 - **Secrets layout:** signing certs, ASC API key, and account identifiers

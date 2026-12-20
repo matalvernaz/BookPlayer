@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "Biblioteket tar inte emot den här boken igen. Den ligger kvar i din bokhylla tills biblioteket tar bort den.";
 "daisy_online_error_copy_not_removed" = "Kopian i ditt bibliotek kunde inte raderas, så boken lämnades inte tillbaka. Försök igen.";
 "daisy_online_read_by" = "Uppläst av %@";
+"library_sort_display_title" = "Sortering och visning";
+"back_button" = "Tillbaka";
+"integration_switch_library_button" = "Byt bibliotek";
+"integration_no_servers_message" = "Inget är anslutet än. Använd Lägg till server för att ansluta en medieserver eller ett bibliotek.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Böcker från din Jellyfin-server";
+"integration_audiobookshelf_summary" = "Böcker från din Audiobookshelf-server";
+"integration_hummingbird_summary" = "Bibliotek som NNELS, via en Hummingbird-server";
+"integration_soundbooth_summary" = "Ljuddramer och ljudböcker du äger på SoundBooth";
+"integration_daisy_online_summary" = "Låna böcker från CELA eller ett annat bibliotek";

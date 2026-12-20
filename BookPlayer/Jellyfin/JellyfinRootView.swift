@@ -279,6 +279,8 @@ struct JellyfinTabRoot: View {
   @StateObject var viewModel: JellyfinLibraryViewModel
   @State private var isEditing = false
   @State private var showConnectionDetails = false
+  /// Closes the library's sheet, back to the Media Servers list it was opened from
+  @Environment(\.dismiss) private var dismiss
   
   @EnvironmentObject private var theme: ThemeViewModel
   
@@ -323,20 +325,12 @@ struct JellyfinTabRoot: View {
           destinationView(for: destination)
         }
         .toolbar {
-          ToolbarItem(placement: .cancellationAction) {
-            cogMenu
-          }
-          if let onSwitchLibrary {
-            ToolbarItem(placement: .topBarTrailing) {
-              Button {
-                onSwitchLibrary()
-              } label: {
-                Image(systemName: "building.columns")
-                  .foregroundStyle(theme.linkColor)
-              }
-              .accessibilityLabel("Switch Library")
-            }
-          }
+          IntegrationLibraryToolbar(
+            onBack: { dismiss() },
+            onConnectionDetails: { showConnectionDetails = true },
+            onSwitchLibrary: onSwitchLibrary,
+            tint: theme.linkColor
+          )
         }
     }
     .environment(\.tabEditing, $isEditing)
@@ -431,25 +425,6 @@ struct JellyfinTabRoot: View {
     }
   }
   
-  var cogMenu: some View {
-    Menu {
-      Button {
-        showConnectionDetails = true
-      } label: {
-        Label("integration_connection_details_title".localized, systemImage: "server.rack")
-      }
-      Button {
-        onDismiss()
-      } label: {
-        Label("voiceover_close_button", systemImage: "xmark")
-      }
-    } label: {
-      Image(systemName: "gearshape")
-        .foregroundStyle(theme.linkColor)
-    }
-    .accessibilityLabel("settings_title")
-  }
-  
   var connectionDetailsSheet: some View {
     NavigationStack {
       IntegrationSettingsView(integrationName: "Jellyfin") {
@@ -498,6 +473,8 @@ where ViewModel.Item == JellyfinLibraryItem {
   @StateObject var viewModel: ViewModel
   @State private var isEditing = false
   @State private var showConnectionDetails = false
+  /// Closes the library's sheet, back to the Media Servers list it was opened from
+  @Environment(\.dismiss) private var dismiss
   
   @EnvironmentObject private var theme: ThemeViewModel
   
@@ -541,25 +518,12 @@ where ViewModel.Item == JellyfinLibraryItem {
           )
         }
         .toolbar {
-          ToolbarItem(placement: .cancellationAction) {
-            JellyfinTabRoot.cogMenuView(
-              theme: theme,
-              connectionService: connectionService,
-              showConnectionDetails: $showConnectionDetails,
-              onDismiss: onDismiss
-            )
-          }
-          if let onSwitchLibrary {
-            ToolbarItem(placement: .topBarTrailing) {
-              Button {
-                onSwitchLibrary()
-              } label: {
-                Image(systemName: "building.columns")
-                  .foregroundStyle(theme.linkColor)
-              }
-              .accessibilityLabel("Switch Library")
-            }
-          }
+          IntegrationLibraryToolbar(
+            onBack: { dismiss() },
+            onConnectionDetails: { showConnectionDetails = true },
+            onSwitchLibrary: onSwitchLibrary,
+            tint: theme.linkColor
+          )
         }
     }
     .environment(\.tabEditing, $isEditing)
@@ -667,30 +631,6 @@ extension JellyfinTabRoot {
         onDismiss()
       }
     }
-  }
-  
-  static func cogMenuView(
-    theme: ThemeViewModel,
-    connectionService: JellyfinConnectionService,
-    showConnectionDetails: Binding<Bool>,
-    onDismiss: @escaping () -> Void
-  ) -> some View {
-    Menu {
-      Button {
-        showConnectionDetails.wrappedValue = true
-      } label: {
-        Label("integration_connection_details_title".localized, systemImage: "server.rack")
-      }
-      Button {
-        onDismiss()
-      } label: {
-        Label("voiceover_close_button", systemImage: "xmark")
-      }
-    } label: {
-      Image(systemName: "gearshape")
-        .foregroundStyle(theme.linkColor)
-    }
-    .accessibilityLabel("settings_title")
   }
   
   static func connectionDetailsSheetView(

@@ -196,7 +196,7 @@ struct LibraryOptionsView: View {
         }
       }
       .applyListStyle(with: theme, background: theme.systemBackgroundColor)
-      .navigationTitle("options_button")
+      .navigationTitle("library_sort_display_title")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {

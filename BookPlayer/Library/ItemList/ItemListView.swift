@@ -511,7 +511,7 @@ struct ItemListView: View {
     }
 
     ToolbarItem(placement: .topBarTrailing) {
-      libraryOptionsButton
+      addMenu
     }
 
     ToolbarSpacer(.fixed, placement: .topBarTrailing)
@@ -533,33 +533,32 @@ struct ItemListView: View {
     }
   }
 
+  /// Every way to add books, named for what it does rather than tucked under More
   @ViewBuilder
-  private var libraryOptionsButton: some View {
-    Button {
-      activeSheet = .libraryOptions
+  private var addMenu: some View {
+    Menu {
+      addFilesOptions()
     } label: {
-      Label("options_button", systemImage: "square.grid.2x2")
+      Label("library_add_button".localized, systemImage: "plus")
     }
   }
 
   @ViewBuilder
   private var ellipsisMenu: some View {
     Menu {
-      ThemedSection {
-        Button {
-          withAnimation {
-            model.selectedSetItems.removeAll()
-            model.editMode = .active
-          }
-        } label: {
-          Label("select_title".localized, systemImage: "checkmark.circle")
+      Button {
+        withAnimation {
+          model.selectedSetItems.removeAll()
+          model.editMode = .active
         }
+      } label: {
+        Label("select_title".localized, systemImage: "checkmark.circle")
       }
 
-      ThemedSection {
-        addFilesOptions()
-      } header: {
-        Text("playlist_add_title")
+      Button {
+        activeSheet = .libraryOptions
+      } label: {
+        Label("library_sort_display_title".localized, systemImage: "arrow.up.arrow.down")
       }
     } label: {
       Label("more_title".localized, systemImage: "ellipsis.circle")

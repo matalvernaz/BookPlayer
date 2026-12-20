@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "Knižnica túto knihu späť neprijíma. Zostane na vašej poličke, kým ju knižnica neodstráni.";
 "daisy_online_error_copy_not_removed" = "Jej kópiu vo vašej knižnici sa nepodarilo vymazať, preto nebola vrátená. Skúste to znova.";
 "daisy_online_read_by" = "Číta: %@";
+"library_sort_display_title" = "Zoradenie a zobrazenie";
+"back_button" = "Späť";
+"integration_switch_library_button" = "Prepnúť knižnicu";
+"integration_no_servers_message" = "Zatiaľ nie je nič pripojené. Pomocou „Pridať server“ pripojíte mediálny server alebo knižnicu.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Knihy z vášho servera Jellyfin";
+"integration_audiobookshelf_summary" = "Knihy z vášho servera Audiobookshelf";
+"integration_hummingbird_summary" = "Knižnice ako NNELS cez server Hummingbird";
+"integration_soundbooth_summary" = "Audiodrámy a audioknihy, ktoré vlastníte v SoundBooth";
+"integration_daisy_online_summary" = "Požičiavajte si knihy z CELA alebo inej knižnice";

@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "Библиотека не принимает эту книгу обратно. Она остаётся на вашей полке, пока библиотека её не уберёт.";
 "daisy_online_error_copy_not_removed" = "Её копию в вашей библиотеке не удалось удалить, поэтому книга не возвращена. Попробуйте ещё раз.";
 "daisy_online_read_by" = "Читает: %@";
+"library_sort_display_title" = "Сортировка и вид";
+"back_button" = "Назад";
+"integration_switch_library_button" = "Сменить библиотеку";
+"integration_no_servers_message" = "Пока ничего не подключено. Нажмите «Добавить сервер», чтобы подключить медиасервер или библиотеку.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Книги с вашего сервера Jellyfin";
+"integration_audiobookshelf_summary" = "Книги с вашего сервера Audiobookshelf";
+"integration_hummingbird_summary" = "Библиотеки, например NNELS, через сервер Hummingbird";
+"integration_soundbooth_summary" = "Аудиоспектакли и аудиокниги, купленные в SoundBooth";
+"integration_daisy_online_summary" = "Берите книги в CELA или другой библиотеке";

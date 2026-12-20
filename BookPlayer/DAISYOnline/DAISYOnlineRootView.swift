@@ -15,7 +15,8 @@ struct DAISYOnlineRootView: View {
 
   @Environment(\.daisyOnlineDownloads) private var downloads
   @Environment(\.daisyOnlineLoans) private var loans
-  @Environment(\.closeMediaServers) private var closeMediaServers
+  /// Closes the library's sheet, back to the Media Servers list it was opened from
+  @Environment(\.dismiss) private var dismiss
   @EnvironmentObject private var theme: ThemeViewModel
 
   @State private var showAccountDetails = false
@@ -24,25 +25,12 @@ struct DAISYOnlineRootView: View {
     NavigationStack {
       content
         .toolbar {
-          ToolbarItem(placement: .cancellationAction) {
-            Menu {
-              Button {
-                showAccountDetails = true
-              } label: {
-                Label("integration_connection_details_title".localized, systemImage: "server.rack")
-              }
-              .disabled(service.accounts.active == nil)
-              Button {
-                closeMediaServers()
-              } label: {
-                Label("voiceover_close_button".localized, systemImage: "xmark")
-              }
-            } label: {
-              Image(systemName: "gearshape")
-                .foregroundStyle(theme.linkColor)
-            }
-            .accessibilityLabel("settings_title".localized)
-          }
+          // No account yet means the sign-in form, which has no details to show
+          IntegrationLibraryToolbar(
+            onBack: { dismiss() },
+            onConnectionDetails: service.accounts.active == nil ? nil : { showAccountDetails = true },
+            tint: theme.linkColor
+          )
         }
     }
     .tint(theme.linkColor)

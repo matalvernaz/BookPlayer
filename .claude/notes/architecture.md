@@ -18,6 +18,13 @@ files only" when reading the code.
 
 ## Media-server integrations
 
+Media Servers (`MediaServersView`) lists only the accounts signed in, one row each naming its service
+(`MediaServerAccountRow`), and offers every service once, in an Add Server menu with a line about each
+(`IntegrationKind`'s order, `addMenuSummary`). A new service adds a case there, not a section. Each
+server's library has the same toolbar (`IntegrationLibraryToolbar`): Back to the list, Connection
+Details and Switch Library as buttons of their own. Upstream's list has a section per service with its own
+"Add Server" button; a merge of upstream's Media Servers changes keeps the fork's list.
+
 They share the `MediaServerKind` enum
 (`.jellyfin / .audiobookshelf / .hummingbird / .soundbooth`) that names a
 downloaded book's source in the provenance store; see "Progress sync" for
@@ -740,7 +747,7 @@ section above); nothing ties it back to the library afterwards.
   (`DODPClient.instanceID`), not the account: signing in again keeps the
   account's id, and the bookshelf must not keep the retired client. Libraries offered by name are
   `DAISYOnlineLibrary.known` (CELA); any other is an https address.
-- Screens (`BookPlayer/DAISYOnline/`): a fifth section of Media Servers
+- Screens (`BookPlayer/DAISYOnline/`): the fifth service in Media Servers' Add Server menu
   ("DAISY Online", `IntegrationKind.daisyOnline`). The bookshelf is the
   "issued" list then the "new" one (books lent but not issued yet; CELA puts a
   book borrowed from a search there while it gets it ready). Find Books

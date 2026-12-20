@@ -768,3 +768,13 @@
 "daisy_online_error_kept" = "The library doesn’t take this book back. It stays on your bookshelf until the library removes it.";
 "daisy_online_error_copy_not_removed" = "Its copy in your library couldn’t be deleted, so it wasn’t returned. Try again.";
 "daisy_online_read_by" = "Read by %@";
+"library_sort_display_title" = "Sort and Display";
+"back_button" = "Back";
+"integration_switch_library_button" = "Switch Library";
+"integration_no_servers_message" = "Nothing connected yet. Use Add Server to connect a media server or library.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Books from your Jellyfin server";
+"integration_audiobookshelf_summary" = "Books from your Audiobookshelf server";
+"integration_hummingbird_summary" = "Libraries such as NNELS, through a Hummingbird server";
+"integration_soundbooth_summary" = "Audio dramas and audiobooks you own on SoundBooth";
+"integration_daisy_online_summary" = "Borrow books from CELA or another library";

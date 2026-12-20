@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "Kirjasto ei ota tätä kirjaa takaisin. Se pysyy kirjahyllyssäsi, kunnes kirjasto poistaa sen.";
 "daisy_online_error_copy_not_removed" = "Sen kopiota kirjastostasi ei voitu poistaa, joten kirjaa ei palautettu. Yritä uudelleen.";
 "daisy_online_read_by" = "Lukenut %@";
+"library_sort_display_title" = "Järjestys ja näkymä";
+"back_button" = "Takaisin";
+"integration_switch_library_button" = "Vaihda kirjastoa";
+"integration_no_servers_message" = "Mitään ei ole vielä yhdistetty. Yhdistä mediapalvelin tai kirjasto valitsemalla Lisää palvelin.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Kirjat Jellyfin-palvelimeltasi";
+"integration_audiobookshelf_summary" = "Kirjat Audiobookshelf-palvelimeltasi";
+"integration_hummingbird_summary" = "Kirjastot kuten NNELS Hummingbird-palvelimen kautta";
+"integration_soundbooth_summary" = "Omistamasi kuunnelmat ja äänikirjat SoundBoothissa";
+"integration_daisy_online_summary" = "Lainaa kirjoja CELAsta tai muusta kirjastosta";

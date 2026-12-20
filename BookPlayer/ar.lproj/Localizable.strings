@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "لا تستعيد المكتبة هذا الكتاب. يبقى على رفّك حتى تزيله المكتبة.";
 "daisy_online_error_copy_not_removed" = "تعذّر حذف نسخته في مكتبتك، لذلك لم يُرجَع. حاول مرة أخرى.";
 "daisy_online_read_by" = "بصوت %@";
+"library_sort_display_title" = "الفرز والعرض";
+"back_button" = "رجوع";
+"integration_switch_library_button" = "تبديل المكتبة";
+"integration_no_servers_message" = "لا شيء متصل بعد. استخدم «إضافة خادم» لربط خادم وسائط أو مكتبة.";
+"integration_account_detail_format" = "%1$@، %2$@";
+"integration_jellyfin_summary" = "كتب من خادم Jellyfin الخاص بك";
+"integration_audiobookshelf_summary" = "كتب من خادم Audiobookshelf الخاص بك";
+"integration_hummingbird_summary" = "مكتبات مثل NNELS عبر خادم Hummingbird";
+"integration_soundbooth_summary" = "الدراما الصوتية والكتب المسموعة التي تملكها على SoundBooth";
+"integration_daisy_online_summary" = "استعِر كتبًا من CELA أو من مكتبة أخرى";

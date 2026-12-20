@@ -18,8 +18,10 @@ import BookPlayerKit
 ///   Connection Details directly (no library entry from here); `(i)` is hidden
 ///   because the whole row is the same action.
 ///
-/// In both styles: per-section `[+]` button to add a server, Edit mode + swipe-to-
-/// delete to remove servers.
+/// In both styles: one list of the accounts actually signed in, each row naming its service, and one
+/// Add Server menu offering every service with a line about it. A service with no account takes no
+/// room on the list, so offering more services only lengthens that menu. Edit mode + swipe-to-delete
+/// remove accounts.
 struct MediaServersView: View {
   enum Style {
     /// Sheet from Library tab. Row tap activates + opens library. `(i)` is visible.
@@ -63,33 +65,35 @@ struct MediaServersView: View {
   /// DAISY Online libraries such as CELA (fork)
   @Environment(\.daisyOnlineService) private var daisyOnlineService
 
+  /// Every signed-in account, grouped by service
+  private var accounts: [MediaServerAccountRow] {
+    MediaServerAccountRow.list([
+      .jellyfin: jellyfinService.connections.map(MediaServerRow.init),
+      .audiobookshelf: audiobookshelfService.connections.map(MediaServerRow.init),
+      .hummingbird: hummingbirdService.connections.map(MediaServerRow.init),
+      .soundbooth: soundboothService.connections.map(MediaServerRow.init),
+      .daisyOnline: daisyOnlineService.accounts.connections.map(MediaServerRow.init),
+    ])
+  }
+
   var body: some View {
+    let accounts = self.accounts
     Form {
-      section(
-        title: "Jellyfin",
-        kind: .jellyfin,
-        servers: jellyfinService.connections.map(MediaServerRow.init)
-      )
-      section(
-        title: "Audiobookshelf",
-        kind: .audiobookshelf,
-        servers: audiobookshelfService.connections.map(MediaServerRow.init)
-      )
-      section(
-        title: "Hummingbird",
-        kind: .hummingbird,
-        servers: hummingbirdService.connections.map(MediaServerRow.init)
-      )
-      section(
-        title: "SoundBooth",
-        kind: .soundbooth,
-        servers: soundboothService.connections.map(MediaServerRow.init)
-      )
-      section(
-        title: DAISYOnlineLibrary.serviceName,
-        kind: .daisyOnline,
-        servers: daisyOnlineService.accounts.connections.map(MediaServerRow.init)
-      )
+      ThemedSection {
+        if accounts.isEmpty {
+          Text("integration_no_servers_message".localized)
+            .foregroundStyle(theme.secondaryColor)
+        } else {
+          ForEach(accounts) { account in
+            rowView(account)
+          }
+          .onDelete { indexSet in
+            for index in indexSet {
+              delete(accounts[index])
+            }
+          }
+        }
+      }
     }
     .applyListStyle(with: theme, background: theme.systemBackgroundColor)
     .navigationTitle("media_servers_title".localized)
@@ -104,11 +108,20 @@ struct MediaServersView: View {
           }
         }
       }
+      if !accounts.isEmpty {
+        ToolbarItem(placement: .primaryAction) {
+          EditButton()
+        }
+      }
       ToolbarItem(placement: .primaryAction) {
-        EditButton()
+        addMenu
       }
     }
     .environment(\.editMode, $editMode)
+    // Deleting the last account takes the Edit button away, so editing would have no way to end
+    .onChange(of: accounts.isEmpty) { _, isEmpty in
+      if isEmpty { editMode = .inactive }
+    }
     .tint(theme.linkColor)
     .sheet(
       item: $presentedSheet,
@@ -130,38 +143,29 @@ struct MediaServersView: View {
     }
   }
 
-  // MARK: - Section builder
+  // MARK: - Add menu
 
-  @ViewBuilder
-  private func section(title: String, kind: IntegrationKind, servers: [MediaServerRow]) -> some View {
-    ThemedSection {
-      ForEach(servers) { server in
-        rowView(server, kind: kind)
-      }
-      .onDelete { indexSet in
-        for index in indexSet {
-          delete(servers[index], kind: kind)
-        }
-      }
-    } header: {
-      HStack {
-        Text(title)
-          .foregroundStyle(theme.secondaryColor)
-        Spacer()
+  /// Every service, each with a line saying what it brings in
+  private var addMenu: some View {
+    Menu {
+      ForEach(IntegrationKind.allCases) { kind in
         Button {
           presentedSheet = .addServer(kind)
         } label: {
-          Image(systemName: "plus.circle.fill")
-            .imageScale(.large)
-            .foregroundStyle(theme.linkColor)
+          Text(kind.displayName)
+          Text(kind.addMenuSummary)
         }
-        .accessibilityLabel("integration_add_server_button".localized)
       }
+    } label: {
+      Label("integration_add_server_button".localized, systemImage: "plus")
+        .foregroundStyle(theme.linkColor)
     }
   }
 
   @ViewBuilder
-  private func rowView(_ server: MediaServerRow, kind: IntegrationKind) -> some View {
+  private func rowView(_ account: MediaServerAccountRow) -> some View {
+    let server = account.server
+    let kind = account.kind
     HStack {
       Button {
         switch style {
@@ -176,7 +180,7 @@ struct MediaServersView: View {
         VStack(alignment: .leading, spacing: 2) {
           Text(server.serverName)
             .foregroundStyle(theme.primaryColor)
-          Text(server.userName)
+          Text(account.detail)
             .font(.caption)
             .foregroundStyle(theme.secondaryColor)
         }
@@ -201,7 +205,7 @@ struct MediaServersView: View {
     }
     .swipeActions(edge: .trailing) {
       Button(role: .destructive) {
-        delete(server, kind: kind)
+        delete(account)
       } label: {
         Label("logout_title".localized, systemImage: "trash")
       }
@@ -236,8 +240,9 @@ struct MediaServersView: View {
     presentedSheet = .library(kind)
   }
 
-  private func delete(_ server: MediaServerRow, kind: IntegrationKind) {
-    switch kind {
+  private func delete(_ account: MediaServerAccountRow) {
+    let server = account.server
+    switch account.kind {
     case .jellyfin:
       jellyfinService.deleteConnection(id: server.id)
     case .audiobookshelf:

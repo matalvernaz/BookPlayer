@@ -35,7 +35,6 @@ private struct SoundBoothLibraryRoot: View {
 
   @EnvironmentObject private var theme: ThemeViewModel
   @Environment(\.dismiss) private var dismiss
-  @Environment(\.closeMediaServers) private var closeMediaServers
 
   @State private var showConnectionForm = false
   @State private var showAccountDetails = false
@@ -63,29 +62,19 @@ private struct SoundBoothLibraryRoot: View {
         .navigationTitle(connectionService.connection?.serverName ?? "SoundBooth")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-          ToolbarItem(placement: .cancellationAction) {
-            Menu {
-              Button {
-                showAccountDetails = true
-              } label: {
-                Label("integration_connection_details_title".localized, systemImage: "person.crop.circle")
-              }
-              // Pull to refresh is hard to reach with VoiceOver; this is the same reload
-              Button {
-                Task { await libraryViewModel.loadLibrary() }
-              } label: {
-                Label("soundbooth_refresh_button".localized, systemImage: "arrow.clockwise")
-              }
-              Button {
-                closeMediaServers()
-              } label: {
-                Label("voiceover_close_button".localized, systemImage: "xmark")
-              }
+          IntegrationLibraryToolbar(
+            onBack: { dismiss() },
+            onConnectionDetails: { showAccountDetails = true },
+            tint: theme.linkColor
+          )
+          // Pull to refresh is hard to reach with VoiceOver; this is the same reload
+          ToolbarItem(placement: .topBarTrailing) {
+            Button {
+              Task { await libraryViewModel.loadLibrary() }
             } label: {
-              Image(systemName: "gearshape")
+              Label("soundbooth_refresh_button".localized, systemImage: "arrow.clockwise")
                 .foregroundStyle(theme.linkColor)
             }
-            .accessibilityLabel("settings_title".localized)
           }
         }
         .navigationDestination(for: SoundBoothNode.self) { node in

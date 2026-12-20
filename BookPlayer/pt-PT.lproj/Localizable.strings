@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "A biblioteca não aceita este livro de volta. Fica na sua estante até a biblioteca o remover.";
 "daisy_online_error_copy_not_removed" = "Não foi possível eliminar a cópia na sua biblioteca, por isso não foi devolvido. Tente novamente.";
 "daisy_online_read_by" = "Lido por %@";
+"library_sort_display_title" = "Ordenar e apresentar";
+"back_button" = "Voltar";
+"integration_switch_library_button" = "Mudar de biblioteca";
+"integration_no_servers_message" = "Ainda não há nada ligado. Use Adicionar servidor para ligar um servidor de multimédia ou uma biblioteca.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Livros do seu servidor Jellyfin";
+"integration_audiobookshelf_summary" = "Livros do seu servidor Audiobookshelf";
+"integration_hummingbird_summary" = "Bibliotecas como a NNELS, através de um servidor Hummingbird";
+"integration_soundbooth_summary" = "Audiodramas e audiolivros que tem no SoundBooth";
+"integration_daisy_online_summary" = "Requisite livros à CELA ou a outra biblioteca";

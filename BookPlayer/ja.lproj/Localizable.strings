@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "この本は図書館に返却できません。図書館が削除するまで本棚に残ります。";
 "daisy_online_error_copy_not_removed" = "ライブラリにあるコピーを削除できなかったため、返却されませんでした。もう一度お試しください。";
 "daisy_online_read_by" = "朗読: %@";
+"library_sort_display_title" = "並べ替えと表示";
+"back_button" = "戻る";
+"integration_switch_library_button" = "ライブラリを切り替える";
+"integration_no_servers_message" = "まだ何も接続されていません。「サーバーを追加」でメディアサーバーまたは図書館に接続できます。";
+"integration_account_detail_format" = "%1$@、%2$@";
+"integration_jellyfin_summary" = "Jellyfinサーバーの本";
+"integration_audiobookshelf_summary" = "Audiobookshelfサーバーの本";
+"integration_hummingbird_summary" = "Hummingbirdサーバー経由のNNELSなどの図書館";
+"integration_soundbooth_summary" = "SoundBoothで所有しているオーディオドラマとオーディオブック";
+"integration_daisy_online_summary" = "CELAやほかの図書館から本を借りる";

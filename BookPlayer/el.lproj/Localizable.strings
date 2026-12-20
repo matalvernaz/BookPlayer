@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "Η βιβλιοθήκη δεν δέχεται πίσω αυτό το βιβλίο. Μένει στο ράφι σας μέχρι να το αφαιρέσει η βιβλιοθήκη.";
 "daisy_online_error_copy_not_removed" = "Το αντίγραφό του στη βιβλιοθήκη σας δεν μπόρεσε να διαγραφεί, γι' αυτό δεν επιστράφηκε. Δοκιμάστε ξανά.";
 "daisy_online_read_by" = "Αφήγηση: %@";
+"library_sort_display_title" = "Ταξινόμηση και προβολή";
+"back_button" = "Πίσω";
+"integration_switch_library_button" = "Αλλαγή βιβλιοθήκης";
+"integration_no_servers_message" = "Τίποτα συνδεδεμένο ακόμα. Χρησιμοποιήστε την «Προσθήκη διακομιστή» για να συνδέσετε έναν διακομιστή πολυμέσων ή μια βιβλιοθήκη.";
+"integration_account_detail_format" = "%1$@, %2$@";
+"integration_jellyfin_summary" = "Βιβλία από τον διακομιστή σας Jellyfin";
+"integration_audiobookshelf_summary" = "Βιβλία από τον διακομιστή σας Audiobookshelf";
+"integration_hummingbird_summary" = "Βιβλιοθήκες όπως η NNELS, μέσω διακομιστή Hummingbird";
+"integration_soundbooth_summary" = "Ηχητικά δράματα και ηχητικά βιβλία που έχετε στο SoundBooth";
+"integration_daisy_online_summary" = "Δανειστείτε βιβλία από τη CELA ή άλλη βιβλιοθήκη";

@@ -344,6 +344,8 @@ private struct AudiobookShelfTabRoot: View {
   @StateObject var viewModel: AudiobookShelfLibraryViewModel
   @State private var isEditing = false
   @State private var showConnectionDetails = false
+  /// Closes the library's sheet, back to the Media Servers list it was opened from
+  @Environment(\.dismiss) private var dismiss
 
   @EnvironmentObject private var theme: ThemeViewModel
 
@@ -417,35 +419,12 @@ private struct AudiobookShelfTabRoot: View {
           }
         }
         .toolbar {
-          ToolbarItem(placement: .cancellationAction) {
-            Menu {
-              Button {
-                showConnectionDetails = true
-              } label: {
-                Label("integration_connection_details_title".localized, systemImage: "server.rack")
-              }
-              Button {
-                onDismiss()
-              } label: {
-                Label("voiceover_close_button", systemImage: "xmark")
-              }
-            } label: {
-              Image(systemName: "gearshape")
-                .foregroundStyle(theme.linkColor)
-            }
-            .accessibilityLabel("settings_title")
-          }
-          if let onSwitchLibrary {
-            ToolbarItem(placement: .topBarTrailing) {
-              Button {
-                onSwitchLibrary()
-              } label: {
-                Image(systemName: "building.columns")
-                  .foregroundStyle(theme.linkColor)
-              }
-              .accessibilityLabel("Switch Library")
-            }
-          }
+          IntegrationLibraryToolbar(
+            onBack: { dismiss() },
+            onConnectionDetails: { showConnectionDetails = true },
+            onSwitchLibrary: onSwitchLibrary,
+            tint: theme.linkColor
+          )
         }
     }
     .environment(\.tabEditing, $isEditing)

@@ -766,3 +766,13 @@
 "daisy_online_error_kept" = "图书馆不接收这本书的归还。在图书馆将其移除之前，它会一直留在你的书架上。";
 "daisy_online_error_copy_not_removed" = "它在你资料库中的副本无法删除，所以没有归还。请重试。";
 "daisy_online_read_by" = "朗读：%@";
+"library_sort_display_title" = "排序和显示";
+"back_button" = "返回";
+"integration_switch_library_button" = "切换媒体库";
+"integration_no_servers_message" = "尚未连接任何内容。使用“添加服务器”连接媒体服务器或图书馆。";
+"integration_account_detail_format" = "%1$@，%2$@";
+"integration_jellyfin_summary" = "来自你的 Jellyfin 服务器的图书";
+"integration_audiobookshelf_summary" = "来自你的 Audiobookshelf 服务器的图书";
+"integration_hummingbird_summary" = "通过 Hummingbird 服务器访问 NNELS 等图书馆";
+"integration_soundbooth_summary" = "你在 SoundBooth 拥有的广播剧和有声书";
+"integration_daisy_online_summary" = "从 CELA 或其他图书馆借书";
