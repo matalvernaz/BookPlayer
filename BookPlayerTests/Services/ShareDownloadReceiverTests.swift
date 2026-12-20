@@ -25,52 +25,6 @@ final class ShareDownloadCallbackLog: @unchecked Sendable {
   }
 }
 
-/// Answers the share downloads' requests in tests, by URL
-final class ShareDownloadURLProtocolStub: URLProtocol {
-  enum Reply {
-    case answer(status: Int, headers: [String: String], body: Data)
-    case fail(URLError)
-    /// Never answers, so the test can cancel the task
-    case hold
-  }
-
-  private static let lock = NSLock()
-  nonisolated(unsafe) private static var replies = [String: Reply]()
-
-  static func reset() {
-    lock.withLock { replies = [:] }
-  }
-
-  static func reply(_ url: String, _ reply: Reply) {
-    lock.withLock { replies[url] = reply }
-  }
-
-  override class func canInit(with request: URLRequest) -> Bool { true }
-  override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
-
-  override func startLoading() {
-    let reply = Self.lock.withLock { Self.replies[request.url?.absoluteString ?? ""] }
-    guard let url = request.url, let reply else {
-      client?.urlProtocol(self, didFailWithError: URLError(.cannotFindHost))
-      return
-    }
-
-    switch reply {
-    case .answer(let status, let headers, let body):
-      let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers)!
-      client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-      client?.urlProtocol(self, didLoad: body)
-      client?.urlProtocolDidFinishLoading(self)
-    case .fail(let error):
-      client?.urlProtocol(self, didFailWithError: error)
-    case .hold:
-      break
-    }
-  }
-
-  override func stopLoading() {}
-}
-
 /// The delegate both processes give a share's session (fork), driven by a real session: downloads land or
 /// become failures, and a task is marked done only after that
 final class ShareDownloadReceiverTests: XCTestCase {
@@ -86,11 +40,11 @@ final class ShareDownloadReceiverTests: XCTestCase {
     sharedFolder = root.appendingPathComponent("Shared", isDirectory: true)
     failures = ShareImportFailureStore(folder: root.appendingPathComponent("failures", isDirectory: true))
     registry = ShareDownloadSessionRegistry(folder: root.appendingPathComponent("sessions", isDirectory: true))
-    ShareDownloadURLProtocolStub.reset()
+    URLProtocolStub.reset()
   }
 
   override func tearDown() {
-    ShareDownloadURLProtocolStub.reset()
+    URLProtocolStub.reset()
     try? FileManager.default.removeItem(at: root)
     super.tearDown()
   }
@@ -119,7 +73,7 @@ final class ShareDownloadReceiverTests: XCTestCase {
       }
     )
     let configuration = URLSessionConfiguration.ephemeral
-    configuration.protocolClasses = [ShareDownloadURLProtocolStub.self]
+    configuration.protocolClasses = [URLProtocolStub.self]
     let session = URLSession(configuration: configuration, delegate: receiver, delegateQueue: BPURLSession.serialDelegateQueue())
     let tasks = links.map { session.downloadTask(with: URL(string: $0)!) }
     try registry.record(
@@ -137,7 +91,7 @@ final class ShareDownloadReceiverTests: XCTestCase {
   }
 
   func testAnAudioDownloadLandsUnderTheServersName() async throws {
-    ShareDownloadURLProtocolStub.reply(
+    URLProtocolStub.reply(
       "https://example.com/get.mp3",
       .answer(
         status: 200,
@@ -157,7 +111,7 @@ final class ShareDownloadReceiverTests: XCTestCase {
   }
 
   func testAnErrorStatusIsAFailureAndLandsNothing() async throws {
-    ShareDownloadURLProtocolStub.reply(
+    URLProtocolStub.reply(
       "https://example.com/Dune.m4b",
       .answer(status: 404, headers: ["Content-Type": "audio/mp4"], body: Data("Not Found".utf8))
     )
@@ -173,7 +127,7 @@ final class ShareDownloadReceiverTests: XCTestCase {
   }
 
   func testAWebPageIsAFailure() async throws {
-    ShareDownloadURLProtocolStub.reply(
+    URLProtocolStub.reply(
       "https://example.com/Dune.mp3",
       .answer(status: 200, headers: ["Content-Type": "text/html"], body: Data("<html>Sign in</html>".utf8))
     )
@@ -186,7 +140,7 @@ final class ShareDownloadReceiverTests: XCTestCase {
 
   /// July only logged these: a share that never downloaded said nothing
   func testADownloadThatNeverArrivesIsAFailure() async throws {
-    ShareDownloadURLProtocolStub.reply("https://example.com/Dune.mp3", .fail(URLError(.notConnectedToInternet)))
+    URLProtocolStub.reply("https://example.com/Dune.mp3", .fail(URLError(.notConnectedToInternet)))
 
     try await download(["https://example.com/Dune.mp3"])
 
@@ -200,7 +154,7 @@ final class ShareDownloadReceiverTests: XCTestCase {
 
   /// Nothing in BookPlayer cancels a share's download, so a cancellation is reported like any failure
   func testACancelledDownloadIsReported() async throws {
-    ShareDownloadURLProtocolStub.reply("https://example.com/Dune.mp3", .hold)
+    URLProtocolStub.reply("https://example.com/Dune.mp3", .hold)
 
     try await download(["https://example.com/Dune.mp3"], cancelling: true)
 
@@ -213,23 +167,26 @@ final class ShareDownloadReceiverTests: XCTestCase {
 
   /// One share, two links: the session is done only once both are handled
   func testEveryTaskOfAShareIsHandledBeforeItsDone() async throws {
-    ShareDownloadURLProtocolStub.reply(
+    URLProtocolStub.reply(
       "https://example.com/One.mp3",
       .answer(status: 200, headers: ["Content-Type": "audio/mpeg"], body: Data("one".utf8))
     )
-    ShareDownloadURLProtocolStub.reply(
+    URLProtocolStub.reply(
       "https://example.com/Two.mp3",
       .answer(status: 500, headers: [:], body: Data())
     )
     let failures = self.failures!
     let sharedFolder = self.sharedFolder!
+    let registry = self.registry!
+    let identifier = self.identifier
 
     try await download(["https://example.com/One.mp3", "https://example.com/Two.mp3"]) {
       XCTAssertTrue(FileManager.default.fileExists(atPath: sharedFolder.appendingPathComponent("One.mp3").path))
       XCTAssertEqual(failures.pending().map(\.reason), [.httpStatus(code: 500)])
+      // Checked here: once the helper invalidates the session, the registry forgets it, and that can
+      // come before a check after the helper returns
+      XCTAssertTrue(registry.isComplete(identifier))
     }
-
-    XCTAssertTrue(registry.isComplete(identifier))
   }
 
   func testFinishedEventsAndTheEndOfTheSessionAreReported() throws {

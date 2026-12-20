@@ -417,7 +417,8 @@ isn't flagged finished on the server (upstream doesn't for streamed books
 either; the last position, about 100 %, still goes).
 
 Hummingbird isn't an upstream provider, so it keeps a fork path, July's on
-the 6.0 base. `HummingbirdProgressReporter` (owned by `MainCoordinator`)
+the 6.0 base. `HummingbirdProgressReporter` (in `HummingbirdBackgroundWork`, which
+`MainCoordinator` keeps with the loan returns, expiry scan and bookmark pull)
 posts a bookmark `{currentTime, duration, progress, isFinished}` to
 `POST /protocols/hummingbird/v1/bookshelf/bookmark/{node_id}` on the
 connection the book's provenance names (`reportBookmark`, failing closed
@@ -638,8 +639,8 @@ TOAL. A file that read an author or title before reads the same one.
 DAISY 2.02 and DAISY 3 audio books (what CELA, NNELS and other libraries for
 print-disabled readers lend) import as bound books and play with heading and
 page navigation. Plan and decisions: `~/scratch/bookplayer-daisy/PLAN.md` on
-the homelab. A DAISY Online (DODP) client for CELA is the next step, see
-`dodp-direction.md`.
+the homelab. Books from a DAISY Online library come in the same way, see the
+next section.
 
 - Parsing (`BookPlayer/DAISY/`, app target only): `DAISYPackageLocator` finds
   books in an unpacked folder (`ncc.html`, or an OPF with an NCX), and
@@ -656,8 +657,11 @@ the homelab. A DAISY Online (DODP) client for CELA is the next step, see
   library's insert (`LibraryService+DAISY.applyDAISYLanding`) binds it,
   titles each file by the heading it starts with ("Part 2, continued" for one
   that starts mid-section, the book's title for one before the first heading,
-  unless the file's own tags gave it a title) and ranks the files in reading
-  order; the journal is marked complete after the save.
+  unless the file's own tags gave it a title), credits each file whose tags
+  name no artist to the book's authors (`dc:creator`, or the NCX
+  `docAuthor`; the player shows the first file's author for the whole book,
+  so without this a CELA book said "Unknown author") and ranks the files in
+  reading order; the journal is marked complete after the save.
 - The source: the journal names the app's own source zip or folder (and the
   book's folder inside it) before the move. The import removes the source
   once every book in it is in and nothing else of it is still to come:
@@ -704,6 +708,98 @@ the homelab. A DAISY Online (DODP) client for CELA is the next step, see
 - Not yet: the watch (plays by chapters), the iPhone Duo list panel (shows
   chapters, not Contents), skipping skippable passages, Hummingbird downloads
   keeping navigation.
+
+## DAISY Online libraries: CELA (December 2026)
+
+A DAISY Online (DODP 1.0) client, so a reader borrows and downloads books
+from CELA's Direct to Player service, or any other library that speaks the
+protocol, inside the app. A downloaded book is a plain local DAISY book (the
+section above); nothing ties it back to the library afterwards.
+
+- Protocol (`BookPlayer/DODP/`, app target): `DODPClient` is an actor, one per
+  account. A session (logOn, getServiceAttributes, setReadingSystemAttributes)
+  starts on the first call and again, once, when the service says it's gone;
+  a service error is asked again once after `serverErrorRetryDelay`. Requests
+  are SOAP over an ephemeral, cookieless session (`DODPSessionTransport`);
+  `DODPCookieJar` keeps the session cookie and gives it only to the service's
+  exact origin. Answers are read forgivingly by local name
+  (`DODPXMLReader`, `DODPResponseReader`). CELA's real answers of 2026-12-19
+  are fixtures (`DODPCELAFixtures`) with tests of their own.
+- Accounts (`Shared/DAISYOnline/`): `DAISYOnlineConnectionData` in the
+  Keychain (`.daisyOnlineConnection`) through `IntegrationConnectionStore`,
+  wrapped by `DAISYOnlineAccounts`. The password is kept: a library ends
+  sessions when it likes and the next logOn needs it.
+- `DAISYOnlineService` (app target, built by `MainCoordinator`, environment
+  `daisyOnlineService`) saves an account only once its library took the name
+  and password, keeps one client per account, and retires the old client when
+  an account signs in again or is removed (`DODPClient.retire`: the session
+  ends, no call starts another or uses the session it keeps while its logOff
+  is out, and an answer that lands after it is dropped with its cookie,
+  so a download still holding it stops quietly instead of signing in with the
+  old password). The library screen is keyed by its client
+  (`DODPClient.instanceID`), not the account: signing in again keeps the
+  account's id, and the bookshelf must not keep the retired client. Libraries offered by name are
+  `DAISYOnlineLibrary.known` (CELA); any other is an https address.
+- Screens (`BookPlayer/DAISYOnline/`): a fifth section of Media Servers
+  ("DAISY Online", `IntegrationKind.daisyOnline`). The bookshelf is the
+  "issued" list then the "new" one (books lent but not issued yet; CELA puts a
+  book borrowed from a search there while it gets it ready). Find Books
+  follows the library's own questions (`DAISYOnlineQuestionsViewModel`: a
+  lone one-choice menu answers on the pick). A search result offers Borrow
+  (issueContent); CELA answers a borrow with a fault whose words say the book
+  is being processed, so a library's fault words are shown as its answer
+  (`DAISYOnlineErrorMessage`), never as a crash or a bare error. Only a book
+  on the bookshelf downloads. A downloaded book stays on the bookshelf, as in
+  EasyReader, until it's returned (CELA's EasyReader guide: deleting a book
+  there is "Return book", and a return clears it on every device). There is
+  no Return yet; a Return button on the book screen is next (Matt,
+  2026-12-20).
+- Downloads (`DAISYOnlineDownloads`, environment `daisyOnlineDownloads`,
+  lives as long as the app): every book is issued before its files are asked
+  for, on the bookshelf already or not; a service must answer true for a book
+  it has issued (DODP 1.0, 5.1.4). CELA drops a lent book's files some hours
+  after the borrow (getContentResources answers invalidOperation, "Resource
+  for '<id>' is not found", the book still on the bookshelf) and builds them
+  again after an issue, in the background: the issue says true and the files
+  come some minutes later, and an issue asked while it builds may take 31 s to
+  say false (all seen 2026-12-20, with the probe as well as the app). So
+  `DAISYOnlineBookDownload.readyFiles` treats a bookshelf book it won't issue,
+  and files it says aren't there, as not ready yet: the phase becomes
+  `.waitingForLibrary` ("The library is getting this book ready", Cancel
+  offered) and it asks again every `notReadyPause` (30 s) up to
+  `notReadyAsks` (10) times, issuing again only while the issue was refused
+  (the files came 72 s after one issue with nothing asked between), then
+  tells the reader to try again later
+  (`daisy_online_error_not_ready`). A "new" book that's refused wasn't lent,
+  and says so at once. Then `DAISYOnlineDownloadPlan` refuses a protected book, a text-only one, a file
+  whose place isn't a safe path in the book (`DODPLocalPath`), one over plain
+  http (a KADOS file address can carry the reader's name and password), and
+  two files in one place or a file where another's folder goes. Files go to
+  `Caches/DAISYOnline/<account/book>/<title>/`, each staged first in
+  `<account/book>/.staging/` (outside the book, so no name in it can meet a
+  staging one) and kept only at the size the library gave, so a download
+  started again keeps what it has. The finished folder goes to
+  `ImportOperation` with the holding folder as its owned root, and the DAISY
+  import lands it; a cancel that arrives as the last file lands hands nothing
+  over. The book screen says "Downloaded. Adding it to your library." while
+  the import runs and "Added to your library." only once it ended with nothing
+  failed (`ImportOutcome`, a dependency on the operation, since the library
+  owns its completion block). One that didn't bring the book in (the library
+  shows why in its own alert) offers Download again; the import has removed
+  the files either way. A
+  redirect drops the library's cookie and must stay https. `BackgroundKeepAlive`
+  holds a background task for the run. VoiceOver hears each stage once
+  (`DAISYOnlineBookViewModel.announcement`).
+- Logs: every DAISY Online error is logged through `DODPLogDescription`, kind,
+  operation and code only. Never a library's fault words (they can quote
+  anything) and never an address; the file fetcher passes on a URLError's code
+  alone, since the error keeps the address it failed on. A successful sign-in
+  logs "session started" and nothing of the library's answers. A request
+  describes itself by operation only (a list request adds its range): a
+  book's or list's id says what the reader borrows and looks for.
+- Not yet: `BGContinuedProcessingTask` for a download left running in the
+  background, a label's `xml:lang` passed to VoiceOver, a library's audio
+  labels, and books on the watch.
 
 ## Session-expired vs sign-in 401
 

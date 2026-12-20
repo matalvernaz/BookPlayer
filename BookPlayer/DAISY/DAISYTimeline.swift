@@ -28,13 +28,6 @@ struct DAISYTimeline {
     var skippableGroup: Int?
   }
 
-  /// Audio the clips skip over, longer than this, plays anyway when the files play straight through, so
-  /// it's reported. Shorter skips are trimmed breaths and pauses.
-  static let gapThreshold: TimeInterval = 1.0
-  /// A clip that starts this much before the previous one in its file ended goes back in the file. Small
-  /// overlaps are rounding in the clip times.
-  static let backwardThreshold: TimeInterval = 0.5
-
   private(set) var clips: [Clip] = []
   private(set) var warnings: [String] = []
   /// The SMIL files in reading order
@@ -314,82 +307,6 @@ struct DAISYTimeline {
       currentGroup = group
     }
     return passages
-  }
-
-  /// Where file-by-file playback will differ from the clips. Each file is checked on its own:
-  /// - audio no clip plays (at its start, between clips, at its end) will be heard anyway: a gap
-  /// - clips that go back in a file to audio not heard yet will be heard in file order instead: reordered.
-  ///   That's the usual footnote: the book plays the note at its reference, but it was recorded after the
-  ///   paragraph, so file by file it comes at the paragraph's end. Every bit is still heard once.
-  /// - clips that go back to audio already heard won't be heard twice: repeated
-  /// - a file the clips leave and come back to plays its later part early: revisited
-  func compatibilityIssues(audioDuration: (String) -> TimeInterval? = { _ in nil }) -> [DAISYNavigation.CompatibilityIssue] {
-    var issues: [DAISYNavigation.CompatibilityIssue] = []
-
-    // Files the clips come back to after playing other files
-    var filesPlayed = Set<String>()
-    var previousFile: String?
-    for clip in clips {
-      if clip.file != previousFile {
-        if filesPlayed.contains(clip.file) {
-          issues.append(.init(kind: .fileRevisited, file: clip.file, offset: clip.begin, amount: nil))
-        }
-        filesPlayed.insert(clip.file)
-        previousFile = clip.file
-      }
-    }
-
-    for file in audioFilesInReadingOrder {
-      let fileClips = clips.filter { $0.file == file }
-      issues += orderIssues(in: fileClips, file: file)
-      issues += gaps(in: fileClips, file: file, duration: audioDuration(file))
-    }
-    return issues
-  }
-
-  /// Going back in a file: to audio not heard yet (reordered) or to audio already heard (repeated)
-  private func orderIssues(in fileClips: [Clip], file: String) -> [DAISYNavigation.CompatibilityIssue] {
-    var issues: [DAISYNavigation.CompatibilityIssue] = []
-    var heard: [(begin: TimeInterval, end: TimeInterval)] = []
-    var previousEnd: TimeInterval?
-
-    for clip in fileClips {
-      let end = clip.end ?? clip.begin
-      if let previousEnd, clip.begin < previousEnd - DAISYTimeline.backwardThreshold {
-        // How much of this clip was heard already
-        let alreadyHeard = heard.reduce(0) { total, interval in
-          total + max(0, min(end, interval.end) - max(clip.begin, interval.begin))
-        }
-        if alreadyHeard > DAISYTimeline.backwardThreshold {
-          issues.append(.init(kind: .repeated, file: file, offset: clip.begin, amount: alreadyHeard))
-        } else {
-          issues.append(.init(kind: .reordered, file: file, offset: clip.begin, amount: end - clip.begin))
-        }
-      }
-      heard.append((clip.begin, end))
-      previousEnd = end
-    }
-    return issues
-  }
-
-  /// Stretches of a file no clip covers, longer than the gap threshold
-  private func gaps(in fileClips: [Clip], file: String, duration: TimeInterval?) -> [DAISYNavigation.CompatibilityIssue] {
-    var issues: [DAISYNavigation.CompatibilityIssue] = []
-    let intervals = fileClips.map { (begin: $0.begin, end: $0.end ?? $0.begin) }.sorted { $0.begin < $1.begin }
-    var coveredTo: TimeInterval = 0
-
-    for interval in intervals {
-      if interval.begin - coveredTo > DAISYTimeline.gapThreshold {
-        issues.append(.init(kind: .gap, file: file, offset: coveredTo, amount: interval.begin - coveredTo))
-      }
-      coveredTo = max(coveredTo, interval.end)
-    }
-    // A clip without an end ran to the end of the file (that's how its end was filled when unknown)
-    let lastClipIsOpen = fileClips.contains { $0.end == nil }
-    if let duration, !lastClipIsOpen, duration - coveredTo > DAISYTimeline.gapThreshold {
-      issues.append(.init(kind: .gap, file: file, offset: coveredTo, amount: duration - coveredTo))
-    }
-    return issues
   }
 
   /// A clip's start as a navigation position (file paths are still the book's own here)

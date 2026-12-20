@@ -147,62 +147,6 @@ final class LoopbackHTTPServer: @unchecked Sendable {
   }
 }
 
-/// Canned answers for `SoundBoothHTTPClient`'s session, set on its configuration (never registered
-/// globally). A redirect is reported the way the loading system reports one, so following it is the
-/// session's own decision: a followed redirect asks for its `Location`, which shows in `loadedURLs`.
-final class SoundBoothURLProtocolStub: URLProtocol {
-  struct Reply {
-    var status: Int
-    var headers: [String: String] = [:]
-    var body = Data()
-  }
-
-  private static let lock = NSLock()
-  nonisolated(unsafe) private static var replies = [String: Reply]()
-  nonisolated(unsafe) private static var loaded = [URLRequest]()
-
-  static func reset() {
-    lock.withLock {
-      replies = [:]
-      loaded = []
-    }
-  }
-
-  static func answer(_ url: String, _ reply: Reply) {
-    lock.withLock { replies[url] = reply }
-  }
-
-  static var loadedRequests: [URLRequest] { lock.withLock { loaded } }
-  static var loadedURLs: [String] { loadedRequests.map { $0.url?.absoluteString ?? "" } }
-
-  override class func canInit(with request: URLRequest) -> Bool { true }
-  override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
-
-  override func startLoading() {
-    let reply: Reply? = Self.lock.withLock {
-      Self.loaded.append(request)
-      return Self.replies[request.url?.absoluteString ?? ""]
-    }
-    guard let url = request.url, let reply else {
-      client?.urlProtocol(self, didFailWithError: URLError(.cannotFindHost))
-      return
-    }
-    let response = HTTPURLResponse(url: url, statusCode: reply.status, httpVersion: "HTTP/1.1", headerFields: reply.headers)!
-    if (300...399).contains(reply.status),
-      let location = reply.headers["Location"],
-      let target = URL(string: location, relativeTo: url)?.absoluteURL
-    {
-      // Refused by the session's delegate, the redirect itself is the answer; followed, the target loads
-      client?.urlProtocol(self, wasRedirectedTo: URLRequest(url: target), redirectResponse: response)
-    }
-    client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-    client?.urlProtocol(self, didLoad: reply.body)
-    client?.urlProtocolDidFinishLoading(self)
-  }
-
-  override func stopLoading() {}
-}
-
 /// The SoundBooth transport: no cookies either way, and `resources/play` read for where it redirects
 /// without fetching the audio there
 final class SoundBoothHTTPClientTests: XCTestCase {
@@ -211,18 +155,18 @@ final class SoundBoothHTTPClientTests: XCTestCase {
 
   override func setUp() {
     super.setUp()
-    SoundBoothURLProtocolStub.reset()
+    URLProtocolStub.reset()
     // Wherever a followed redirect would land: audio
-    SoundBoothURLProtocolStub.answer(audio, .init(status: 200, body: Data("ID3 audio".utf8)))
+    URLProtocolStub.reply(audio, .answer(status: 200, body: Data("ID3 audio".utf8)))
   }
 
   override func tearDown() {
-    SoundBoothURLProtocolStub.reset()
+    URLProtocolStub.reset()
     super.tearDown()
   }
 
   private func makeClient(_ configuration: URLSessionConfiguration = .ephemeral) -> SoundBoothHTTPClient {
-    configuration.protocolClasses = [SoundBoothURLProtocolStub.self]
+    configuration.protocolClasses = [URLProtocolStub.self]
     return SoundBoothHTTPClient(configuration: configuration, timeout: 5)
   }
 
@@ -267,7 +211,7 @@ final class SoundBoothHTTPClientTests: XCTestCase {
   /// Statuses are the API client's to judge: an error status comes back with its body
   func testAnErrorStatusComesBackWithItsBody() async throws {
     let url = "https://api.soundbooththeater.com/functions/u/series/list"
-    SoundBoothURLProtocolStub.answer(url, .init(status: 500, body: Data("oops".utf8)))
+    URLProtocolStub.reply(url, .answer(status: 500, body: Data("oops".utf8)))
 
     let (data, response) = try await makeClient().data(for: request(url))
 
@@ -280,16 +224,16 @@ final class SoundBoothHTTPClientTests: XCTestCase {
   /// The audio's URL is where `resources/play` redirects. The redirect isn't followed: following it
   /// would download the whole chapter just to learn its address
   func testTheRedirectIsReadNotFollowed() async throws {
-    SoundBoothURLProtocolStub.answer(play, .init(status: 302, headers: ["Location": audio]))
+    URLProtocolStub.reply(play, .answer(status: 302, headers: ["Location": audio]))
 
     let location = try await makeClient().redirectLocation(for: request(play))
 
     XCTAssertEqual(location.absoluteString, audio)
-    XCTAssertEqual(SoundBoothURLProtocolStub.loadedURLs, [play])
+    XCTAssertEqual(URLProtocolStub.loadedURLs, [play])
   }
 
   func testARelativeLocationIsResolvedAgainstTheRequest() async throws {
-    SoundBoothURLProtocolStub.answer(play, .init(status: 307, headers: ["Location": "/media/r1.mp3"]))
+    URLProtocolStub.reply(play, .answer(status: 307, headers: ["Location": "/media/r1.mp3"]))
 
     let location = try await makeClient().redirectLocation(for: request(play))
 
@@ -298,7 +242,7 @@ final class SoundBoothHTTPClientTests: XCTestCase {
 
   func testEveryRedirectStatusIsRead() async throws {
     for status in [301, 302, 303, 307, 308] {
-      SoundBoothURLProtocolStub.answer(play, .init(status: status, headers: ["Location": audio]))
+      URLProtocolStub.reply(play, .answer(status: status, headers: ["Location": audio]))
 
       let location = try await makeClient().redirectLocation(for: request(play))
 
@@ -309,7 +253,7 @@ final class SoundBoothHTTPClientTests: XCTestCase {
   /// A rejected session is a session to renew, not a missing redirect
   func testARejectedSessionIsAnInvalidSession() async {
     for status in [401, 403] {
-      SoundBoothURLProtocolStub.answer(play, .init(status: status))
+      URLProtocolStub.reply(play, .answer(status: status))
 
       await assertRedirectThrows(.sessionInvalid, "\(status)")
     }
@@ -318,16 +262,16 @@ final class SoundBoothHTTPClientTests: XCTestCase {
   /// Anything but a redirect with somewhere to go means there's no audio URL: July saved CacheFly's
   /// HTML 404 page as the chapter's MP3
   func testAnythingButARedirectHasNoAudioURL() async {
-    SoundBoothURLProtocolStub.answer(play, .init(status: 200, body: Data("<html>".utf8)))
+    URLProtocolStub.reply(play, .answer(status: 200, body: Data("<html>".utf8)))
     await assertRedirectThrows(.noRedirect(status: 200), "200")
 
-    SoundBoothURLProtocolStub.answer(play, .init(status: 302))
+    URLProtocolStub.reply(play, .answer(status: 302))
     await assertRedirectThrows(.noRedirect(status: 302), "302 without a Location")
 
-    SoundBoothURLProtocolStub.answer(play, .init(status: 300, headers: ["Location": audio]))
+    URLProtocolStub.reply(play, .answer(status: 300, headers: ["Location": audio]))
     await assertRedirectThrows(.noRedirect(status: 300), "300 isn't a way to the audio")
 
-    SoundBoothURLProtocolStub.answer(play, .init(status: 404))
+    URLProtocolStub.reply(play, .answer(status: 404))
     await assertRedirectThrows(.noRedirect(status: 404), "404")
   }
 

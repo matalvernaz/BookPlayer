@@ -5,6 +5,15 @@ The long-term goal is for BookPlayer to be DODP-compliant enough to talk
 to ANY DODP / Kolibre-KADOS-compatible library (NNELS, CELA, Bookshare,
 Plextalk hardware library backends), not just self-hosted Hummingbird.
 
+## Where it stands (December 2026)
+
+The client exists: `BookPlayer/DODP/` (protocol) and `BookPlayer/DAISYOnline/`
+(accounts, screens, downloads), shown as "DAISY Online" in Media Servers and
+tested against CELA. See "DAISY Online libraries" in `architecture.md`. It is
+`IntegrationKind.daisyOnline`, not a `MediaServerKind`: a downloaded book is a
+plain local DAISY book, with no source record, progress push or loan expiry.
+Those would be the next pieces if a library needs them.
+
 ## Shape of the future code path
 
 A fourth `MediaServerKind` case `.dodp` alongside `.hummingbird`,

@@ -12,9 +12,10 @@ import Foundation
 /// audio files play in the book's reading order, which every saved time in it depends on, so that order is
 /// set when it lands and again whenever it's bound, and nothing sorts it.
 extension LibraryService {
-  /// Makes a DAISY book's folder a bound book with its files titled by the headings they start with and
-  /// in reading order. Done where a folder is inserted (an import, or a repair registering it) and by the
-  /// landing sweep. Safe to repeat. Doesn't save.
+  /// Makes a DAISY book's folder a bound book with its files titled by the headings they start with,
+  /// credited to the book's authors when their tags name nobody, and in reading order. Done where a
+  /// folder is inserted (an import, or a repair registering it) and by the landing sweep. Safe to repeat.
+  /// Doesn't save.
   /// - Returns: whether the folder is a DAISY book, bound now
   @MainActor
   @discardableResult
@@ -39,6 +40,9 @@ extension LibraryService {
       )
       if let title {
         book.title = title
+      }
+      if let author = Self.daisyFileAuthor(currentDetails: book.details, bookAuthors: navigation.authors) {
+        book.details = author
       }
     }
     Self.putInReadingOrder(books, navigation: navigation)
@@ -133,6 +137,21 @@ extension LibraryService {
       return nil
     }
     return bookTitle
+  }
+
+  /// The author a DAISY book's file gets: the book's own authors, for a file whose tags name nobody (the
+  /// import calls it "Unknown author", which the player then shows for the whole book). Nil keeps the one
+  /// it has, such as an artist from the file's tags.
+  static func daisyFileAuthor(currentDetails: String?, bookAuthors: [String]) -> String? {
+    let isUnnamed = currentDetails.map { $0.isEmpty || $0 == "voiceover_unknown_author".localized } ?? true
+    let author = bookAuthors
+      .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+      .filter { !$0.isEmpty }
+      .joined(separator: ", ")
+    guard isUnnamed, !author.isEmpty else {
+      return nil
+    }
+    return author
   }
 
   private static func fileName(of book: Book) -> String {

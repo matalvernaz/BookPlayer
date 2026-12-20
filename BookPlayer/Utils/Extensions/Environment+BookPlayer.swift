@@ -25,6 +25,9 @@ extension EnvironmentValues {
   @Entry var hummingbirdService: HummingbirdConnectionService = .init()
   /// SoundBooth (fork), read by `MediaServersView` the same way
   @Entry var soundboothService: SoundBoothConnectionService = .init()
+  /// DAISY Online libraries (fork): the accounts and their sessions, and the books downloading
+  @Entry var daisyOnlineService: DAISYOnlineService = .init()
+  @Entry var daisyOnlineDownloads: DAISYOnlineDownloads = .init()
   /// Which library items came from a media server (fork). Unlike the placeholders here, the default
   /// is the real store: a second instance would cache what it read and miss the other's writes.
   /// `MainCoordinator` injects the same one

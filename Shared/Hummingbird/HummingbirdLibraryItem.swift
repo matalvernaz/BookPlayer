@@ -76,7 +76,7 @@ extension HummingbirdLibraryItem {
 /// One file a book is made of, as DODP's `getContentResources` describes it and Hummingbird's
 /// `/resources` endpoint lists it. The list is in the zip's storage order, which the DAISY
 /// specifications don't make the reading order.
-public struct DODPResource: Codable, Hashable {
+public struct DODPResource: Codable, Hashable, Sendable {
   public let uri: String
   public let mimeType: String
   public let size: Int

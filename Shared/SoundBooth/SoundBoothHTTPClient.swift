@@ -26,12 +26,7 @@ public final class SoundBoothHTTPClient: IntegrationHTTPClient {
   /// - Parameter configuration: tests pass one carrying a stub `URLProtocol`. Copied, so the caller's
   ///   own configuration keeps its cookie settings
   public init(configuration: URLSessionConfiguration = .default, timeout: TimeInterval = 20) {
-    let configuration = configuration.copy() as! URLSessionConfiguration
-    configuration.timeoutIntervalForRequest = timeout
-    configuration.httpCookieStorage = nil
-    configuration.httpShouldSetCookies = false
-    configuration.httpCookieAcceptPolicy = .never
-    self.session = URLSession(configuration: configuration)
+    self.session = URLSession(configuration: CookielessSession.configuration(from: configuration, timeout: timeout))
   }
 
   public func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
@@ -46,7 +41,7 @@ public final class SoundBoothHTTPClient: IntegrationHTTPClient {
   /// `Location` answers; anything else throws, 401 and 403 as an invalid session and other
   /// statuses as `noRedirect`, so a caller never ends up downloading an error page.
   public func redirectLocation(for request: URLRequest) async throws -> URL {
-    let (_, response) = try await session.data(for: request, delegate: SoundBoothRedirectBlocker())
+    let (_, response) = try await session.data(for: request, delegate: RedirectBlocker.shared)
     guard let http = response as? HTTPURLResponse else {
       throw SoundBoothAPIError.decoding
     }
@@ -62,18 +57,5 @@ public final class SoundBoothHTTPClient: IntegrationHTTPClient {
       throw SoundBoothAPIError.noRedirect(status: http.statusCode)
     }
     return url
-  }
-}
-
-/// Declines every redirect, so `redirectLocation` reads the 3xx itself instead of downloading the
-/// audio it points at
-private final class SoundBoothRedirectBlocker: NSObject, URLSessionTaskDelegate {
-  func urlSession(
-    _ session: URLSession,
-    task: URLSessionTask,
-    willPerformHTTPRedirection response: HTTPURLResponse,
-    newRequest request: URLRequest
-  ) async -> URLRequest? {
-    nil
   }
 }

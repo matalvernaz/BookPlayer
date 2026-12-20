@@ -296,19 +296,9 @@ public class HummingbirdConnectionService: BPLogger {
       format: trailingNumbers[1],
       title: api.title,
       downloadURL: downloadURL,
-      dueDate: api.dueDate.flatMap(parseISO8601)
+      dueDate: api.dueDate.flatMap(ISO8601Date.date(from:))
     )
     return item.isAudioFormat ? item : nil
-  }
-
-  /// ISO-8601 with or without fractional seconds: Python's `isoformat()` gives either
-  nonisolated static func parseISO8601(_ raw: String) -> Date? {
-    let withFraction = ISO8601DateFormatter()
-    withFraction.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-    if let date = withFraction.date(from: raw) { return date }
-    let plain = ISO8601DateFormatter()
-    plain.formatOptions = [.withInternetDateTime]
-    return plain.date(from: raw)
   }
 
   // MARK: - Download

@@ -38,6 +38,9 @@ public enum KeychainKeys: String {
   /// Stores the SoundBooth connection information (SoundBoothConnectionData, fork). The July 2026
   /// builds used this same key
   case soundboothConnection = "soundbooth_connection"
+  /// Stores the DAISY Online accounts (DAISYOnlineConnectionData, fork): a library's service address,
+  /// the reader's name and password
+  case daisyOnlineConnection = "daisy_online_connection"
   /// Stores Hardcover API access token
   case hardcoverToken = "hardcover_token"
 }

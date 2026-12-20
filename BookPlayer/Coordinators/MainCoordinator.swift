@@ -34,6 +34,9 @@ class MainCoordinator: NSObject {
   let hummingbirdConnectionService: HummingbirdConnectionService
   /// SoundBooth (fork)
   let soundboothConnectionService: SoundBoothConnectionService
+  /// DAISY Online libraries such as CELA, and the books downloading from them (fork)
+  let daisyOnlineService: DAISYOnlineService
+  let daisyOnlineDownloads: DAISYOnlineDownloads
   let syncQueueService: SyncQueueService
   let hardcoverService: HardcoverService
   let preferencesService: PreferencesSyncService
@@ -45,14 +48,8 @@ class MainCoordinator: NSObject {
   private let boundBookCompleter: MediaServerBoundBookCompleter
   /// Finishes DAISY book imports an earlier session left half done (fork)
   private let daisyLandingCompleter: DAISYLandingCompleter
-  /// Returns a Hummingbird book when the user deletes it (fork)
-  private let hummingbirdLoanReturns: HummingbirdLoanReturns
-  /// Returns and deletes Hummingbird books whose loan ran out (fork)
-  private let hummingbirdLoanExpiryScanner: HummingbirdLoanExpiryScanner
-  /// Sends Hummingbird books' positions back to their servers (fork)
-  private let hummingbirdProgressReporter: HummingbirdProgressReporter
-  /// Starts unplayed Hummingbird books at their server bookmark (fork)
-  private let hummingbirdBookmarkPuller: HummingbirdBookmarkPuller
+  /// Hummingbird books' loans, positions and bookmarks (fork)
+  private let hummingbirdWork: HummingbirdBackgroundWork
 
   var playerState: PlayerState { AppServices.shared.playerState }
 
@@ -102,33 +99,24 @@ class MainCoordinator: NSObject {
     let hummingbirdService = HummingbirdConnectionService()
     hummingbirdService.setup()
     self.hummingbirdConnectionService = hummingbirdService
-    self.hummingbirdLoanReturns = HummingbirdLoanReturns(connectionService: hummingbirdService)
-    self.hummingbirdLoanExpiryScanner = HummingbirdLoanExpiryScanner(
+    self.hummingbirdWork = HummingbirdBackgroundWork(
       connectionService: hummingbirdService,
       sourceStore: sourceStore,
       libraryService: coreServices.libraryService,
       playerManager: coreServices.playerManager,
       syncService: coreServices.syncService
     )
-    self.hummingbirdProgressReporter = HummingbirdProgressReporter(
-      playerManager: coreServices.playerManager,
-      sourceStore: sourceStore
-    ) { [hummingbirdService] bookmark, bookId, connectionId in
-      try await hummingbirdService.reportBookmark(bookmark, bookId: bookId, connectionId: connectionId)
-    }
-    self.hummingbirdBookmarkPuller = HummingbirdBookmarkPuller(
-      sourceStore: sourceStore,
-      libraryService: coreServices.libraryService,
-      isLoadedInPlayer: { [playerManager = coreServices.playerManager] relativePath in
-        playerManager.currentItem?.relativePath == relativePath
-      }
-    ) { [hummingbirdService] bookId, connectionId in
-      try await hummingbirdService.fetchBookmark(bookId: bookId, connectionId: connectionId)
-    }
 
     let soundboothService = SoundBoothConnectionService()
     soundboothService.setup()
     self.soundboothConnectionService = soundboothService
+
+    let daisyOnlineService = DAISYOnlineService()
+    daisyOnlineService.setup()
+    self.daisyOnlineService = daisyOnlineService
+    let daisyOnlineDownloads = DAISYOnlineDownloads()
+    daisyOnlineDownloads.setup(importManager: importManager, libraryService: coreServices.libraryService)
+    self.daisyOnlineDownloads = daisyOnlineDownloads
 
     self.mediaServerSourceTracker = MediaServerSourceTracker(
       store: sourceStore,
@@ -194,10 +182,7 @@ class MainCoordinator: NSObject {
 
     accountService.loginIfUserExists(delegate: self)
 
-    // Loans that ran out while the app was closed; coming back to the foreground scans again
-    Task { await hummingbirdLoanExpiryScanner.scan() }
-    // Bookmarks saved elsewhere for Hummingbird books not played here yet
-    hummingbirdBookmarkPuller.startPull()
+    hummingbirdWork.start()
     // Downloads' server identities, for the progress push, now and whenever the connections change
     refreshProvenanceHosts()
     observeConnectionsForProvenanceHosts()
@@ -219,6 +204,8 @@ class MainCoordinator: NSObject {
       .environment(\.audiobookshelfService, audiobookshelfConnectionService)
       .environment(\.hummingbirdService, hummingbirdConnectionService)
       .environment(\.soundboothService, soundboothConnectionService)
+      .environment(\.daisyOnlineService, daisyOnlineService)
+      .environment(\.daisyOnlineDownloads, daisyOnlineDownloads)
       .environment(\.mediaServerSourceStore, mediaServerSourceStore)
       .environment(\.hardcoverService, hardcoverService)
       .environment(\.playerState, playerState)

@@ -221,9 +221,11 @@ public struct DAISYNavigation: Codable, Equatable, Sendable {
     self.warnings = warnings
   }
 
-  /// Whether playing file by file differs from the book's own timeline (shown as a lasting notice)
+  /// Whether playing file by file differs from the book's own timeline in a way a listener would notice
+  /// (shown as a lasting notice): a passage out of place, or one the book leaves out. A repeat alone
+  /// doesn't count: the files play it once and nothing else moves (CELA's books repeat their legal notice)
   public var hasReducedCompatibility: Bool {
-    !compatibilityIssues.isEmpty
+    compatibilityIssues.contains { $0.kind != .repeated }
   }
 
   /// The stored file names in reading order, which is the bound book's order

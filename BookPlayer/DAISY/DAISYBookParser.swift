@@ -76,7 +76,7 @@ enum DAISYBookParser {
       warnings.append("\(unplayedAudio.count) audio file(s) no clip uses, kept with the book's files but not played: \(unplayedAudio.map(folder.relative).joined(separator: ", "))")
     }
 
-    let issues = timeline.compatibilityIssues(audioDuration: audioDuration).map { issue in
+    let issues = DAISYCompatibilityCheck(timeline: timeline).issues(audioDuration: audioDuration).map { issue in
       DAISYNavigation.CompatibilityIssue(kind: issue.kind, file: folder.relative(issue.file), offset: issue.offset, amount: issue.amount)
     }
 

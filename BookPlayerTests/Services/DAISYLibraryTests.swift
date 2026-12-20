@@ -112,21 +112,20 @@ final class DAISYLibraryTests: XCTestCase {
     XCTAssertEqual(children(of: "Tiny").map(\.title), ["Tiny", "Chapter 1"])
   }
 
-  func testAFileTitleFromItsTagsIsKept() {
-    let headings = ["002 - z.mp3": "Chapter 1"]
-    func title(_ current: String?) -> String? {
-      LibraryService.daisyFileTitle(fileName: "001 - w.mp3", currentTitle: current, headingTitles: headings, bookTitle: "Tiny")
-    }
-
-    XCTAssertEqual(title("001 - w.mp3"), "Tiny")
-    XCTAssertEqual(title("001 - w"), "Tiny")
-    XCTAssertEqual(title(nil), "Tiny")
-    XCTAssertNil(title("Opening announcement"))
-    XCTAssertEqual(
-      LibraryService.daisyFileTitle(fileName: "002 - z.mp3", currentTitle: "Track 2", headingTitles: headings, bookTitle: "Tiny"),
-      "Chapter 1"
+  func testFilesWhoseTagsNameNobodyAreCreditedToTheBooksAuthors() async throws {
+    let book = DAISYFixtures.tinyBook(
+      ncc: """
+        <h1 id="h1"><a href="s.smil#p1">Chapter 1</a></h1>
+        """,
+      smil: ["s.smil": DAISYFixtures.par("p1", "z.mp3", "0", "30") + DAISYFixtures.par("p2", "y.mp3", "0", "40")],
+      audio: ["z.mp3", "y.mp3"],
+      head: "<meta name=\"dc:creator\" content=\"Bruce Coville\"/>"
     )
-    XCTAssertNil(LibraryService.daisyFileTitle(fileName: "001 - w.mp3", currentTitle: "001 - w.mp3", headingTitles: [:], bookTitle: nil))
+    let folder = try landedBook(book)
+
+    await sut.insertItems(from: [folder])
+
+    XCTAssertEqual(children(of: "Tiny").map(\.details), ["Bruce Coville", "Bruce Coville"])
   }
 
   func testFilesTakeTheBooksOrderNotTheirNamesAndUnlistedOnesFollow() async throws {

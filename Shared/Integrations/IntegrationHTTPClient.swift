@@ -46,7 +46,7 @@ public final class IntegrationURLSessionClient: IntegrationHTTPClient {
   }
 
   public func redirectLocation(for request: URLRequest) async throws -> URL {
-    let (data, response) = try await session.data(for: request, delegate: RedirectBlocker())
+    let (data, response) = try await session.data(for: request, delegate: RedirectBlocker.shared)
     guard let http = response as? HTTPURLResponse else {
       throw IntegrationError.unexpectedResponse(code: nil)
     }
@@ -67,16 +67,4 @@ public final class IntegrationURLSessionClient: IntegrationHTTPClient {
     return url
   }
 
-}
-
-/// Per-task delegate that declines redirects, so the caller can inspect the 3xx itself.
-private final class RedirectBlocker: NSObject, URLSessionTaskDelegate {
-  func urlSession(
-    _ session: URLSession,
-    task: URLSessionTask,
-    willPerformHTTPRedirection response: HTTPURLResponse,
-    newRequest request: URLRequest
-  ) async -> URLRequest? {
-    nil
-  }
 }

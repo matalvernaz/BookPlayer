@@ -38,30 +38,13 @@ final class HummingbirdHTTPStub: IntegrationHTTPClient, @unchecked Sendable {
   }
 }
 
-/// The clock the resource poll's budget runs on, moved forward by the poll's own waits
-final class HummingbirdPollClock: @unchecked Sendable {
-  private let lock = NSLock()
-  private var current = Date(timeIntervalSince1970: 1_800_000_000)
-  private var recordedWaits = [UInt64]()
-
-  var now: Date { lock.withLock { current } }
-  var waits: [UInt64] { lock.withLock { recordedWaits } }
-
-  func wait(_ nanoseconds: UInt64) {
-    lock.withLock {
-      recordedWaits.append(nanoseconds)
-      current = current.addingTimeInterval(Double(nanoseconds) / 1_000_000_000)
-    }
-  }
-}
-
 @MainActor
 final class HummingbirdConnectionServiceTests: XCTestCase {
   private var suiteName: String!
   private var defaults: UserDefaults!
   private var keychain: KeychainServiceMock!
   private var http: HummingbirdHTTPStub!
-  private var clock: HummingbirdPollClock!
+  private var clock: TestClock!
   private var service: HummingbirdConnectionService!
 
   private let home = HummingbirdConnectionData(
@@ -86,7 +69,7 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
     defaults = UserDefaults(suiteName: suiteName)
     keychain = KeychainServiceMock()
     http = HummingbirdHTTPStub()
-    clock = HummingbirdPollClock()
+    clock = TestClock()
   }
 
   override func tearDown() {
@@ -339,17 +322,6 @@ final class HummingbirdConnectionServiceTests: XCTestCase {
       URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
       [URLQueryItem(name: "username", value: "reader")]
     )
-  }
-
-  /// Python's `isoformat()` gives fractional seconds or none
-  func testDueDatesParseWithOrWithoutFractions() {
-    XCTAssertEqual(
-      HummingbirdConnectionService.parseISO8601("2026-11-01T00:00:00+00:00"),
-      Date(timeIntervalSince1970: 1_793_491_200)
-    )
-    let fractional = HummingbirdConnectionService.parseISO8601("2026-11-01T00:00:00.250000+00:00")
-    XCTAssertEqual(fractional?.timeIntervalSince1970 ?? 0, 1_793_491_200.25, accuracy: 0.001)
-    XCTAssertNil(HummingbirdConnectionService.parseISO8601("next tuesday"))
   }
 
   func testSearchGoesToTheActiveConnection() async throws {

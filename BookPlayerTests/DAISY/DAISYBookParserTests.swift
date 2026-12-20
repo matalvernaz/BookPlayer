@@ -11,35 +11,7 @@ import XCTest
 @testable import BookPlayerKit
 
 /// Reading whole DAISY books: navigation, reading order, timelines, refusals (fork)
-final class DAISYBookParserTests: XCTestCase {
-  private var folders: [URL] = []
-
-  override func tearDown() {
-    for folder in folders {
-      try? FileManager.default.removeItem(at: folder)
-    }
-    folders = []
-    super.tearDown()
-  }
-
-  private func index(_ files: [String: Any]) throws -> DAISYFileIndex {
-    let root = try DAISYFixtures.makeFolder(files)
-    folders.append(root)
-    return DAISYFileIndex(root: root)
-  }
-
-  private func parseOnlyBook(_ files: [String: Any], audioDuration: (String) -> TimeInterval? = { _ in nil }) throws -> DAISYParsedBook {
-    let fileIndex = try index(files)
-    let books = DAISYPackageLocator.locateBooks(in: fileIndex)
-    XCTAssertEqual(books.count, 1)
-    let book = try XCTUnwrap(books.first)
-    return try DAISYBookParser.parse(book, index: fileIndex, audioDuration: audioDuration)
-  }
-
-  private func position(_ file: String, _ offset: TimeInterval) -> DAISYNavigation.Position {
-    DAISYNavigation.Position(file: file, offset: offset)
-  }
-
+final class DAISYBookParserTests: DAISYParsingTestCase {
   // MARK: - DAISY 2.02
 
   func testMountainsHeadingsLevelsAndPositions() throws {
@@ -441,82 +413,6 @@ final class DAISYBookParserTests: XCTestCase {
     files["speechgen.ncx"] = "<ncx><navMap>\(points)</navMap></ncx>"
     let navigation = try parseOnlyBook(files).navigation
     XCTAssertEqual(navigation.headings.map(\.level), [1, 2, 3, 4, 5, 6, 6, 6])
-  }
-
-  // MARK: - Playing file by file
-
-  private func issues(_ clips: String, durations: [String: TimeInterval] = [:]) throws -> [DAISYNavigation.CompatibilityIssue] {
-    let files = DAISYFixtures.tinyBook(
-      ncc: "<h1><a href=\"s.smil\">One</a></h1>",
-      smil: ["s.smil": clips],
-      audio: ["a.mp3", "b.mp3"]
-    )
-    return try parseOnlyBook(files, audioDuration: { durations[$0] }).navigation.compatibilityIssues
-  }
-
-  func testTouchingClipsAndSmallPausesPlayStraightThrough() throws {
-    let clips = DAISYFixtures.par("p1", "a.mp3", "0", "5")
-      // 40 ms apart: rounding
-      + DAISYFixtures.par("p2", "a.mp3", "5.04", "9")
-      // half a second skipped: a trimmed pause
-      + DAISYFixtures.par("p3", "a.mp3", "9.5", "12")
-      + DAISYFixtures.par("p4", "b.mp3", "0.3", "8")
-    XCTAssertEqual(try issues(clips, durations: ["a.mp3": 12.4, "b.mp3": 8]), [])
-  }
-
-  func testGapsInAFileAreReported() throws {
-    let clips = DAISYFixtures.par("p1", "a.mp3", "0", "5") + DAISYFixtures.par("p2", "a.mp3", "8", "12")
-    XCTAssertEqual(try issues(clips), [.init(kind: .gap, file: "a.mp3", offset: 5, amount: 3)])
-  }
-
-  func testUnplayedAudioAtTheStartAndEndOfAFileIsReported() throws {
-    let clips = DAISYFixtures.par("p1", "a.mp3", "2", "10") + DAISYFixtures.par("p2", "b.mp3", "0", "5")
-    XCTAssertEqual(try issues(clips, durations: ["a.mp3": 10, "b.mp3": 9]), [
-      .init(kind: .gap, file: "a.mp3", offset: 0, amount: 2),
-      .init(kind: .gap, file: "b.mp3", offset: 5, amount: 4),
-    ])
-  }
-
-  func testPlayingAudioAgainIsReportedAsRepeated() throws {
-    let clips = DAISYFixtures.par("p1", "a.mp3", "0", "10") + DAISYFixtures.par("p2", "a.mp3", "4", "6")
-    XCTAssertEqual(try issues(clips), [.init(kind: .repeated, file: "a.mp3", offset: 4, amount: 2)])
-  }
-
-  func testAShortClipInsideALongerOneLeavesNoGap() throws {
-    // 2 to 3 is heard twice; nothing is skipped, so there's no gap after it
-    let clips = DAISYFixtures.par("p1", "a.mp3", "0", "10")
-      + DAISYFixtures.par("p2", "a.mp3", "2", "3")
-      + DAISYFixtures.par("p3", "a.mp3", "10", "15")
-    XCTAssertEqual(try issues(clips), [.init(kind: .repeated, file: "a.mp3", offset: 2, amount: 1)])
-  }
-
-  func testANoteRecordedAfterItsParagraphIsReorderedNotAGap() throws {
-    // As in the Mountains sample's last chapter: the paragraph to 18.4, the note (recorded at 29 to 39.4)
-    // at its reference, back for the rest of the paragraph, then on after the note
-    let clips = DAISYFixtures.par("p1", "a.mp3", "0", "18.432")
-      + DAISYFixtures.par("note1", "a.mp3", "29.032", "39.432")
-      + DAISYFixtures.par("p2", "a.mp3", "18.432", "29.032")
-      + DAISYFixtures.par("p3", "a.mp3", "39.432", "55.969")
-    let found = try issues(clips, durations: ["a.mp3": 56])
-    XCTAssertEqual(found.map(\.kind), [.reordered])
-    XCTAssertEqual(found.first?.offset ?? 0, 18.432, accuracy: 0.0005)
-  }
-
-  func testComingBackToAFileIsReported() throws {
-    let clips = DAISYFixtures.par("p1", "a.mp3", "0", "5") + DAISYFixtures.par("p2", "b.mp3", "0", "5") + DAISYFixtures.par("p3", "a.mp3", "5", "9")
-    XCTAssertEqual(try issues(clips), [.init(kind: .fileRevisited, file: "a.mp3", offset: 5, amount: nil)])
-  }
-
-  func testGapsBetweenClipsOutOfOrderCountWhatWasNeverPlayed() throws {
-    // 10 to 20 is played (late), 20 to 25 never is
-    let clips = DAISYFixtures.par("p1", "a.mp3", "0", "10")
-      + DAISYFixtures.par("p2", "a.mp3", "25", "30")
-      + DAISYFixtures.par("p3", "a.mp3", "10", "20")
-    let found = try issues(clips)
-    XCTAssertEqual(found, [
-      .init(kind: .reordered, file: "a.mp3", offset: 10, amount: 10),
-      .init(kind: .gap, file: "a.mp3", offset: 20, amount: 5),
-    ])
   }
 
   // MARK: - The saved navigation

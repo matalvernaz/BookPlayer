@@ -32,15 +32,8 @@ final class DAISYMarkupElement {
 
   init(name: String, attributes: [DAISYMarkupAttribute]) {
     self.name = name
-    self.localName = DAISYMarkupElement.localName(of: name)
+    self.localName = name.xmlLocalName
     self.attributes = attributes
-  }
-
-  static func localName(of name: String) -> String {
-    guard let colon = name.lastIndex(of: ":") else {
-      return name
-    }
-    return String(name[name.index(after: colon)...])
   }
 
   /// Only `DAISYMarkup`'s reader builds a tree
@@ -56,7 +49,7 @@ final class DAISYMarkupElement {
   func attribute(_ names: String...) -> String? {
     for wanted in names {
       let wantedLocal = wanted.lowercased()
-      if let match = attributes.first(where: { $0.name == wantedLocal || DAISYMarkupElement.localName(of: $0.name) == wantedLocal }) {
+      if let match = attributes.first(where: { $0.name == wantedLocal || $0.name.xmlLocalName == wantedLocal }) {
         return match.value
       }
     }

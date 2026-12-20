@@ -60,28 +60,35 @@ struct MediaServersView: View {
   /// upstream's
   @Environment(\.hummingbirdService) private var hummingbirdService
   @Environment(\.soundboothService) private var soundboothService
+  /// DAISY Online libraries such as CELA (fork)
+  @Environment(\.daisyOnlineService) private var daisyOnlineService
 
   var body: some View {
     Form {
       section(
         title: "Jellyfin",
         kind: .jellyfin,
-        servers: jellyfinService.connections.map(ServerRow.init)
+        servers: jellyfinService.connections.map(MediaServerRow.init)
       )
       section(
         title: "Audiobookshelf",
         kind: .audiobookshelf,
-        servers: audiobookshelfService.connections.map(ServerRow.init)
+        servers: audiobookshelfService.connections.map(MediaServerRow.init)
       )
       section(
         title: "Hummingbird",
         kind: .hummingbird,
-        servers: hummingbirdService.connections.map(ServerRow.init)
+        servers: hummingbirdService.connections.map(MediaServerRow.init)
       )
       section(
         title: "SoundBooth",
         kind: .soundbooth,
-        servers: soundboothService.connections.map(ServerRow.init)
+        servers: soundboothService.connections.map(MediaServerRow.init)
+      )
+      section(
+        title: DAISYOnlineLibrary.serviceName,
+        kind: .daisyOnline,
+        servers: daisyOnlineService.accounts.connections.map(MediaServerRow.init)
       )
     }
     .applyListStyle(with: theme, background: theme.systemBackgroundColor)
@@ -126,7 +133,7 @@ struct MediaServersView: View {
   // MARK: - Section builder
 
   @ViewBuilder
-  private func section(title: String, kind: IntegrationKind, servers: [ServerRow]) -> some View {
+  private func section(title: String, kind: IntegrationKind, servers: [MediaServerRow]) -> some View {
     ThemedSection {
       ForEach(servers) { server in
         rowView(server, kind: kind)
@@ -154,7 +161,7 @@ struct MediaServersView: View {
   }
 
   @ViewBuilder
-  private func rowView(_ server: ServerRow, kind: IntegrationKind) -> some View {
+  private func rowView(_ server: MediaServerRow, kind: IntegrationKind) -> some View {
     HStack {
       Button {
         switch style {
@@ -213,7 +220,7 @@ struct MediaServersView: View {
 
   // MARK: - Actions
 
-  private func select(_ server: ServerRow, kind: IntegrationKind) {
+  private func select(_ server: MediaServerRow, kind: IntegrationKind) {
     switch kind {
     case .jellyfin:
       jellyfinService.activateConnection(id: server.id)
@@ -223,11 +230,13 @@ struct MediaServersView: View {
       hummingbirdService.activateConnection(id: server.id)
     case .soundbooth:
       soundboothService.activateConnection(id: server.id)
+    case .daisyOnline:
+      daisyOnlineService.accounts.activate(id: server.id)
     }
     presentedSheet = .library(kind)
   }
 
-  private func delete(_ server: ServerRow, kind: IntegrationKind) {
+  private func delete(_ server: MediaServerRow, kind: IntegrationKind) {
     switch kind {
     case .jellyfin:
       jellyfinService.deleteConnection(id: server.id)
@@ -237,6 +246,8 @@ struct MediaServersView: View {
       hummingbirdService.deleteConnection(id: server.id)
     case .soundbooth:
       soundboothService.deleteConnection(id: server.id)
+    case .daisyOnline:
+      Task { await daisyOnlineService.remove(id: server.id) }
     }
   }
 
@@ -265,6 +276,11 @@ struct MediaServersView: View {
         completedSignInKind = .soundbooth
       }
       .environmentObject(theme)
+    case .daisyOnline:
+      DAISYOnlineAddAccountSheet(service: daisyOnlineService) {
+        completedSignInKind = .daisyOnline
+      }
+      .environmentObject(theme)
     }
   }
 
@@ -279,6 +295,8 @@ struct MediaServersView: View {
       HummingbirdRootView(connectionService: hummingbirdService)
     case .soundbooth:
       SoundBoothRootView(connectionService: soundboothService)
+    case .daisyOnline:
+      DAISYOnlineRootView(service: daisyOnlineService)
     }
   }
 
@@ -309,6 +327,11 @@ struct MediaServersView: View {
         connectionId: connectionId
       )
       .environmentObject(theme)
+    case .daisyOnline:
+      NavigationStack {
+        DAISYOnlineAccountDetailsView(service: daisyOnlineService, accountID: connectionId)
+      }
+      .environmentObject(theme)
     }
   }
 }
@@ -330,60 +353,6 @@ private enum SheetRoute: Identifiable {
     }
   }
 }
-
-// MARK: - Helper types
-
-enum IntegrationKind: String, Identifiable {
-  case jellyfin
-  case audiobookshelf
-  /// Fork
-  case hummingbird
-  /// Fork
-  case soundbooth
-  var id: String { rawValue }
-}
-
-private struct ServerRow: Identifiable {
-  let id: String
-  let serverName: String
-  let serverUrl: String
-  let userName: String
-  let customHeaders: [String: String]
-
-  init(_ data: JellyfinConnectionData) {
-    self.id = data.id
-    self.serverName = data.serverName
-    self.serverUrl = data.url.absoluteString
-    self.userName = data.userName
-    self.customHeaders = data.customHeaders
-  }
-
-  init(_ data: AudiobookShelfConnectionData) {
-    self.id = data.id
-    self.serverName = data.serverName
-    self.serverUrl = data.url.absoluteString
-    self.userName = data.userName
-    self.customHeaders = data.customHeaders
-  }
-
-  init(_ data: HummingbirdConnectionData) {
-    self.id = data.id
-    self.serverName = data.serverName
-    self.serverUrl = data.url.absoluteString
-    self.userName = data.userName
-    self.customHeaders = data.customHeaders
-  }
-
-  /// One hosted service: the account's email is what tells two rows apart
-  init(_ data: SoundBoothConnectionData) {
-    self.id = data.id
-    self.serverName = data.serverName
-    self.serverUrl = SoundBoothAPIClient.Configuration.production.baseURL.absoluteString
-    self.userName = data.userName
-    self.customHeaders = [:]
-  }
-}
-
 
 // MARK: - Add Server sheets
 // Each wraps the pushed flow with a fresh VM constructed in `.addServer` mode, so its in-flight

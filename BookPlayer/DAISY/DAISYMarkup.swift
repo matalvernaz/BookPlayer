@@ -236,7 +236,7 @@ enum DAISYMarkup {
 
       // Close the nearest open element with this name, and everything left open inside it. An end tag
       // with nothing open to match is a stray, and ignored. The document root is never closed.
-      let localName = DAISYMarkupElement.localName(of: name)
+      let localName = name.xmlLocalName
       if let match = stack.lastIndex(where: { $0.name == name }), match > 0 {
         stack.removeSubrange(match...)
       } else if let match = stack.lastIndex(where: { $0.localName == localName }), match > 0 {
